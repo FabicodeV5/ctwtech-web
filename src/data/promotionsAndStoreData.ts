@@ -1,9 +1,10 @@
+import { withBaseUrl } from '../utils/assetUrl';
 import type { Locale } from '../i18n/translations';
 import type { SolutionSlug } from './solutionRoutes';
 
 export const ONLINE_STORE_URL = 'https://www.ctwtech.store';
 export const ONLINE_STORE_DISPLAY = 'www.ctwtech.store';
-export const COMPANY_PROFILE_URL = '/docs/CTWT-Company-Profile.html';
+export const COMPANY_PROFILE_URL = withBaseUrl('/docs/CTWT-Company-Profile.html');
 
 export interface PromotionBundle {
   id: string;

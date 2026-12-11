@@ -1,3 +1,4 @@
+import { withBaseUrl } from '../utils/assetUrl';
 import type { SolutionStageKey } from '../motion/scrollVideoController';
 
 export const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'pt', 'zh'] as const;
@@ -187,7 +188,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Unified IP voice communications, executive desk consoles, automated attendants, and multi-branch call routing.',
           highlights: ['SIP Trunking & VoIP Consoles', 'Hybrid Cloud / On-Premise'],
-          imageSrc: '/media/solutions/pbx.jpg',
+          imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
           imageAlt: 'Enterprise IP PBX desk telephone in a modern dark navy corporate office',
         },
         {
@@ -196,7 +197,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'High-density wireless coverage with seamless roaming, guest captive portals, and centralized traffic telemetry.',
           highlights: ['Seamless Multi-Floor Roaming', 'Centralized Cloud Controller'],
-          imageSrc: '/media/solutions/wifi.jpg',
+          imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
           imageAlt: 'Ceiling-mounted enterprise WiFi access point glowing with a cyan LED ring',
         },
         {
@@ -205,7 +206,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Touchless facial and fingerprint workforce terminals synchronized directly with payroll and shift scheduling.',
           highlights: ['Facial & Fingerprint Terminals', 'Automated Shift & Payroll Sync'],
-          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
           imageAlt: 'Wall-mounted biometric facial recognition and fingerprint attendance terminal',
         },
         {
@@ -214,7 +215,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Long-range digital two-way radio transceivers, base repeaters, and dispatch consoles for field, mining, and security fleets.',
           highlights: ['Encrypted Digital VHF / UHF', 'Base Stations & Fleet Dispatch'],
-          imageSrc: '/media/solutions/radio.jpg',
+          imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
           imageAlt: 'Rugged digital two-way radio handset inside a corporate dispatch center',
         },
       ],
@@ -329,7 +330,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Communications vocales unifiées, postes exécutifs HD, standards automatisés et routage multi-agences.',
           highlights: ['Trunks SIP & Postes VoIP', 'Architecture Hybride Cloud'],
-          imageSrc: '/media/solutions/pbx.jpg',
+          imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
           imageAlt: 'Téléphone IP PBX professionnel dans un bureau moderne bleu nuit',
         },
         {
@@ -338,7 +339,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Couverture sans fil haute densité avec itinérance transparente, portails invités sécurisés et télémétrie centralisée.',
           highlights: ['Itinérance Multi-Étages', 'Contrôleur Cloud Centralisé'],
-          imageSrc: '/media/solutions/wifi.jpg',
+          imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
           imageAlt: "Point d'accès WiFi professionnel au plafond avec anneau LED cyan",
         },
         {
@@ -347,7 +348,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Terminaux sans contact à reconnaissance faciale et empreinte digitale synchronisés avec la paie et les plannings.',
           highlights: ['Reconnaissance Faciale & Empreinte', 'Synchronisation Paie & Horaires'],
-          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
           imageAlt: 'Terminal mural biométrique de pointage et présence',
         },
         {
@@ -356,7 +357,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Émetteurs-récepteurs numériques longue portée, répéteurs et consoles de répartition pour équipes terrain et sécurité.',
           highlights: ['Radio Numérique Chiffrée VHF/UHF', 'Stations de Base & Flottes'],
-          imageSrc: '/media/solutions/radio.jpg',
+          imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
           imageAlt: 'Radio numérique bidirectionnelle dans un centre de contrôle',
         },
       ],
@@ -471,7 +472,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Comunicaciones unificadas de voz IP, consolas ejecutivas de escritorio, operadora automática y enrutamiento multisucursal.',
           highlights: ['Troncales SIP y Consolas VoIP', 'Despliegue Híbrido o en Nube'],
-          imageSrc: '/media/solutions/pbx.jpg',
+          imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
           imageAlt: 'Teléfono empresarial IP PBX sobre escritorio oscuro con iluminación cian',
         },
         {
@@ -480,7 +481,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Cobertura inalámbrica de alta densidad con roaming continuo entre pisos, portales cautivos y telemetría centralizada.',
           highlights: ['Roaming Continuo Multi-Nivel', 'Controlador Central en Nube'],
-          imageSrc: '/media/solutions/wifi.jpg',
+          imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
           imageAlt: 'Punto de acceso WiFi empresarial en techo con anillo LED cian',
         },
         {
@@ -489,7 +490,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Terminales sin contacto de reconocimiento facial y huella digital sincronizadas con turnos laborales y nómina.',
           highlights: ['Reconocimiento Facial y Huella', 'Sincronización de Turnos y Nómina'],
-          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
           imageAlt: 'Terminal biométrico mural de asistencia y control horario',
         },
         {
@@ -498,7 +499,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Radios digitales bidireccionales de largo alcance, repetidoras base y consolas de despacho para flotas, minería y seguridad.',
           highlights: ['Radio Digital Cifrada VHF / UHF', 'Estaciones Base y Despacho'],
-          imageSrc: '/media/solutions/radio.jpg',
+          imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
           imageAlt: 'Radio digital bidireccional en centro de despacho corporativo',
         },
       ],
@@ -613,7 +614,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Comunicações unificadas de voz IP, terminais executivos, atendimento automático e roteamento entre filiais.',
           highlights: ['Troncos SIP e Consoles VoIP', 'Arquitetura Híbrida ou Nuvem'],
-          imageSrc: '/media/solutions/pbx.jpg',
+          imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
           imageAlt: 'Telefone IP PBX corporativo em escritório moderno azul-marinho',
         },
         {
@@ -622,7 +623,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Cobertura sem fio de alta densidade com roaming contínuo, portal de visitantes e telemetria centralizada.',
           highlights: ['Roaming Contínuo Multi-Andar', 'Controlador Central em Nuvem'],
-          imageSrc: '/media/solutions/wifi.jpg',
+          imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
           imageAlt: 'Ponto de acesso WiFi corporativo no teto com anel LED ciano',
         },
         {
@@ -631,7 +632,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Terminais sem contato por reconhecimento facial e digital sincronizados com escalas de trabalho e folha de pagamento.',
           highlights: ['Reconhecimento Facial e Digital', 'Sincronização de Escalas e Folha'],
-          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
           imageAlt: 'Terminal biométrico de controle de ponto na parede',
         },
         {
@@ -640,7 +641,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           summary:
             'Rádios digitais bidirecionais de longo alcance, repetidoras e centrais de despacho para frotas, mineração e segurança.',
           highlights: ['Rádio Digital Criptografado', 'Estações Base e Despacho'],
-          imageSrc: '/media/solutions/radio.jpg',
+          imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
           imageAlt: 'Rádio comunicador digital em central de operações',
         },
       ],
@@ -742,7 +743,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           title: '云端与本地 IP PBX 语音通信',
           summary: '统一 IP 语音总机、高清行政话机、自动语音导航及多分支机构呼叫路由。',
           highlights: ['SIP 中继与高清 VoIP 话机', '云端与本地混合部署'],
-          imageSrc: '/media/solutions/pbx.jpg',
+          imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
           imageAlt: '现代深蓝办公室内的企业级 IP PBX 桌面电话',
         },
         {
@@ -750,7 +751,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           title: '企业级托管 WiFi 管理',
           summary: '高密度无线网络覆盖，支持跨楼层无感漫游、访客认证门户与集中流量监控。',
           highlights: ['跨区域无缝无线漫游', '云端集中无线控制器'],
-          imageSrc: '/media/solutions/wifi.jpg',
+          imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
           imageAlt: '带有青色指示灯环的吸顶式企业级 WiFi 接入点',
         },
         {
@@ -758,7 +759,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           title: '生物识别智能考勤系统',
           summary: '无接触人脸与指纹识别考勤终端，实时同步排班管理与薪资核算数据。',
           highlights: ['人脸与指纹双重识别', '排班与薪资自动同步'],
-          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
           imageAlt: '壁挂式生物识别人脸与指纹考勤终端',
         },
         {
@@ -766,7 +767,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           title: 'VHF / UHF 数字无线电对讲系统',
           summary: '远距离数字双向对讲机、中继基站与调度控制台，适用于矿区、车队与安保作业。',
           highlights: ['加密数字 VHF / UHF 通信', '中继基站与车队集中调度'],
-          imageSrc: '/media/solutions/radio.jpg',
+          imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
           imageAlt: '调度中心桌面充电座上的专业数字对讲机',
         },
       ],
