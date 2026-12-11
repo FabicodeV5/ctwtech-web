@@ -19,6 +19,32 @@ type SectionElementOrNull = HTMLElement | null;
 type VideoElementOrNull = HTMLVideoElement | null;
 type DivElementOrNull = HTMLDivElement | null;
 
+const videoBlobUrlCache = new Map<string, string>();
+const videoBlobPromiseCache = new Map<string, Promise<string>>();
+
+function preloadHeroVideoToMemory(src: string): Promise<string> {
+  const cached = videoBlobUrlCache.get(src);
+  if (cached) return Promise.resolve(cached);
+
+  const inflight = videoBlobPromiseCache.get(src);
+  if (inflight) return inflight;
+
+  const promise = fetch(src)
+    .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
+    .then((blob) => {
+      const objectUrl = URL.createObjectURL(blob);
+      videoBlobUrlCache.set(src, objectUrl);
+      return objectUrl;
+    })
+    .catch(() => {
+      videoBlobPromiseCache.delete(src);
+      return src;
+    });
+
+  videoBlobPromiseCache.set(src, promise);
+  return promise;
+}
+
 export function HeroScrollStage({
   videoSrc = HERO_SCROLL_VIDEO_SRC,
   posterSrc = HERO_SCROLL_POSTER_SRC,
@@ -33,35 +59,48 @@ export function HeroScrollStage({
   const controllerRef = useRef<DemandRafController | null>(null);
 
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
-  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string | undefined>(() => (getHeroVideoPreload() === 'auto' && typeof window !== 'undefined' && !/jsdom/i.test(navigator.userAgent) ? undefined : videoSrc));
+  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string | undefined>(() => {
+    const cached = videoBlobUrlCache.get(videoSrc);
+    if (cached) return cached;
+    if (
+      getHeroVideoPreload() === 'auto' &&
+      typeof window !== 'undefined' &&
+      !/jsdom/i.test(navigator.userAgent) &&
+      typeof fetch === 'function' &&
+      typeof URL.createObjectURL === 'function'
+    ) {
+      return undefined;
+    }
+    return videoSrc;
+  });
   const [videoReady, setVideoReady] = useState(false);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
   useEffect(() => {
-    setResolvedVideoSrc(videoSrc);
-    if (videoPreload !== 'auto') return;
-    if (typeof window === 'undefined' || /jsdom/i.test(navigator.userAgent)) return;
-    if (typeof fetch !== 'function' || typeof URL.createObjectURL !== 'function') return;
+    if (
+      videoPreload !== 'auto' ||
+      typeof window === 'undefined' ||
+      /jsdom/i.test(navigator.userAgent) ||
+      typeof fetch !== 'function' ||
+      typeof URL.createObjectURL !== 'function'
+    ) {
+      setResolvedVideoSrc(videoSrc);
+      return;
+    }
 
-    const abortController = new AbortController();
-    let objectUrl: string | null = null;
+    const cached = videoBlobUrlCache.get(videoSrc);
+    if (cached) {
+      setResolvedVideoSrc(cached);
+      return;
+    }
 
-    fetch(videoSrc, { signal: abortController.signal })
-      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
-      .then((blob) => {
-        if (abortController.signal.aborted) return;
-        objectUrl = URL.createObjectURL(blob);
-        setResolvedVideoSrc(objectUrl);
-      })
-      .catch(() => {
-        if (!abortController.signal.aborted) setResolvedVideoSrc(videoSrc);
-      });
+    let cancelled = false;
+    preloadHeroVideoToMemory(videoSrc).then((url) => {
+      if (!cancelled) setResolvedVideoSrc(url);
+    });
 
     return () => {
-      abortController.abort();
-      if (objectUrl) {
-        URL.revokeObjectURL(objectUrl);
-      }
+      cancelled = true;
     };
   }, [videoSrc, videoPreload]);
 
@@ -121,7 +160,11 @@ export function HeroScrollStage({
       onUpdate: (self) => {
         controller.setTarget(self.progress);
       },
+      onRefresh: (self) => {
+        controller.setTarget(self.progress);
+      },
     });
+    controller.setTarget(trigger.progress);
 
     return () => {
       controller.destroy();
@@ -176,7 +219,7 @@ export function HeroScrollStage({
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 opacity-100 transition-opacity duration-700 transform-gpu lg:object-cover'
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-700 transform-gpu lg:object-cover'
     : 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 lg:object-cover';
 
   return (
@@ -194,7 +237,7 @@ export function HeroScrollStage({
             alt=""
             aria-hidden="true"
             fetchPriority="high"
-            className="pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 lg:object-cover"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain lg:object-cover"
           />
 
           <video
@@ -205,13 +248,18 @@ export function HeroScrollStage({
             playsInline
             preload={videoPreload}
             aria-label={t.hero.videoAriaLabel}
-            onLoadedMetadata={() => setVideoReady(true)}
-            onLoadedData={(e) => {
-              const v = e.currentTarget;
+            onLoadedMetadata={(e) => {
+              e.currentTarget.pause();
               setVideoReady(true);
-              if (!/jsdom/i.test(navigator.userAgent) && typeof v.play === 'function') {
-                v.play().then(() => { v.pause(); controllerRef.current?.flush(); }).catch(() => { v.pause(); });
-              }
+              controllerRef.current?.flush();
+            }}
+            onLoadedData={(e) => {
+              e.currentTarget.pause();
+              setVideoReady(true);
+              controllerRef.current?.flush();
+            }}
+            onSeeked={() => {
+              controllerRef.current?.flush();
             }}
             onCanPlay={() => setVideoReady(true)}
             onError={() => setVideoReady(false)}
