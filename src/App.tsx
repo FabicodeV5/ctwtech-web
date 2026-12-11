@@ -1,10 +1,11 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   getSolutionRouteHref,
   parseSolutionSlugFromHash,
   type SolutionSlug,
 } from './data/solutionRoutes';
-import { LocaleProvider } from './i18n/LocaleContext';
+import type { Locale } from './i18n/translations';
+import { LocaleProvider, useLocale } from './i18n/LocaleContext';
 import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
@@ -14,6 +15,7 @@ import { CompanyAndContact } from './components/CompanyAndContact';
 import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { SolutionDetailSkeleton } from './components/Skeleton';
+import { scrollToSectionByHash, scrollToTop } from './utils/navigation';
 
 const SolutionDetailPage = lazy(() =>
   import('./components/SolutionDetailPage').then((module) => ({
@@ -21,7 +23,28 @@ const SolutionDetailPage = lazy(() =>
   }))
 );
 
+const SKIP_LABELS: Record<Locale, string> = {
+  en: 'Skip to main content',
+  es: 'Ir al contenido principal',
+  fr: 'Aller au contenu principal',
+  pt: 'Ir para o conteúdo principal',
+  zh: '跳至主要内容',
+};
+
+function SkipToContentLink() {
+  const { locale } = useLocale();
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#030D22] focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:text-[#18D2D9] focus:shadow-lg focus:outline-2 focus:outline-[#18D2D9]"
+    >
+      {SKIP_LABELS[locale]}
+    </a>
+  );
+}
+
 export function App() {
+  const mainRef = useRef<HTMLElement | null>(null);
   const [activeSolution, setActiveSolution] = useState<SolutionSlug | null>(() =>
     typeof window === 'undefined' ? null : parseSolutionSlugFromHash(window.location.hash)
   );
@@ -32,43 +55,53 @@ export function App() {
     };
 
     window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
+
+  const focusMain = () => {
+    requestAnimationFrame(() => {
+      mainRef.current?.focus({ preventScroll: true });
+    });
+  };
 
   const navigateToSolution = (slug: SolutionSlug) => {
     const targetHash = getSolutionRouteHref(slug);
     if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
+      window.history.pushState({ solution: slug }, '', targetHash);
     }
     setActiveSolution(slug);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
+    focusMain();
   };
 
   const navigateToHome = (sectionHash = '#home') => {
-    window.history.pushState(null, '', sectionHash);
+    if (window.location.hash !== sectionHash) {
+      window.history.pushState({ section: sectionHash }, '', sectionHash);
+    }
     setActiveSolution(null);
     requestAnimationFrame(() => {
-      if (sectionHash && sectionHash !== '#home') {
-        const el = document.querySelector(sectionHash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
+      scrollToSectionByHash(sectionHash);
+      if (sectionHash === '#home') {
+        mainRef.current?.focus({ preventScroll: true });
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   };
 
   return (
     <LocaleProvider>
       <div className="relative min-h-screen bg-white text-[#0F172A]">
+        <SkipToContentLink />
         <CursorGlow />
         <Navbar
           activeSolution={activeSolution}
           onNavigateHome={navigateToHome}
           onSelectSolution={navigateToSolution}
         />
-        <main>
+        <main id="main-content" ref={mainRef} tabIndex={-1} className="outline-none">
           {activeSolution ? (
             <Suspense fallback={<SolutionDetailSkeleton />}>
               <SolutionDetailPage

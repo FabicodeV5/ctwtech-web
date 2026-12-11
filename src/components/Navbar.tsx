@@ -106,7 +106,7 @@ export function Navbar({
           }}
           aria-label={t.brandName}
           className="shrink-0 transition-opacity hover:opacity-90"
-        >
+         aria-current={activeSolution === null ? 'page' : undefined}>
           <BrandLogo variant="dark" showTagline={true} />
         </a>
 
@@ -120,7 +120,7 @@ export function Navbar({
               }
             }}
             className={navLinkClass}
-          >
+           aria-current={activeSolution === null ? 'page' : undefined}>
             <span>{t.nav.home}</span>
             <span aria-hidden="true" className={activeBarClass} />
           </a>
@@ -172,7 +172,7 @@ export function Navbar({
                               ? 'bg-[#030D22] text-white shadow-md'
                               : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#0A2B6E]'
                           }`}
-                        >
+                         aria-current={activeSolution === item.slug ? 'page' : undefined}>
                           <span className="inline-flex items-center gap-2.5">
                             <span
                               aria-hidden="true"
@@ -292,7 +292,7 @@ export function Navbar({
               href="#home"
               onClick={() => handleHomeLink('#home')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
-            >
+             aria-current={activeSolution === null ? 'page' : undefined}>
               {t.nav.home}
             </a>
             <div className="flex flex-col gap-1.5 border-y border-slate-100 py-2.5">
@@ -311,7 +311,7 @@ export function Navbar({
                       }
                     }}
                     className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
-                  >
+                   aria-current={activeSolution === item.slug ? 'page' : undefined}>
                     <SolutionGlyph slug={item.slug} className="h-4 w-4 text-[#0A2B6E]" />
                     <span>{item.label}</span>
                   </a>

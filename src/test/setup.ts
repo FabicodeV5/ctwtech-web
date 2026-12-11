@@ -40,3 +40,13 @@ Object.defineProperty(HTMLMediaElement.prototype, 'load', {
   configurable: true,
   value: () => {},
 });
+
+Object.defineProperty(window, 'scrollTo', {
+  writable: true,
+  value: () => {},
+});
+
+Object.defineProperty(Element.prototype, 'scrollIntoView', {
+  configurable: true,
+  value: () => {},
+});
