@@ -200,7 +200,8 @@ export function CompanyAndContact() {
 
   return (
     <div className="bg-white">
-                  <section id="company" className="ctwt-company-backdrop scroll-mt-20 border-b border-slate-800 py-20 text-white sm:py-24">
+                  <section id="company" className="ctwt-company-backdrop relative scroll-mt-20 border-b border-slate-800 py-20 text-white sm:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#18D2D9]/45 to-transparent" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -226,7 +227,7 @@ export function CompanyAndContact() {
             {COMPANY_HIGHLIGHT_COPY[locale].pillars.map((pillar) => (
               <div
                 key={pillar.code}
-                className="rounded-md border border-white/12 bg-[#030D22]/75 p-7 text-center transition-colors duration-150 hover:border-[#18D2D9]/60"
+                className="rounded-md border border-white/12 bg-[#030D22]/75 p-7 text-center transition-colors duration-150 hover:border-[#18D2D9]/60 active:border-[#18D2D9] focus-within:border-[#18D2D9]"
               >
                 <h3 className="font-display text-lg font-bold text-white">{pillar.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">{pillar.body}</p>

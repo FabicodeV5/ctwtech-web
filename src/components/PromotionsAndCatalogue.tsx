@@ -11,14 +11,9 @@ import {
   ONLINE_STORE_URL,
   STORE_SHOWCASE_CONTENT,
 } from '../data/promotionsAndStoreData';
-import type { SolutionSlug } from '../data/solutionRoutes';
 import { STORE_QR_ROWS, STORE_QR_SIZE } from '../data/storeQrMatrix';
 import { useLocale } from '../i18n/LocaleContext';
 import { SpotlightCard } from './SpotlightCard';
-
-interface PromotionsAndCatalogueProps {
-  onSelectSolution: (slug: SolutionSlug) => void;
-}
 
 function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
   const pad = 2;
@@ -43,8 +38,7 @@ function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
   );
 }
 
-export function PromotionsAndCatalogue(_props: PromotionsAndCatalogueProps) {
-  void _props;
+export function PromotionsAndCatalogue() {
   const { locale } = useLocale();
   const content = STORE_SHOWCASE_CONTENT[locale];
 

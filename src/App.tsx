@@ -140,7 +140,7 @@ export function App() {
             <>
               <HeroScrollStage onSelectSolution={navigateToSolution} />
               <SolutionsShowcase onSelectSolution={navigateToSolution} />
-              <PromotionsAndCatalogue onSelectSolution={navigateToSolution} />
+              <PromotionsAndCatalogue />
               <CompanyAndContact />
             </>
           )}
