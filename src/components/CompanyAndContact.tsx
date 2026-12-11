@@ -200,57 +200,36 @@ export function CompanyAndContact() {
 
   return (
     <div className="bg-white">
-            <section id="company" className="ctwt-company-backdrop scroll-mt-20 border-b border-slate-800 py-20 text-white sm:py-24">
+                  <section id="company" className="ctwt-company-backdrop scroll-mt-20 border-b border-slate-800 py-20 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="inline-block border-l-2 border-[#18D2D9] pl-3 font-mono text-xs font-semibold tracking-wider text-[#18D2D9] uppercase">
-                {COMPANY_HIGHLIGHT_COPY[locale].tag}
-              </p>
-              <h2 className="font-display mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {COMPANY_HIGHLIGHT_COPY[locale].headline}
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                {COMPANY_HIGHLIGHT_COPY[locale].lead}
-              </p>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              {COMPANY_HIGHLIGHT_COPY[locale].headline}
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              {COMPANY_HIGHLIGHT_COPY[locale].lead}
+            </p>
 
-              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <a
-                  href="#contact"
-                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-white px-6 py-3 text-sm font-semibold text-[#030D22] hover:bg-slate-100"
-                >
-                  <span>{COMPANY_HIGHLIGHT_COPY[locale].consultCta}</span>
-                </a>
-                <a
-                  href={COMPANY_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/25 bg-white/5 px-6 py-3 text-sm font-medium text-white hover:border-[#18D2D9]"
-                >
-                  <span>{COMPANY_HIGHLIGHT_COPY[locale].profileCta}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 divide-x divide-white/15 rounded-md border border-white/15 bg-[#030D22]/80 backdrop-blur-xs lg:col-span-5">
-              {COMPANY_HIGHLIGHT_COPY[locale].metrics.map((m) => (
-                <div key={m.label} className="p-4 text-center sm:p-5">
-                  <p className="font-mono text-2xl font-bold text-[#18D2D9] sm:text-3xl">{m.value}</p>
-                  <p className="mt-1.5 text-[11px] leading-snug text-slate-300 sm:text-xs">{m.label}</p>
-                </div>
-              ))}
+            <div className="mt-8 flex justify-center">
+              <a
+                href={COMPANY_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center rounded-md border border-white/20 bg-white/5 px-7 py-3 text-sm font-medium text-white transition-colors hover:border-[#18D2D9] hover:bg-white/10"
+              >
+                <span>{COMPANY_HIGHLIGHT_COPY[locale].profileCta}</span>
+              </a>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
             {COMPANY_HIGHLIGHT_COPY[locale].pillars.map((pillar) => (
               <div
                 key={pillar.code}
-                className="rounded-md border border-white/12 bg-[#030D22]/75 p-6 transition-colors duration-150 hover:border-[#18D2D9]/60"
+                className="rounded-md border border-white/12 bg-[#030D22]/75 p-7 text-center transition-colors duration-150 hover:border-[#18D2D9]/60"
               >
-                <span className="font-mono text-xs font-semibold text-[#18D2D9]">{pillar.code}</span>
-                <h3 className="font-display mt-2.5 text-lg font-bold text-white">{pillar.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{pillar.body}</p>
+                <h3 className="font-display text-lg font-bold text-white">{pillar.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{pillar.body}</p>
               </div>
             ))}
           </div>
