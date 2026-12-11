@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import {
-  SOLUTION_PAGE_UI,
   getAllSolutionsForNav,
   type SolutionSlug,
 } from '../data/solutionRoutes';
@@ -31,7 +30,6 @@ export function Navbar({
 
   const solutionsOpen = solutionsHovered || solutionsPinned;
   const allSolutions = getAllSolutionsForNav(locale);
-  const uiText = SOLUTION_PAGE_UI[locale];
 
   const closeSolutionsMenu = () => {
     setSolutionsHovered(false);
@@ -156,13 +154,7 @@ export function Navbar({
             {solutionsOpen && (
               <div className="absolute top-full left-1/2 w-[36rem] -translate-x-1/3 pt-3.5">
                 <div className="overflow-hidden rounded-3xl border border-slate-200/95 bg-white p-4 shadow-2xl shadow-[#030D22]/15">
-                  <div className="border-b border-slate-100 px-3 pb-3">
-                    <p className="text-xs font-medium text-slate-500">
-                      {uiText.allTenMenuSubtitle}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-2 gap-1.5">
                     {allSolutions.map((item) => {
                       const isCurrent = activeSolution === item.slug;
                       return (
