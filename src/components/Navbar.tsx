@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import {
   SOLUTION_PAGE_UI,
@@ -16,6 +16,8 @@ interface NavbarProps {
   onSelectSolution?: (slug: SolutionSlug) => void;
 }
 
+type DivOrNull = HTMLDivElement | null;
+
 export function Navbar({
   activeSolution = null,
   onNavigateHome,
@@ -23,10 +25,41 @@ export function Navbar({
 }: NavbarProps) {
   const { locale, t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [solutionsHovered, setSolutionsHovered] = useState(false);
+  const [solutionsPinned, setSolutionsPinned] = useState(false);
+  const dropdownRef = useRef<DivOrNull>(null);
 
+  const solutionsOpen = solutionsHovered || solutionsPinned;
   const allSolutions = getAllSolutionsForNav(locale);
   const uiText = SOLUTION_PAGE_UI[locale];
+
+  const closeSolutionsMenu = () => {
+    setSolutionsHovered(false);
+    setSolutionsPinned(false);
+  };
+
+  useEffect(() => {
+    if (!solutionsOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        closeSolutionsMenu();
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeSolutionsMenu();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [solutionsOpen]);
 
   const chevronClass = solutionsOpen
     ? 'h-3.5 w-3.5 rotate-180 text-[#0A2B6E] transition-transform duration-200'
@@ -34,7 +67,7 @@ export function Navbar({
 
   const handleHomeLink = (hash: string) => {
     setMobileOpen(false);
-    setSolutionsOpen(false);
+    closeSolutionsMenu();
     if (onNavigateHome) {
       onNavigateHome(hash);
     }
@@ -42,9 +75,17 @@ export function Navbar({
 
   const handleSolutionClick = (slug: SolutionSlug) => {
     setMobileOpen(false);
-    setSolutionsOpen(false);
+    closeSolutionsMenu();
     if (onSelectSolution) {
       onSelectSolution(slug);
+    }
+  };
+
+  const handleSolutionsToggle = () => {
+    if (solutionsPinned) {
+      closeSolutionsMenu();
+    } else {
+      setSolutionsPinned(true);
     }
   };
 
@@ -80,13 +121,14 @@ export function Navbar({
           </a>
 
           <div
+            ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setSolutionsOpen(true)}
-            onMouseLeave={() => setSolutionsOpen(false)}
+            onMouseEnter={() => setSolutionsHovered(true)}
+            onMouseLeave={() => setSolutionsHovered(false)}
           >
             <button
               type="button"
-              onClick={() => setSolutionsOpen((prev) => !prev)}
+              onClick={handleSolutionsToggle}
               aria-expanded={solutionsOpen}
               className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
                 activeSolution
@@ -95,7 +137,7 @@ export function Navbar({
               }`}
             >
               <span>{t.nav.solutions}</span>
-              <ChevronDown className={chevronClass} />
+              <ChevronDown aria-hidden="true" className={chevronClass} />
             </button>
 
             {solutionsOpen && (
@@ -128,6 +170,7 @@ export function Navbar({
                         >
                           <span className="inline-flex items-center gap-2.5">
                             <span
+                              aria-hidden="true"
                               className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
                                 isCurrent
                                   ? 'border-[#18D2D9]/40 bg-[#0A2B6E] text-[#18D2D9]'
@@ -139,6 +182,7 @@ export function Navbar({
                             <span>{item.label}</span>
                           </span>
                           <ArrowUpRight
+                            aria-hidden="true"
                             className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                               isCurrent ? 'text-[#18D2D9]' : 'text-slate-400 group-hover:text-[#0A2B6E]'
                             }`}
