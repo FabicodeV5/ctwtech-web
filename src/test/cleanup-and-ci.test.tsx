@@ -1,33 +1,24 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CursorGlow } from '../components/CursorGlow';
+import { fireEvent, render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { App } from '../App';
+import { SpotlightCard } from '../components/SpotlightCard';
 
-afterEach(() => {
-  vi.restoreAllMocks();
-});
+describe('Industrial Surface Discipline & GitHub Actions CI', () => {
+  it('omits synthetic cursor-glow overlays and renders flat non-tilting architectural cards', () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('[data-cursor-aura]')).toBeNull();
 
-describe('CursorGlow Touch Guard & GitHub Actions CI', () => {
-  it('skips attaching pointer listeners on coarse-pointer touch screens and reduced-motion devices', () => {
-    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-      matches: query.includes('pointer: coarse'),
-      media: query,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    }));
-
-    const addSpy = vi.spyOn(window, 'addEventListener');
-    render(<CursorGlow />);
-
-    const pointerEvents = addSpy.mock.calls.filter(([evt]) =>
-      ['pointermove', 'mousemove', 'pointerenter'].includes(String(evt))
+    const { container: cardRoot } = render(
+      <SpotlightCard enableTilt={true} className="border border-slate-200 p-4">
+        <p>Spec Card</p>
+      </SpotlightCard>
     );
-    expect(pointerEvents).toHaveLength(0);
+    const card = cardRoot.firstElementChild as HTMLElement;
+    fireEvent.mouseMove(card, { clientX: 80, clientY: 40 });
+    expect(card.style.transform).toBe('');
+    expect(card).toHaveAttribute('data-surface-card', 'true');
   });
 
   it('defines a least-privilege GitHub Actions CI pipeline running typecheck, tests, build, and npm audit', () => {

@@ -88,13 +88,13 @@ export function Navbar({
   };
 
   const navLinkClass =
-    'group relative whitespace-nowrap py-1 text-[11.5px] font-semibold tracking-[0.14em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]';
+    'group relative whitespace-nowrap py-1 text-[13px] font-medium tracking-[-0.01em] text-slate-600 transition-colors hover:text-[#0A2B6E]';
 
   const activeBarClass =
-    'pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-center scale-x-0 rounded-full bg-[#18D2D9] transition-transform duration-250 group-hover:scale-x-100';
+    'pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left scale-x-0 bg-[#0A2B6E] transition-transform duration-250 group-hover:scale-x-100';
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
         <a
           href="#home"
@@ -107,7 +107,7 @@ export function Navbar({
           aria-label={t.brandName}
           className="shrink-0 transition-opacity hover:opacity-90"
          aria-current={activeSolution === null ? 'page' : undefined}>
-          <BrandLogo variant="dark" showTagline={true} />
+          <BrandLogo variant="dark" showTagline={false} />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
@@ -135,17 +135,17 @@ export function Navbar({
               type="button"
               onClick={handleSolutionsToggle}
               aria-expanded={solutionsOpen}
-              className={`group relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1 text-[11.5px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`group relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
                 activeSolution || solutionsOpen
                   ? 'text-[#0A2B6E]'
-                  : 'text-[#4B5563] hover:text-[#0A2B6E]'
+                  : 'text-slate-600 hover:text-[#030D22]'
               }`}
             >
               <span>{t.nav.solutions}</span>
               <ChevronDown aria-hidden="true" className={chevronClass} />
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-center rounded-full bg-[#18D2D9] transition-transform duration-250 ${
+                className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-[#0A2B6E] transition-transform duration-250 ${
                   activeSolution || solutionsOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                 }`}
               />
@@ -153,7 +153,7 @@ export function Navbar({
 
             {solutionsOpen && (
               <div className="absolute top-full left-1/2 w-[36rem] -translate-x-1/3 pt-3.5">
-                <div className="overflow-hidden rounded-3xl border border-slate-200/95 bg-white p-4 shadow-2xl shadow-[#030D22]/15">
+                <div className="overflow-hidden rounded-md border border-slate-200/95 bg-white p-4 shadow-lg shadow-slate-900/10 shadow-[#030D22]/15">
                   <div className="grid grid-cols-2 gap-1.5">
                     {allSolutions.map((item) => {
                       const isCurrent = activeSolution === item.slug;
@@ -167,7 +167,7 @@ export function Navbar({
                               handleSolutionClick(item.slug);
                             }
                           }}
-                          className={`group flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all ${
+                          className={`group flex items-center justify-between rounded-md px-3.5 py-2.5 text-xs font-semibold transition-all ${
                             isCurrent
                               ? 'bg-[#030D22] text-white shadow-md'
                               : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#0A2B6E]'
@@ -176,7 +176,7 @@ export function Navbar({
                           <span className="inline-flex items-center gap-2.5">
                             <span
                               aria-hidden="true"
-                              className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
+                              className={`inline-flex h-8 w-8 items-center justify-center rounded-sm border transition-colors ${
                                 isCurrent
                                   ? 'border-[#18D2D9]/40 bg-[#0A2B6E] text-[#18D2D9]'
                                   : 'border-slate-200 bg-white text-[#0A2B6E] group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]'
@@ -265,7 +265,7 @@ export function Navbar({
                 handleHomeLink('#speak-up');
               }
             }}
-            className="group relative whitespace-nowrap rounded-full border border-[#0A2B6E]/20 bg-[#0A2B6E]/5 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white"
+            className="group relative whitespace-nowrap rounded-sm border border-[#0A2B6E]/20 bg-[#0A2B6E]/5 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white"
           >
             <span>{t.nav.speakUp}</span>
           </a>
@@ -278,7 +278,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? t.nav.closeMenuLabel : t.nav.openMenuLabel}
             aria-expanded={mobileOpen}
-            className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-[#030D22] xl:hidden"
+            className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-slate-200 text-[#030D22] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -310,7 +310,7 @@ export function Navbar({
                         handleSolutionClick(item.slug);
                       }
                     }}
-                    className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+                    className="flex items-center gap-2 rounded-sm bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
                    aria-current={activeSolution === item.slug ? 'page' : undefined}>
                     <SolutionGlyph slug={item.slug} className="h-4 w-4 text-[#0A2B6E]" />
                     <span>{item.label}</span>

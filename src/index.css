@@ -214,3 +214,47 @@ table,
 dl {
   font-variant-numeric: tabular-nums;
 }
+
+/* === CTWT Industrial Design Tokens (Visual Pass 1) === */
+:root {
+  --ctwt-navy: #030D22;
+  --ctwt-blue: #0A2B6E;
+  --ctwt-accent: #18D2D9;
+  --ctwt-radius-control: 0.375rem;
+  --ctwt-radius-card: 0.5rem;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.025em;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neutralize decorative SaaS dot-grid overlays across dark panels */
+.ctwt-dotted-grid {
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Restrained architectural navy surface instead of neon radial orbs */
+.ctwt-hero-backdrop {
+  background: linear-gradient(160deg, #030D22 0%, #06183A 58%, #030D22 100%) !important;
+}
+
+/* Crisp tactile feedback without bouncy SaaS scaling */
+.ctwt-pressable {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.ctwt-pressable:active {
+  transform: translateY(1px);
+}
+
+/* Flat architectural card surface */
+.ctwt-surface-card {
+  border-radius: var(--ctwt-radius-card);
+  box-shadow: none;
+}

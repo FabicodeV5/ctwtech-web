@@ -6,7 +6,6 @@ import {
 } from './data/solutionRoutes';
 import type { Locale } from './i18n/translations';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
-import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
@@ -95,7 +94,6 @@ export function App() {
     <LocaleProvider>
       <div className="relative min-h-screen bg-white text-[#0F172A]">
         <SkipToContentLink />
-        <CursorGlow />
         <Navbar
           activeSolution={activeSolution}
           onNavigateHome={navigateToHome}

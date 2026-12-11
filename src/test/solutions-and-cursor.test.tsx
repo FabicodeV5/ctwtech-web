@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { isOverProtectedMedia } from '../components/CursorGlow';
 
 describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo Aura Suppression', () => {
   beforeEach(() => {
@@ -37,21 +36,9 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     }
   });
 
-  it('suppresses the cursor aura over photos and media containers while keeping it active on normal page surfaces', () => {
-    render(<App />);
-
-    const pbxImage = screen.getByAltText(/Enterprise IP PBX desk telephone/i);
-    const pageHeading = screen.getByRole('heading', {
-      level: 2,
-      name: /Core Technological Architecture/i,
-    });
-
-    expect(isOverProtectedMedia(pbxImage)).toBe(true);
-    expect(isOverProtectedMedia(pbxImage.parentElement)).toBe(true);
-    expect(isOverProtectedMedia(pageHeading)).toBe(false);
-    const auraContainer = document.querySelector('[data-cursor-aura="true"]');
-    expect(auraContainer).toBeInTheDocument();
-    expect(auraContainer?.children.length).toBe(1);
+  it('renders clean engineering surfaces without synthetic cursor aura overlays', () => {
+    const { container } = render(<App />);
+    expect(container.querySelector('[data-cursor-aura]')).toBeNull();
   });
 
   it('translates the entire Starlink detail page (kits, spec labels, metrics, architecture summary, and navbar) into Chinese and Spanish', async () => {

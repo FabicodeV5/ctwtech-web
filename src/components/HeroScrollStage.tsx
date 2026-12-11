@@ -111,8 +111,8 @@ export function HeroScrollStage({
     if (!el || isReducedMotionPreferred()) return;
     gsap.fromTo(
       el,
-      { opacity: 0.45, y: 10 },
-      { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', overwrite: 'auto' }
+      { opacity: 0.5, y: 8 },
+      { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', overwrite: 'auto' }
     );
   }, [activeStage]);
 
@@ -138,12 +138,8 @@ export function HeroScrollStage({
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 brightness-110 contrast-105 transition-opacity duration-700 will-change-contents'
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 brightness-105 contrast-105 transition-opacity duration-700 will-change-contents'
     : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
-
-  const fallbackGridClass = videoReady
-    ? 'ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700'
-    : 'ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-30 transition-opacity duration-700';
 
   return (
     <section
@@ -176,29 +172,39 @@ export function HeroScrollStage({
             className="ctwt-skeleton-dark pointer-events-none absolute inset-0 opacity-65"
           />
         )}
-        <div aria-hidden="true" className={fallbackGridClass} />
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030D22]/80 via-[#030D22]/30 to-transparent" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#030D22]/65 to-transparent" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030D22]/90 via-[#030D22]/45 to-[#030D22]/10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#030D22]/85 to-transparent"
+        />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8">
           <div ref={copyWrapRef} className="max-w-xl will-change-transform">
-            <h1 className="font-display text-4xl leading-[1.08] font-bold text-white drop-shadow-[0_4px_24px_rgba(3,13,34,0.85)] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-4xl leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
               {headlineText}
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90 drop-shadow-[0_2px_12px_rgba(3,13,34,0.9)] sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
               {subheadlineText}
             </p>
+
             {activeSolution && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {activeSolution.specs.map((spec) => (
-                  <span key={spec} className="rounded-full border border-[#18D2D9]/40 bg-[#030D22]/55 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+              <div className="mt-6 flex flex-wrap items-center gap-y-2 border-l-2 border-[#18D2D9] pl-4 font-mono text-xs text-slate-200">
+                {activeSolution.specs.map((spec, idx) => (
+                  <span
+                    key={spec}
+                    className={idx > 0 ? 'ml-3 border-l border-white/25 pl-3' : ''}
+                  >
                     {spec}
                   </span>
                 ))}
               </div>
             )}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               {activeSolution ? (
                 <a
                   href={getSolutionRouteHref(activeSolution.key)}
@@ -208,49 +214,68 @@ export function HeroScrollStage({
                       onSelectSolution(activeSolution.key);
                     }
                   }}
-                  className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
+                  className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100"
                 >
                   <span>{activeSolution.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
                 </a>
               ) : (
-                <a href="#solutions" className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]">
+                <a
+                  href="#solutions"
+                  className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100"
+                >
                   <span>{t.hero.primaryCta}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
                 </a>
               )}
-              <a href="#specialized-systems" className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#030D22]/40 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md hover:border-[#18D2D9]/70 hover:bg-[#030D22]/60">
-                <span className="underline decoration-[#18D2D9]/70 underline-offset-4">{t.hero.secondaryCta}</span>
-                <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
+              <a
+                href="#specialized-systems"
+                className="ctwt-pressable inline-flex items-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-6 py-3.5 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80"
+              >
+                <span>{t.hero.secondaryCta}</span>
+                <ArrowUpRight className="h-4 w-4 text-slate-300" />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-5 z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2">
-            {t.nav.solutionItems.map((item) => {
-              const isCurrent = activeStage === item.key;
-              const chipClass = isCurrent
-                ? 'ctwt-pressable cursor-pointer rounded-full border border-[#18D2D9] bg-[#18D2D9] px-3.5 py-1.5 text-xs font-semibold text-[#030D22] shadow-md shadow-[#18D2D9]/30'
-                : 'ctwt-pressable cursor-pointer rounded-full border border-white/20 bg-[#030D22]/45 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md hover:border-[#18D2D9]/60 hover:text-white';
-              return (
-                <button key={item.key} type="button" onClick={() => jumpToStage(item.key)} aria-pressed={isCurrent} className={chipClass}>
-                  {item.label}
-                </button>
-              );
-            })}
+        <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/15 bg-[#030D22]/85 backdrop-blur-xs">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 lg:px-8">
+            <div className="flex flex-wrap items-center">
+              {t.nav.solutionItems.map((item) => {
+                const isCurrent = activeStage === item.key;
+                const tabClass = isCurrent
+                  ? 'ctwt-pressable cursor-pointer border-t-2 border-[#18D2D9] px-3.5 py-3.5 font-mono text-[11px] font-semibold tracking-[0.04em] text-white'
+                  : 'ctwt-pressable cursor-pointer border-t-2 border-transparent px-3.5 py-3.5 font-mono text-[11px] font-medium tracking-[0.04em] text-slate-400 hover:text-white';
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => jumpToStage(item.key)}
+                    aria-pressed={isCurrent}
+                    className={tabClass}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="hidden font-mono text-[11px] tracking-wide text-slate-400 md:block">
+              {t.hero.scrollHint}
+            </p>
           </div>
-          <p className="hidden text-xs font-medium tracking-wide text-white/75 drop-shadow sm:block">
-            {t.hero.scrollHint}
-          </p>
-        </div>
 
-        <div className="absolute right-0 bottom-0 left-0 h-[3px] bg-white/15">
-          {VIDEO_STAGE_CUES.slice(1).map((cue) => (
-            <span key={cue.stage} aria-hidden="true" style={{ left: `${(cue.startProgress * 100).toFixed(2)}%` }} className="pointer-events-none absolute top-0 h-full w-[1.5px] bg-white/35" />
-          ))}
-          <div ref={progressBarRef} aria-hidden="true" className="h-full w-full origin-left scale-x-0 bg-[#18D2D9]" />
+          <div className="relative h-[2px] w-full bg-white/10">
+            {VIDEO_STAGE_CUES.slice(1).map((cue) => (
+              <span
+                key={cue.stage}
+                aria-hidden="true"
+                style={{ left: `${(cue.startProgress * 100).toFixed(2)}%` }}
+                className="pointer-events-none absolute top-0 h-full w-px bg-white/30"
+              />
+            ))}
+            <div ref={progressBarRef} aria-hidden="true" className="h-full w-full origin-left scale-x-0 bg-[#18D2D9]" />
+          </div>
         </div>
       </div>
     </section>
