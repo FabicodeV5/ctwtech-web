@@ -9,6 +9,7 @@ import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
+import { PromotionsAndCatalogue } from './components/PromotionsAndCatalogue';
 import { SolutionDetailSkeleton } from './components/Skeleton';
 
 const SolutionDetailPage = lazy(() =>
@@ -78,6 +79,7 @@ export function App() {
             <>
               <HeroScrollStage onSelectSolution={navigateToSolution} />
               <SolutionsShowcase onSelectSolution={navigateToSolution} />
+              <PromotionsAndCatalogue onSelectSolution={navigateToSolution} />
             </>
           )}
         </main>
