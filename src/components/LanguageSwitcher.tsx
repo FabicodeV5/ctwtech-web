@@ -77,7 +77,7 @@ export function LanguageSwitcher() {
       ref={containerRef}
       role="group"
       aria-label={t.nav.languageSelectorLabel}
-      className="relative inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 p-1"
+      className="relative inline-flex shrink-0 items-center rounded-full border border-slate-200/90 bg-slate-100/95 p-1 shadow-2xs"
     >
       <div
         ref={pillRef}
@@ -87,8 +87,8 @@ export function LanguageSwitcher() {
       {SUPPORTED_LOCALES.map((code) => {
         const isActive = locale === code;
         const btnClass = isActive
-          ? 'ctwt-pressable relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider text-white transition-colors'
-          : 'ctwt-pressable relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider text-[#4B5563] transition-colors hover:text-[#030D22]';
+          ? 'ctwt-pressable relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold tracking-wider text-white transition-colors'
+          : 'ctwt-pressable relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold tracking-wider text-[#4B5563] transition-colors hover:text-[#030D22]';
         return (
           <button
             key={code}

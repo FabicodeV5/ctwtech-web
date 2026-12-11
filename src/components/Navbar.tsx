@@ -89,9 +89,15 @@ export function Navbar({
     }
   };
 
+  const navLinkClass =
+    'group relative whitespace-nowrap py-1 text-[11.5px] font-semibold tracking-[0.14em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]';
+
+  const activeBarClass =
+    'pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-center scale-x-0 rounded-full bg-[#18D2D9] transition-transform duration-250 group-hover:scale-x-100';
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
         <a
           href="#home"
           onClick={(e) => {
@@ -115,9 +121,10 @@ export function Navbar({
                 handleHomeLink('#home');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+            className={navLinkClass}
           >
-            {t.nav.home}
+            <span>{t.nav.home}</span>
+            <span aria-hidden="true" className={activeBarClass} />
           </a>
 
           <div
@@ -130,18 +137,24 @@ export function Navbar({
               type="button"
               onClick={handleSolutionsToggle}
               aria-expanded={solutionsOpen}
-              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
-                activeSolution
+              className={`group relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1 text-[11.5px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                activeSolution || solutionsOpen
                   ? 'text-[#0A2B6E]'
                   : 'text-[#4B5563] hover:text-[#0A2B6E]'
               }`}
             >
               <span>{t.nav.solutions}</span>
               <ChevronDown aria-hidden="true" className={chevronClass} />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-center rounded-full bg-[#18D2D9] transition-transform duration-250 ${
+                  activeSolution || solutionsOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+              />
             </button>
 
             {solutionsOpen && (
-              <div className="absolute top-full left-1/2 w-[36rem] -translate-x-1/3 pt-3">
+              <div className="absolute top-full left-1/2 w-[36rem] -translate-x-1/3 pt-3.5">
                 <div className="overflow-hidden rounded-3xl border border-slate-200/95 bg-white p-4 shadow-2xl shadow-[#030D22]/15">
                   <div className="border-b border-slate-100 px-3 pb-3">
                     <p className="text-xs font-medium text-slate-500">
@@ -204,10 +217,12 @@ export function Navbar({
                 handleHomeLink('#promotions');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+            className={navLinkClass}
           >
-            {t.nav.promotions}
+            <span>{t.nav.promotions}</span>
+            <span aria-hidden="true" className={activeBarClass} />
           </a>
+
           <a
             href="#catalogue"
             onClick={(e) => {
@@ -216,10 +231,12 @@ export function Navbar({
                 handleHomeLink('#catalogue');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+            className={navLinkClass}
           >
-            {t.nav.catalogue}
+            <span>{t.nav.catalogue}</span>
+            <span aria-hidden="true" className={activeBarClass} />
           </a>
+
           <a
             href="#company"
             onClick={(e) => {
@@ -228,10 +245,12 @@ export function Navbar({
                 handleHomeLink('#company');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+            className={navLinkClass}
           >
-            {t.nav.company}
+            <span>{t.nav.company}</span>
+            <span aria-hidden="true" className={activeBarClass} />
           </a>
+
           <a
             href="#contact"
             onClick={(e) => {
@@ -240,10 +259,12 @@ export function Navbar({
                 handleHomeLink('#contact');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+            className={navLinkClass}
           >
-            {t.nav.contact}
+            <span>{t.nav.contact}</span>
+            <span aria-hidden="true" className={activeBarClass} />
           </a>
+
           <a
             href="#speak-up"
             onClick={(e) => {
@@ -252,13 +273,13 @@ export function Navbar({
                 handleHomeLink('#speak-up');
               }
             }}
-            className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:text-[#1D4ED8]"
+            className="group relative whitespace-nowrap rounded-full border border-[#0A2B6E]/20 bg-[#0A2B6E]/5 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white"
           >
-            {t.nav.speakUp}
+            <span>{t.nav.speakUp}</span>
           </a>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitcher />
           <button
             type="button"
