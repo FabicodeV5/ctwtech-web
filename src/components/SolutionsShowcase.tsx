@@ -1,0 +1,203 @@
+import {
+  ArrowUpRight,
+  Camera,
+  Clock,
+  DoorOpen,
+  Network,
+  PhoneCall,
+  Radio,
+  Satellite,
+  ShieldCheck,
+  Wifi,
+  Wind,
+} from 'lucide-react';
+import { useLocale } from '../i18n/LocaleContext';
+import type { SecondarySolutionKey } from '../i18n/translations';
+import type { SolutionStageKey } from '../motion/scrollVideoController';
+import { SpotlightCard } from './SpotlightCard';
+
+const PRIMARY_KEYS: SolutionStageKey[] = [
+  'starlink',
+  'cctv',
+  'networking',
+  'air-conditioning',
+  'automatic-doors',
+  'access-control',
+];
+
+function PrimaryIcon({ stage }: { stage: SolutionStageKey }) {
+  const cls = 'h-6 w-6 text-[#0A2B6E] transition-colors duration-300 group-hover:text-[#18D2D9]';
+  switch (stage) {
+    case 'starlink':
+      return <Satellite className={cls} />;
+    case 'cctv':
+      return <Camera className={cls} />;
+    case 'networking':
+      return <Network className={cls} />;
+    case 'air-conditioning':
+      return <Wind className={cls} />;
+    case 'automatic-doors':
+      return <DoorOpen className={cls} />;
+    case 'access-control':
+      return <ShieldCheck className={cls} />;
+  }
+}
+
+function SecondaryIcon({ itemKey }: { itemKey: SecondarySolutionKey }) {
+  const cls = 'h-5 w-5 text-[#18D2D9]';
+  switch (itemKey) {
+    case 'pbx':
+      return <PhoneCall className={cls} />;
+    case 'wifi':
+      return <Wifi className={cls} />;
+    case 'time-attendance':
+      return <Clock className={cls} />;
+    case 'radio':
+      return <Radio className={cls} />;
+  }
+}
+
+export function SolutionsShowcase() {
+  const { t } = useLocale();
+
+  return (
+    <section id="solutions" className="relative bg-white py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        {/* Core 6 Solutions Bento Grid — Zero search/filter clutter, zero eyebrows, zero numbers */}
+        <div className="max-w-3xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#030D22] sm:text-4xl lg:text-5xl">
+            {t.solutionsSection.primaryHeading}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            {t.solutionsSection.primarySubheading}
+          </p>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {PRIMARY_KEYS.map((key) => {
+            const item = t.hero.solutions[key];
+            return (
+              <SpotlightCard
+                key={item.key}
+                id={item.key}
+                className="group scroll-mt-24 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-7 shadow-sm hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-xl hover:shadow-[#0A2B6E]/8"
+              >
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  <div>
+                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22]">
+                      <PrimaryIcon stage={item.key} />
+                    </div>
+
+                    <h3 className="font-display mt-6 text-xl font-bold text-[#030D22]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      {item.summary}
+                    </p>
+
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {item.specs.map((spec) => (
+                        <li
+                          key={spec}
+                          className="rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700"
+                        >
+                          {spec}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 border-t border-slate-200/70 pt-4">
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#0A2B6E] transition-colors group-hover:text-[#1D4ED8]"
+                    >
+                      <span>{t.solutionsSection.inquireLabel}</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </div>
+              </SpotlightCard>
+            );
+          })}
+        </div>
+
+        {/* Specialized Secondary Solutions — Architectural Photography Showcase */}
+        <div
+          id="specialized-systems"
+          className="mt-28 scroll-mt-24 rounded-[2rem] bg-gradient-to-br from-[#030D22] via-[#071A42] to-[#0A2B6E] p-8 text-white shadow-2xl shadow-[#030D22]/25 sm:p-12 lg:p-14"
+        >
+          <div className="max-w-3xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {t.solutionsSection.secondaryHeading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-200/90 sm:text-lg">
+              {t.solutionsSection.secondarySubheading}
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
+            {t.solutionsSection.secondaryItems.map((sec) => (
+              <SpotlightCard
+                key={sec.key}
+                id={sec.key}
+                className="group overflow-hidden rounded-3xl border border-white/15 bg-[#030D22]/75 shadow-xl"
+              >
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#071A42]">
+                    <img
+                      src={sec.imageSrc}
+                      alt={sec.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/20 to-transparent"
+                    />
+                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#18D2D9]/40 bg-[#030D22]/80 backdrop-blur-md">
+                      <SecondaryIcon itemKey={sec.key} />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-white">
+                        {sec.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                        {sec.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <div className="flex flex-wrap gap-2">
+                        {sec.highlights.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-[#18D2D9]/30 bg-[#18D2D9]/10 px-3 py-1 text-xs font-medium text-[#18D2D9]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors hover:text-[#18D2D9]"
+                      >
+                        <span>{t.solutionsSection.inquireLabel}</span>
+                        <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

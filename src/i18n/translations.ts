@@ -14,6 +14,8 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   zh: '中文',
 };
 
+export type SecondarySolutionKey = 'pbx' | 'wifi' | 'time-attendance' | 'radio';
+
 export interface NavSolutionLink {
   key: SolutionStageKey;
   label: string;
@@ -27,6 +29,15 @@ export interface HeroSolutionCard {
   specs: [string, string, string];
   ctaLabel: string;
   href: string;
+}
+
+export interface SecondarySolutionCard {
+  key: SecondarySolutionKey;
+  title: string;
+  summary: string;
+  highlights: [string, string];
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface TranslationDictionary {
@@ -54,6 +65,14 @@ export interface TranslationDictionary {
     scrollHint: string;
     videoAriaLabel: string;
     solutions: Record<SolutionStageKey, HeroSolutionCard>;
+  };
+  solutionsSection: {
+    primaryHeading: string;
+    primarySubheading: string;
+    inquireLabel: string;
+    secondaryHeading: string;
+    secondarySubheading: string;
+    secondaryItems: SecondarySolutionCard[];
   };
 }
 
@@ -86,7 +105,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subheadline:
         'Integrated satellite connectivity, intelligent surveillance, enterprise networking, climate engineering, automated entrances, and biometric security built for continuous operations.',
       primaryCta: 'View our products and services',
-      secondaryCta: 'Find Products and Solutions',
+      secondaryCta: 'Explore Specialized Systems',
       overviewCards: [
         'Low-Orbit Connectivity',
         'Intelligent Surveillance',
@@ -115,10 +134,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         networking: {
           key: 'networking',
-          title: 'Enterprise Networking & WiFi',
+          title: 'Enterprise Networking & Fiber',
           summary:
-            'Structured fiber backbones, managed switching, and high-density wireless networks architected to eliminate bottlenecks and downtime.',
-          specs: ['Structured Fiber & Cat6A', 'Managed Enterprise WiFi', 'Zero-Bottleneck Routing'],
+            'Structured fiber backbones, managed switching, and high-availability routing architected to eliminate bottlenecks and unplanned downtime.',
+          specs: ['Structured Fiber & Cat6A', 'Managed Core Switching', 'Zero-Bottleneck Routing'],
           ctaLabel: 'Explore Networking solutions',
           href: '#networking',
         },
@@ -144,12 +163,59 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           key: 'access-control',
           title: 'Biometric Access Control',
           summary:
-            'Multi-factor biometric terminals, smart locks, and centralized time-attendance software protecting every entry point across your organization.',
-          specs: ['Biometric & RFID Readers', 'Time Attendance Sync', 'Centralized Audit Trail'],
+            'Multi-factor biometric readers, smart electromagnetic locks, and centralized perimeter permissions protecting every entry point.',
+          specs: ['Biometric & RFID Readers', 'Electromagnetic Smart Locks', 'Centralized Audit Trail'],
           ctaLabel: 'Explore Access Control',
           href: '#access-control',
         },
       },
+    },
+    solutionsSection: {
+      primaryHeading: 'Core Technological Architecture',
+      primarySubheading:
+        'End-to-end engineering, installation, and local technical support tailored for residential, corporate, and industrial environments.',
+      inquireLabel: 'Request system consultation',
+      secondaryHeading: 'Specialized Communications & Workforce Systems',
+      secondarySubheading:
+        'Complementary enterprise platforms seamlessly integrated into your security and network backbone.',
+      secondaryItems: [
+        {
+          key: 'pbx',
+          title: 'Cloud & On-Premise PBX Telephony',
+          summary:
+            'Unified IP voice communications, executive desk consoles, automated attendants, and multi-branch call routing.',
+          highlights: ['SIP Trunking & VoIP Consoles', 'Hybrid Cloud / On-Premise'],
+          imageSrc: '/media/solutions/pbx.jpg',
+          imageAlt: 'Enterprise IP PBX desk telephone in a modern dark navy corporate office',
+        },
+        {
+          key: 'wifi',
+          title: 'Managed Enterprise WiFi',
+          summary:
+            'High-density wireless coverage with seamless roaming, guest captive portals, and centralized traffic telemetry.',
+          highlights: ['Seamless Multi-Floor Roaming', 'Centralized Cloud Controller'],
+          imageSrc: '/media/solutions/wifi.jpg',
+          imageAlt: 'Ceiling-mounted enterprise WiFi access point glowing with a cyan LED ring',
+        },
+        {
+          key: 'time-attendance',
+          title: 'Biometric Time Attendance',
+          summary:
+            'Touchless facial and fingerprint workforce terminals synchronized directly with payroll and shift scheduling.',
+          highlights: ['Facial & Fingerprint Terminals', 'Automated Shift & Payroll Sync'],
+          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageAlt: 'Wall-mounted biometric facial recognition and fingerprint attendance terminal',
+        },
+        {
+          key: 'radio',
+          title: 'VHF / UHF Tactical Radio Systems',
+          summary:
+            'Long-range digital two-way radio transceivers, base repeaters, and dispatch consoles for field, mining, and security fleets.',
+          highlights: ['Encrypted Digital VHF / UHF', 'Base Stations & Fleet Dispatch'],
+          imageSrc: '/media/solutions/radio.jpg',
+          imageAlt: 'Rugged digital two-way radio handset inside a corporate dispatch center',
+        },
+      ],
     },
   },
   fr: {
@@ -180,7 +246,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subheadline:
         'Connectivité satellite, vidéosurveillance intelligente, réseaux critiques, climatisation, portes automatisées et sécurité biométrique conçus pour la continuité.',
       primaryCta: 'Voir nos produits et services',
-      secondaryCta: 'Trouver des produits et solutions',
+      secondaryCta: 'Explorer les systèmes spécialisés',
       overviewCards: [
         'Connectivité Orbite Basse',
         'Surveillance Intelligente',
@@ -209,10 +275,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         networking: {
           key: 'networking',
-          title: 'Réseaux Corporatifs & WiFi',
+          title: 'Réseaux Corporatifs & Fibre',
           summary:
-            'Infrastructures fibre optique, commutation gérée et couverture WiFi haute densité conçues pour éliminer toute interruption.',
-          specs: ['Fibre & Câblage Structuré', 'WiFi Entreprise Géré', 'Routage Haute Disponibilité'],
+            'Infrastructures fibre optique, commutation gérée et routage haute disponibilité conçus pour éliminer toute interruption.',
+          specs: ['Fibre & Câblage Structuré', 'Commutation Cœur Gérée', 'Routage Haute Disponibilité'],
           ctaLabel: 'Découvrir nos réseaux',
           href: '#networking',
         },
@@ -238,12 +304,59 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           key: 'access-control',
           title: "Contrôle d'Accès Biométrique",
           summary:
-            'Terminaux biométriques, serrures électroniques et gestion des présences centralisée pour sécuriser chaque accès.',
-          specs: ['Lecteurs Biométriques & RFID', 'Gestion du Temps & Présence', "Journal d'Audit Centralisé"],
+            'Terminaux biométriques, serrures électromagnétiques et gestion centralisée des autorisations pour sécuriser chaque accès.',
+          specs: ['Lecteurs Biométriques & RFID', 'Serrures Électromagnétiques', "Journal d'Audit Centralisé"],
           ctaLabel: "Découvrir le contrôle d'accès",
           href: '#access-control',
         },
       },
+    },
+    solutionsSection: {
+      primaryHeading: 'Architecture Technologique Fondamentale',
+      primarySubheading:
+        'Ingénierie complète, déploiement sur site et support technique local pour résidences, bureaux et sites industriels.',
+      inquireLabel: 'Demander une consultation',
+      secondaryHeading: 'Communications Spécialisées & Gestion des Équipes',
+      secondarySubheading:
+        'Plateformes professionnelles complémentaires intégrées directement à votre infrastructure réseau et sécurité.',
+      secondaryItems: [
+        {
+          key: 'pbx',
+          title: 'Téléphonie IP PBX Cloud & Sur Site',
+          summary:
+            'Communications vocales unifiées, postes exécutifs HD, standards automatisés et routage multi-agences.',
+          highlights: ['Trunks SIP & Postes VoIP', 'Architecture Hybride Cloud'],
+          imageSrc: '/media/solutions/pbx.jpg',
+          imageAlt: 'Téléphone IP PBX professionnel dans un bureau moderne bleu nuit',
+        },
+        {
+          key: 'wifi',
+          title: 'Gestion WiFi Entreprise',
+          summary:
+            'Couverture sans fil haute densité avec itinérance transparente, portails invités sécurisés et télémétrie centralisée.',
+          highlights: ['Itinérance Multi-Étages', 'Contrôleur Cloud Centralisé'],
+          imageSrc: '/media/solutions/wifi.jpg',
+          imageAlt: "Point d'accès WiFi professionnel au plafond avec anneau LED cyan",
+        },
+        {
+          key: 'time-attendance',
+          title: 'Gestion Biométrique du Temps & Présence',
+          summary:
+            'Terminaux sans contact à reconnaissance faciale et empreinte digitale synchronisés avec la paie et les plannings.',
+          highlights: ['Reconnaissance Faciale & Empreinte', 'Synchronisation Paie & Horaires'],
+          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageAlt: 'Terminal mural biométrique de pointage et présence',
+        },
+        {
+          key: 'radio',
+          title: 'Systèmes Radio VHF / UHF',
+          summary:
+            'Émetteurs-récepteurs numériques longue portée, répéteurs et consoles de répartition pour équipes terrain et sécurité.',
+          highlights: ['Radio Numérique Chiffrée VHF/UHF', 'Stations de Base & Flottes'],
+          imageSrc: '/media/solutions/radio.jpg',
+          imageAlt: 'Radio numérique bidirectionnelle dans un centre de contrôle',
+        },
+      ],
     },
   },
   es: {
@@ -274,7 +387,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subheadline:
         'Conectividad satelital Starlink, videovigilancia inteligente, redes corporativas, climatización de precisión, puertas automáticas y control biométrico diseñados para operar sin pausas.',
       primaryCta: 'Ver nuestros productos y servicios',
-      secondaryCta: 'Encontrar productos y soluciones',
+      secondaryCta: 'Explorar sistemas especializados',
       overviewCards: [
         'Conectividad Satelital',
         'Videovigilancia IP',
@@ -303,10 +416,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         networking: {
           key: 'networking',
-          title: 'Redes Corporativas y WiFi',
+          title: 'Redes Corporativas y Fibra',
           summary:
-            'Cableado estructurado, fibra óptica, switching administrado y cobertura WiFi empresarial diseñados para máxima estabilidad.',
-          specs: ['Fibra Óptica y Cat6A', 'WiFi Empresarial Gestionado', 'Arquitectura Cero Cuellos'],
+            'Cableado estructurado, fibra óptica y switching administrado diseñados para máxima estabilidad y cero cuellos de botella.',
+          specs: ['Fibra Óptica y Cat6A', 'Switching Core Administrado', 'Arquitectura Cero Cuellos'],
           ctaLabel: 'Explorar infraestructura de redes',
           href: '#networking',
         },
@@ -332,12 +445,59 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           key: 'access-control',
           title: 'Control de Acceso Biométrico',
           summary:
-            'Terminales biométricas, cerraduras electrónicas e integración de asistencia laboral para blindar cada punto de entrada.',
-          specs: ['Lectores Biométricos y RFID', 'Control de Asistencia', 'Trazabilidad Centralizada'],
+            'Lectores biométricos multifactor, cerraduras electromagnéticas y permisos centralizados para blindar cada acceso.',
+          specs: ['Lectores Biométricos y RFID', 'Cerraduras Electromagnéticas', 'Trazabilidad Centralizada'],
           ctaLabel: 'Explorar control de acceso',
           href: '#access-control',
         },
       },
+    },
+    solutionsSection: {
+      primaryHeading: 'Arquitectura Tecnológica Principal',
+      primarySubheading:
+        'Ingeniería integral, instalación certificada y soporte técnico local para entornos residenciales, corporativos e industriales.',
+      inquireLabel: 'Solicitar asesoría técnica',
+      secondaryHeading: 'Comunicaciones Especializadas y Gestión Operativa',
+      secondarySubheading:
+        'Sistemas empresariales complementarios integrados de forma nativa a su red de datos y seguridad.',
+      secondaryItems: [
+        {
+          key: 'pbx',
+          title: 'Telefonía IP PBX en Nube y Local',
+          summary:
+            'Comunicaciones unificadas de voz IP, consolas ejecutivas de escritorio, operadora automática y enrutamiento multisucursal.',
+          highlights: ['Troncales SIP y Consolas VoIP', 'Despliegue Híbrido o en Nube'],
+          imageSrc: '/media/solutions/pbx.jpg',
+          imageAlt: 'Teléfono empresarial IP PBX sobre escritorio oscuro con iluminación cian',
+        },
+        {
+          key: 'wifi',
+          title: 'Gestión WiFi Empresarial',
+          summary:
+            'Cobertura inalámbrica de alta densidad con roaming continuo entre pisos, portales cautivos y telemetría centralizada.',
+          highlights: ['Roaming Continuo Multi-Nivel', 'Controlador Central en Nube'],
+          imageSrc: '/media/solutions/wifi.jpg',
+          imageAlt: 'Punto de acceso WiFi empresarial en techo con anillo LED cian',
+        },
+        {
+          key: 'time-attendance',
+          title: 'Control Biométrico de Asistencia',
+          summary:
+            'Terminales sin contacto de reconocimiento facial y huella digital sincronizadas con turnos laborales y nómina.',
+          highlights: ['Reconocimiento Facial y Huella', 'Sincronización de Turnos y Nómina'],
+          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageAlt: 'Terminal biométrico mural de asistencia y control horario',
+        },
+        {
+          key: 'radio',
+          title: 'Radiocomunicación Táctica VHF / UHF',
+          summary:
+            'Radios digitales bidireccionales de largo alcance, repetidoras base y consolas de despacho para flotas, minería y seguridad.',
+          highlights: ['Radio Digital Cifrada VHF / UHF', 'Estaciones Base y Despacho'],
+          imageSrc: '/media/solutions/radio.jpg',
+          imageAlt: 'Radio digital bidireccional en centro de despacho corporativo',
+        },
+      ],
     },
   },
   pt: {
@@ -368,7 +528,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subheadline:
         'Conectividade Starlink, monitoramento inteligente, redes corporativas, climatização de precisão, portas automáticas e controle biométrico para operações contínuas.',
       primaryCta: 'Ver nossos produtos e serviços',
-      secondaryCta: 'Encontrar produtos e soluções',
+      secondaryCta: 'Explorar sistemas especializados',
       overviewCards: [
         'Conectividade Satelital',
         'Monitoramento Inteligente',
@@ -397,10 +557,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         networking: {
           key: 'networking',
-          title: 'Redes Corporativas e WiFi',
+          title: 'Redes Corporativas e Fibra',
           summary:
-            'Infraestrutura em fibra óptica, switches gerenciáveis e redes sem fio de alta densidade projetadas para máxima disponibilidade.',
-          specs: ['Fibra Óptica e Cat6A', 'WiFi Corporativo Gerenciado', 'Roteamento de Alta Performance'],
+            'Infraestrutura em fibra óptica, switches gerenciáveis e roteamento de alta disponibilidade projetados para máxima performance.',
+          specs: ['Fibra Óptica e Cat6A', 'Switching Core Gerenciado', 'Roteamento de Alta Performance'],
           ctaLabel: 'Explorar soluções de rede',
           href: '#networking',
         },
@@ -426,12 +586,59 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           key: 'access-control',
           title: 'Controle de Acesso Biométrico',
           summary:
-            'Terminais biométricos, fechaduras eletrônicas e gestão integrada de ponto para proteger cada acesso da sua organização.',
-          specs: ['Leitores Biométricos e RFID', 'Gestão de Ponto Integrada', 'Auditoria Centralizada'],
+            'Terminais biométricos, fechaduras eletromagnéticas e auditoria centralizada para proteger cada acesso da sua organização.',
+          specs: ['Leitores Biométricos e RFID', 'Fechaduras Eletromagnéticas', 'Auditoria Centralizada'],
           ctaLabel: 'Explorar controle de acesso',
           href: '#access-control',
         },
       },
+    },
+    solutionsSection: {
+      primaryHeading: 'Arquitetura Tecnológica Principal',
+      primarySubheading:
+        'Engenharia completa, instalação especializada e suporte técnico local para ambientes residenciais, corporativos e industriais.',
+      inquireLabel: 'Solicitar consultoria técnica',
+      secondaryHeading: 'Comunicações Especializadas e Gestão Operacional',
+      secondarySubheading:
+        'Plataformas corporativas complementares integradas diretamente à sua infraestrutura de rede e segurança.',
+      secondaryItems: [
+        {
+          key: 'pbx',
+          title: 'Telefonia IP PBX em Nuvem e Local',
+          summary:
+            'Comunicações unificadas de voz IP, terminais executivos, atendimento automático e roteamento entre filiais.',
+          highlights: ['Troncos SIP e Consoles VoIP', 'Arquitetura Híbrida ou Nuvem'],
+          imageSrc: '/media/solutions/pbx.jpg',
+          imageAlt: 'Telefone IP PBX corporativo em escritório moderno azul-marinho',
+        },
+        {
+          key: 'wifi',
+          title: 'Gestão de WiFi Corporativo',
+          summary:
+            'Cobertura sem fio de alta densidade com roaming contínuo, portal de visitantes e telemetria centralizada.',
+          highlights: ['Roaming Contínuo Multi-Andar', 'Controlador Central em Nuvem'],
+          imageSrc: '/media/solutions/wifi.jpg',
+          imageAlt: 'Ponto de acesso WiFi corporativo no teto com anel LED ciano',
+        },
+        {
+          key: 'time-attendance',
+          title: 'Controle Biométrico de Ponto',
+          summary:
+            'Terminais sem contato por reconhecimento facial e digital sincronizados com escalas de trabalho e folha de pagamento.',
+          highlights: ['Reconhecimento Facial e Digital', 'Sincronização de Escalas e Folha'],
+          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageAlt: 'Terminal biométrico de controle de ponto na parede',
+        },
+        {
+          key: 'radio',
+          title: 'Sistemas de Rádio VHF / UHF',
+          summary:
+            'Rádios digitais bidirecionais de longo alcance, repetidoras e centrais de despacho para frotas, mineração e segurança.',
+          highlights: ['Rádio Digital Criptografado', 'Estações Base e Despacho'],
+          imageSrc: '/media/solutions/radio.jpg',
+          imageAlt: 'Rádio comunicador digital em central de operações',
+        },
+      ],
     },
   },
   zh: {
@@ -462,7 +669,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       subheadline:
         '融合 Starlink 低轨卫星通信、高清智能监控、企业级光纤网络、精密空调工程、智能自动门与生物识别门禁的可靠基础设施。',
       primaryCta: '查看我们的产品与服务',
-      secondaryCta: '查找产品与解决方案',
+      secondaryCta: '探索专业通信与管理系统',
       overviewCards: ['低轨卫星高速互联', '高清智能视觉安防', '生物识别门禁防护'],
       scrollHint: '向下滚动逐项探索核心科技方案',
       videoAriaLabel: '随滚动推进的 CT Williams Technologies 核心方案展示视频',
@@ -485,9 +692,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         networking: {
           key: 'networking',
-          title: '企业级网络与无线覆盖',
-          summary: '结构化光纤骨干网、托管交换与高密度企业 WiFi，消除带宽瓶颈与断网风险。',
-          specs: ['光纤与六类结构化布线', '高密度托管企业 WiFi', '高可用零瓶颈路由'],
+          title: '企业级光纤与核心网络',
+          summary: '结构化光纤骨干网、托管核心交换与高可用路由架构，彻底消除带宽瓶颈。',
+          specs: ['光纤与六类结构化布线', '托管核心交换矩阵', '高可用零瓶颈路由'],
           ctaLabel: '了解企业网络方案',
           href: '#networking',
         },
@@ -509,13 +716,54 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
         'access-control': {
           key: 'access-control',
-          title: '生物识别门禁与考勤控制',
-          summary: '集成人脸/指纹识别终端、智能电子锁与集中式考勤管理平台，守护每一道安全防线。',
-          specs: ['生物识别与加密门禁卡', '考勤排班实时同步', '全流程集中安全审计'],
+          title: '生物识别门禁控制',
+          summary: '多因素生物识别终端、智能电磁锁与集中权限审计平台，守护每一道安全入口。',
+          specs: ['生物识别与加密门禁卡', '高强度智能电磁锁', '全流程集中安全审计'],
           ctaLabel: '了解门禁控制方案',
           href: '#access-control',
         },
       },
+    },
+    solutionsSection: {
+      primaryHeading: '核心科技基础设施架构',
+      primarySubheading: '面向住宅、商业办公与工业园区的端到端方案设计、工程部署与本地技术运维。',
+      inquireLabel: '预约方案技术咨询',
+      secondaryHeading: '专业通信与智能考勤系统',
+      secondarySubheading: '与您的企业核心网络及安防架构无缝融合的专业级扩展平台。',
+      secondaryItems: [
+        {
+          key: 'pbx',
+          title: '云端与本地 IP PBX 语音通信',
+          summary: '统一 IP 语音总机、高清行政话机、自动语音导航及多分支机构呼叫路由。',
+          highlights: ['SIP 中继与高清 VoIP 话机', '云端与本地混合部署'],
+          imageSrc: '/media/solutions/pbx.jpg',
+          imageAlt: '现代深蓝办公室内的企业级 IP PBX 桌面电话',
+        },
+        {
+          key: 'wifi',
+          title: '企业级托管 WiFi 管理',
+          summary: '高密度无线网络覆盖，支持跨楼层无感漫游、访客认证门户与集中流量监控。',
+          highlights: ['跨区域无缝无线漫游', '云端集中无线控制器'],
+          imageSrc: '/media/solutions/wifi.jpg',
+          imageAlt: '带有青色指示灯环的吸顶式企业级 WiFi 接入点',
+        },
+        {
+          key: 'time-attendance',
+          title: '生物识别智能考勤系统',
+          summary: '无接触人脸与指纹识别考勤终端，实时同步排班管理与薪资核算数据。',
+          highlights: ['人脸与指纹双重识别', '排班与薪资自动同步'],
+          imageSrc: '/media/solutions/time-attendance.jpg',
+          imageAlt: '壁挂式生物识别人脸与指纹考勤终端',
+        },
+        {
+          key: 'radio',
+          title: 'VHF / UHF 数字无线电对讲系统',
+          summary: '远距离数字双向对讲机、中继基站与调度控制台，适用于矿区、车队与安保作业。',
+          highlights: ['加密数字 VHF / UHF 通信', '中继基站与车队集中调度'],
+          imageSrc: '/media/solutions/radio.jpg',
+          imageAlt: '调度中心桌面充电座上的专业数字对讲机',
+        },
+      ],
     },
   },
 };
