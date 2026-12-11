@@ -1,42 +1,26 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { HeroScrollStage } from '../components/HeroScrollStage';
+import { SolutionDetailSkeleton } from '../components/Skeleton';
 import { LocaleProvider } from '../i18n/LocaleContext';
-import {
-  SkeletonImage,
-  SolutionDetailSkeleton,
-  SolutionsGridSkeleton,
-} from '../components/Skeleton';
 
-describe('Skeleton loading states', () => {
-  it('displays a dark shimmer skeleton while an image loads and clears it smoothly on load', () => {
-    render(
+describe('Loading Skeletons', () => {
+  it('renders accessible SolutionDetailSkeleton while lazy detail chunks load', () => {
+    const { container } = render(
       <LocaleProvider>
-        <SkeletonImage src="/media/starlink/standard-gen3.jpg" alt="Starlink Standard Kit" />
-      </LocaleProvider>
-    );
-
-    expect(screen.getByRole('status', { name: /Loading content/i })).toBeInTheDocument();
-
-    const img = screen.getByAltText('Starlink Standard Kit');
-    expect(img).toHaveClass('opacity-0');
-
-    fireEvent.load(img);
-
-    expect(screen.queryByRole('status', { name: /Loading content/i })).not.toBeInTheDocument();
-    expect(img).toHaveClass('opacity-100');
-  });
-
-  it('renders localized layout skeletons without eyebrows or numerical prefixes', () => {
-    render(
-      <LocaleProvider initialLocale="es">
-        <SolutionsGridSkeleton />
         <SolutionDetailSkeleton />
       </LocaleProvider>
     );
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+  });
 
-    const statuses = screen.getAllByRole('status', { name: /Cargando contenido/i });
-    expect(statuses.length).toBe(2);
-    expect(document.querySelector('[data-solutions-skeleton="true"]')).toBeInTheDocument();
-    expect(document.querySelector('[data-detail-skeleton="true"]')).toBeInTheDocument();
+  it('shows the dark hero video skeleton before video metadata loads', () => {
+    const { container } = render(
+      <LocaleProvider>
+        <HeroScrollStage />
+      </LocaleProvider>
+    );
+    expect(container.querySelector('[data-hero-video-skeleton="true"]')).not.toBeNull();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 });

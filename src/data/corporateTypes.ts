@@ -7,18 +7,10 @@ export interface CorporateSectionContent {
   companyHeading: string;
   companyLead: string;
   companyStory: string;
-  companyStats: Array<{ value: string; label: string }>;
   pillars: CompanyPillar[];
   contactHeading: string;
   contactSubheading: string;
-  hqTitle: string;
-  hqAddress: string;
-  phonesLabel: string;
-  phones: string[];
   emailLabel: string;
-  email: string;
-  hoursLabel: string;
-  hoursValue: string;
   formTitle: string;
   nameLabel: string;
   namePlaceholder: string;
@@ -48,6 +40,5 @@ export interface CorporateSectionContent {
   footerTagline: string;
   footerSolutionsTitle: string;
   footerCompanyTitle: string;
-  footerHeadquartersTitle: string;
   footerRights: string;
 }

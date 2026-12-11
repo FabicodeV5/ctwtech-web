@@ -92,45 +92,6 @@ export function SkeletonImage({
   );
 }
 
-export function SolutionsGridSkeleton() {
-  const { t } = useLocale();
-
-  return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-label={t.loadingStatus}
-      data-solutions-skeleton="true"
-      className="mx-auto max-w-7xl px-5 py-24 lg:px-8"
-    >
-      <span className="sr-only">{t.loadingStatus}</span>
-      <div className="max-w-2xl space-y-4">
-        <SkeletonBlock className="h-10 w-3/4 rounded-2xl" />
-        <SkeletonBlock className="h-5 w-full rounded-xl" />
-        <SkeletonBlock className="h-5 w-2/3 rounded-xl" />
-      </div>
-
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, idx) => (
-          <div
-            key={idx}
-            className="rounded-3xl border border-slate-200/80 bg-slate-50/70 p-7"
-          >
-            <SkeletonBlock className="h-12 w-12 rounded-2xl" />
-            <SkeletonBlock className="mt-6 h-6 w-2/3 rounded-xl" />
-            <SkeletonBlock className="mt-3 h-4 w-full rounded-lg" />
-            <SkeletonBlock className="mt-2 h-4 w-5/6 rounded-lg" />
-            <div className="mt-6 flex gap-2">
-              <SkeletonBlock className="h-6 w-24 rounded-full" />
-              <SkeletonBlock className="h-6 w-28 rounded-full" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function SolutionDetailSkeleton() {
   const { t } = useLocale();
 

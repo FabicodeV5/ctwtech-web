@@ -12,6 +12,15 @@ export function CursorGlow() {
   const auraRef = useRef<DivOrNull>(null);
 
   useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      (window.matchMedia('(pointer: coarse)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return;
+    }
+
     const aura = auraRef.current;
     if (!aura) return;
 
