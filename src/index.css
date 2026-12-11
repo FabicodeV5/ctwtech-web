@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --ctwt-surface-white: #ffffff;
+  --ctwt-nav-text: #4b5563;
+  --ctwt-heading-dark: #0f172a;
+  --ctwt-hero-navy-950: #030d22;
+  --ctwt-hero-navy-900: #071a42;
+  --ctwt-hero-cobalt-800: #0a2b6e;
+  --ctwt-hero-electric-600: #1d4ed8;
+  --ctwt-accent-cyan-400: #18d2d9;
+
+  --font-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ctwt-surface-white);
+  color: var(--ctwt-heading-dark);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.ctwt-hero-backdrop {
+  background:
+    radial-gradient(circle at 64% 18%, rgba(29, 78, 216, 0.52) 0%, rgba(10, 43, 110, 0.25) 36%, transparent 68%),
+    radial-gradient(circle at 26% 72%, rgba(24, 210, 217, 0.16) 0%, transparent 48%),
+    linear-gradient(115deg, var(--ctwt-hero-navy-950) 0%, var(--ctwt-hero-navy-900) 46%, var(--ctwt-hero-cobalt-800) 100%);
+}
+
+.ctwt-dotted-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.ctwt-pressable {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 200ms ease;
+}
+
+.ctwt-pressable:active {
+  transform: scale(0.95);
+}
