@@ -47,7 +47,36 @@ export function HeroScrollStage({
   const controllerRef = useRef<DemandRafController | null>(null);
 
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
+  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string>(videoSrc);
   const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    setResolvedVideoSrc(videoSrc);
+    if (videoPreload !== 'auto') return;
+    if (typeof window === 'undefined' || /jsdom/i.test(navigator.userAgent)) return;
+    if (typeof fetch !== 'function' || typeof URL.createObjectURL !== 'function') return;
+
+    const abortController = new AbortController();
+    let objectUrl: string | null = null;
+
+    fetch(videoSrc, { signal: abortController.signal })
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
+      .then((blob) => {
+        if (abortController.signal.aborted) return;
+        objectUrl = URL.createObjectURL(blob);
+        setResolvedVideoSrc(objectUrl);
+      })
+      .catch(() => {
+        // Keep streaming directly from videoSrc on network/abort errors
+      });
+
+    return () => {
+      abortController.abort();
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+  }, [videoSrc, videoPreload]);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
   useEffect(() => {
@@ -71,6 +100,15 @@ export function HeroScrollStage({
         let videoPending = false;
 
         if (video && video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+          if (video.seeking) {
+            const currentRatio = clampProgress(video.currentTime / Math.max(0.05, video.duration - 0.03));
+            if (progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
+            }
+            const nextStage = resolveHeroStage(currentRatio);
+            setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+            return true;
+          }
           const syncedTime = syncVideoCurrentTime(video, smoothed);
           const targetTime = computeTargetVideoTime(smoothed, video.duration);
           videoPending = Math.abs(syncedTime - targetTime) > 0.02;
@@ -152,7 +190,7 @@ export function HeroScrollStage({
       <div className="ctwt-hero-backdrop sticky top-0 flex h-screen w-full items-center overflow-hidden">
         <video
           ref={videoRef}
-          src={videoSrc}
+          src={resolvedVideoSrc}
           poster={posterSrc}
           muted
           playsInline
