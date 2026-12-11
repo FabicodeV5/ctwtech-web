@@ -1,15 +1,21 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   getSolutionRouteHref,
   parseSolutionSlugFromHash,
   type SolutionSlug,
-} from './data/solutionCatalog';
+} from './data/solutionRoutes';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { CursorGlow } from './components/CursorGlow';
 import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
-import { SolutionDetailPage } from './components/SolutionDetailPage';
+import { SolutionDetailSkeleton } from './components/Skeleton';
+
+const SolutionDetailPage = lazy(() =>
+  import('./components/SolutionDetailPage').then((module) => ({
+    default: module.SolutionDetailPage,
+  }))
+);
 
 export function App() {
   const [activeSolution, setActiveSolution] = useState<SolutionSlug | null>(() =>
@@ -61,11 +67,13 @@ export function App() {
         />
         <main>
           {activeSolution ? (
-            <SolutionDetailPage
-              slug={activeSolution}
-              onBackHome={navigateToHome}
-              onSelectSolution={navigateToSolution}
-            />
+            <Suspense fallback={<SolutionDetailSkeleton />}>
+              <SolutionDetailPage
+                slug={activeSolution}
+                onBackHome={navigateToHome}
+                onSelectSolution={navigateToSolution}
+              />
+            </Suspense>
           ) : (
             <>
               <HeroScrollStage onSelectSolution={navigateToSolution} />

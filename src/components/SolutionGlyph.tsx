@@ -10,7 +10,7 @@ import {
   Wifi,
   Wind,
 } from 'lucide-react';
-import type { SolutionSlug } from '../data/solutionCatalog';
+import type { SolutionSlug } from '../data/solutionRoutes';
 
 interface SolutionGlyphProps {
   slug: SolutionSlug;

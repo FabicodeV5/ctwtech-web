@@ -3,7 +3,7 @@ import {
   SOLUTION_PAGE_UI,
   getSolutionRouteHref,
   type SolutionSlug,
-} from '../data/solutionCatalog';
+} from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import type { SolutionStageKey } from '../motion/scrollVideoController';
 import { SkeletonImage } from './Skeleton';

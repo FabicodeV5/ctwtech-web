@@ -66,7 +66,7 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     await user.click(screen.getByRole('button', { name: '中文' }));
 
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 2,
         name: /Starlink 全系硬件套装与详细技术规格/,
       })
@@ -108,9 +108,9 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
     await user.click(within(primaryNav).getByRole('link', { name: 'Starlink Satellite' }));
 
-    await user.click(screen.getByRole('link', { name: 'Radio Communications' }));
+    await user.click(await screen.findByRole('link', { name: 'Radio Communications' }));
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 1,
         name: /VHF \/ UHF Digital Tactical Radio Systems/i,
       })

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionCatalog';
+import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import {
   HERO_SCROLL_POSTER_SRC,

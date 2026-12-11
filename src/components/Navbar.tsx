@@ -4,7 +4,7 @@ import {
   SOLUTION_PAGE_UI,
   getAllSolutionsForNav,
   type SolutionSlug,
-} from '../data/solutionCatalog';
+} from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
