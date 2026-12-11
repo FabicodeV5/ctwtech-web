@@ -281,3 +281,14 @@ body {
     font-size: 16px !important;
   }
 }
+
+/* === CTWT Company Blueprint Backdrop === */
+.ctwt-company-backdrop {
+  background-color: #030D22;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(24, 210, 217, 0.14), transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(10, 43, 110, 0.45), transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}

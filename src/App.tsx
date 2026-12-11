@@ -77,6 +77,9 @@ export function App() {
       window.history.pushState({ solution: slug }, '', targetHash);
     }
     setPromotionsActive(false);
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    }
     setActiveSolution(slug);
     scrollToTop();
     focusMain();
