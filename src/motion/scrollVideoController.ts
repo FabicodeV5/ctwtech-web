@@ -1,7 +1,8 @@
+import { withBaseUrl } from '../utils/assetUrl';
 import cueManifest from './videoCuePoints.json';
 
-export const HERO_SCROLL_VIDEO_SRC = '/media/hero-scroll.mp4';
-export const HERO_SCROLL_POSTER_SRC = '/media/hero-scroll-poster.webp';
+export const HERO_SCROLL_VIDEO_SRC = withBaseUrl('/media/hero-scroll.mp4');
+export const HERO_SCROLL_POSTER_SRC = withBaseUrl('/media/hero-scroll-poster.webp');
 
 export const HERO_STAGE_KEYS = [
   'overview',
