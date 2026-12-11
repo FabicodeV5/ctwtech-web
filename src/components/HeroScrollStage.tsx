@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
+import { getHeroVideoPreload } from '../motion/mediaPreload';
 import {
   createDemandRafController,
   isReducedMotionPreferred,
@@ -45,6 +46,7 @@ export function HeroScrollStage({
   const copyWrapRef = useRef<DivElementOrNull>(null);
   const controllerRef = useRef<DemandRafController | null>(null);
 
+  const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
   const [videoReady, setVideoReady] = useState(false);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
@@ -158,7 +160,7 @@ export function HeroScrollStage({
           poster={posterSrc}
           muted
           playsInline
-          preload="auto"
+          preload={videoPreload}
           aria-label={t.hero.videoAriaLabel}
           onLoadedMetadata={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}

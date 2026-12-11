@@ -5,3 +5,7 @@ dist/
 *.log
 .DS_Store
 coverage/
+
+# Local raw media backups
+.local-media/
+public/media/*-source.*
