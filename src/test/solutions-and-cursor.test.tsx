@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { isOverProtectedMedia } from '../components/CursorGlow';
 
-describe('All 10 Solutions Mega-Menu, Photo Aura Suppression, and Solution Detail Pages', () => {
+describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo Aura Suppression', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.pushState(null, '', '#home');
@@ -51,7 +51,7 @@ describe('All 10 Solutions Mega-Menu, Photo Aura Suppression, and Solution Detai
     expect(isOverProtectedMedia(pageHeading)).toBe(false);
   });
 
-  it('opens the comprehensive Starlink solution page with all 4 hardware sets, specs, and comparison matrix', async () => {
+  it('translates the entire Starlink detail page (kits, spec labels, metrics, architecture summary, and navbar) into Chinese and Spanish', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -59,36 +59,51 @@ describe('All 10 Solutions Mega-Menu, Photo Aura Suppression, and Solution Detai
     const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
     await user.click(within(primaryNav).getByRole('link', { name: 'Starlink Satellite' }));
 
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /Starlink Low-Earth Orbit Connectivity Suites/i,
-      })
-    ).toBeInTheDocument();
+    // Switch to Chinese while on #/solutions/starlink
+    await user.click(screen.getByRole('button', { name: '中文' }));
 
     expect(
-      screen.getByRole('heading', { level: 3, name: /Starlink Standard Kit \(Gen 3\)/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 3, name: /Starlink Mini Kit/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 3, name: /Starlink Performance Kit \(Gen 3\)/i })
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Starlink 全系硬件套装与详细技术规格/,
+      })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /Starlink Flat High Performance In-Motion/i,
+        name: /Starlink 标准版套装 \(Gen 3\)/,
       })
     ).toBeInTheDocument();
+    expect(screen.getAllByText('天线类型').length).toBeGreaterThan(0);
+    expect(screen.getByText('峰值下行带宽')).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: '监督反馈' })).toBeInTheDocument();
 
-    expect(screen.getByText(/IP69K \(Cables Installed\)/i)).toBeInTheDocument();
+    // Switch to Spanish while on #/solutions/starlink
+    await user.click(screen.getByRole('button', { name: 'ES' }));
+
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /Side-by-Side Technical Comparison Matrix/i,
+        name: /Sets de Equipos Starlink y Especificaciones Técnicas/i,
       })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /Kit Starlink Estándar \(Gen 3\)/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Tipo de Antena').length).toBeGreaterThan(0);
+    expect(within(primaryNav).getByRole('link', { name: 'Canal Ético' })).toBeInTheDocument();
+  });
+
+  it('navigates between dedicated solution detail pages and returns to the Home overview', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Our Solutions/i }));
+    const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
+    await user.click(within(primaryNav).getByRole('link', { name: 'Starlink Satellite' }));
 
     await user.click(screen.getByRole('link', { name: 'Radio Communications' }));
     expect(

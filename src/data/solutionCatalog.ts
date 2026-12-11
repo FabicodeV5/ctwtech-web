@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/translations';
+import { localizeSolutionDetail } from './solutionLocalizer';
 
 export const ALL_SOLUTION_SLUGS = [
   'starlink',
@@ -1410,12 +1411,7 @@ export function getSolutionDetail(locale: Locale, slug: SolutionSlug): SolutionD
   const base = EN_CATALOG[slug];
   if (locale === 'en') return base;
   const override = LOCALIZED_META[locale][slug];
-  return {
-    ...base,
-    navLabel: override.navLabel,
-    title: override.title,
-    lead: override.lead,
-  };
+  return localizeSolutionDetail(base, locale, override);
 }
 
 export function getAllSolutionsForNav(
