@@ -11,7 +11,7 @@ import {
 describe('Navbar and Scroll Hero public seams', () => {
   it('renders English as the default primary language with zero eyebrows or numbered headings', () => {
     window.localStorage.clear();
-    render(<App/>);
+    render(<App />);
 
     const heading = screen.getByRole('heading', {
       level: 1,
@@ -27,7 +27,7 @@ describe('Navbar and Scroll Hero public seams', () => {
   it('switches across French, Spanish, Portuguese, Chinese, and back to English', async () => {
     window.localStorage.clear();
     const user = userEvent.setup();
-    render(<App/>);
+    render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'FR' }));
     expect(document.documentElement.lang).toBe('fr');

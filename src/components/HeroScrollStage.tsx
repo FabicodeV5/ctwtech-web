@@ -17,14 +17,18 @@ interface HeroScrollStageProps {
   posterSrc?: string;
 }
 
+type SectionElementOrNull = HTMLElement | null;
+type VideoElementOrNull = HTMLVideoElement | null;
+type DivElementOrNull = HTMLDivElement | null;
+
 export function HeroScrollStage({
   videoSrc = HERO_SCROLL_VIDEO_SRC,
   posterSrc = HERO_SCROLL_POSTER_SRC,
 }: HeroScrollStageProps) {
   const { t } = useLocale();
-  const trackRef = useRef<HTMLElement null |>(null);
-  const videoRef = useRef<HTMLVideoElement null |>(null);
-  const progressBarRef = useRef<HTMLDivElement null |>(null);
+  const trackRef = useRef<SectionElementOrNull>(null);
+  const videoRef = useRef<VideoElementOrNull>(null);
+  const progressBarRef = useRef<DivElementOrNull>(null);
   const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
@@ -53,6 +57,10 @@ export function HeroScrollStage({
     };
   }, []);
 
+  const videoClass = videoReady
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity duration-700'
+    : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
+
   return (
     <section
       id="home"
@@ -72,9 +80,7 @@ export function HeroScrollStage({
           onLoadedMetadata={() => setVideoReady(true)}
           onError={() => setVideoReady(false)}
           data-video-ready={videoReady ? 'true' : 'false'}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            videoReady ? 'opacity-80' : 'opacity-0'
-          }`}
+          className={videoClass}
         />
 
         <div
@@ -124,7 +130,7 @@ export function HeroScrollStage({
                 className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/20 hover:bg-[#22e2e9]"
               >
                 <span>{t.hero.primaryCta}</span>
-                <ArrowRight className="h-4 w-4"/>
+                <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
@@ -134,7 +140,7 @@ export function HeroScrollStage({
                 <span className="underline decoration-[#18D2D9]/70 underline-offset-4">
                   {t.hero.secondaryCta}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#18D2D9]"/>
+                <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
               </a>
             </div>
           </div>

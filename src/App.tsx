@@ -6,9 +6,9 @@ export function App() {
   return (
     <LocaleProvider>
       <div className="min-h-screen bg-white text-[#0F172A]">
-        <Navbar/>
+        <Navbar />
         <main>
-          <HeroScrollStage/>
+          <HeroScrollStage />
         </main>
       </div>
     </LocaleProvider>

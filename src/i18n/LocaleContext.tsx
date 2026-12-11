@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   DEFAULT_LOCALE,
   TRANSLATIONS,
@@ -7,7 +7,7 @@ import {
   type TranslationDictionary,
 } from './translations';
 
-interface LocaleContextValue {
+export interface LocaleContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
   t: TranslationDictionary;
@@ -15,9 +15,9 @@ interface LocaleContextValue {
 
 const STORAGE_KEY = 'ctwt.locale';
 
-const LocaleContext = createContext<LocaleContextValue null |>(null);
+const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
 
-interface LocaleProviderProps {
+export interface LocaleProviderProps {
   children: ReactNode;
   initialLocale?: Locale;
 }
@@ -35,7 +35,7 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     window.localStorage.setItem(STORAGE_KEY, locale);
   }, [locale]);
 
-  const value = useMemo<LocaleContextValue>(
+  const value = useMemo(
     () => ({
       locale,
       setLocale: setLocaleState,
@@ -44,7 +44,7 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     [locale]
   );
 
-  return <LocaleContext.Provider value="{value}">{children}</LocaleContext.Provider>;
+  return React.createElement(LocaleContext.Provider, { value }, children);
 }
 
 export function useLocale(): LocaleContextValue {

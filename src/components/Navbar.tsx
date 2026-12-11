@@ -8,6 +8,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
 
+  const chevronClass = solutionsOpen
+    ? 'h-3.5 w-3.5 rotate-180 text-[#0A2B6E] transition-transform duration-200'
+    : 'h-3.5 w-3.5 transition-transform duration-200';
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
@@ -40,8 +44,8 @@ export function Navbar() {
               aria-expanded={solutionsOpen}
               className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
             >
-              {t.nav.solutions}
-              <ChevronDown ${ '' 'rotate-180 : ? className="{`h-3.5" duration-200 solutionsOpen text-[#0A2B6E]' transition-transform w-3.5 }`}/>
+              <span>{t.nav.solutions}</span>
+              <ChevronDown className={chevronClass} />
             </button>
 
             {solutionsOpen && (
@@ -95,7 +99,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitcher/>
+          <LanguageSwitcher />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -103,7 +107,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-[#030D22] lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>

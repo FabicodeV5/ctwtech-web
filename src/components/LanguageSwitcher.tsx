@@ -10,11 +10,14 @@ interface ClipInsets {
   l: number;
 }
 
+type DivElementOrNull = HTMLDivElement | null;
+type ButtonMap = Record<Locale, HTMLButtonElement | null>;
+
 export function LanguageSwitcher() {
   const { locale, setLocale, t } = useLocale();
-  const containerRef = useRef<HTMLDivElement null |>(null);
-  const pillRef = useRef<HTMLDivElement null |>(null);
-  const buttonRefs = useRef<Record<Locale, HTMLButtonElement | null>>({
+  const containerRef = useRef<DivElementOrNull>(null);
+  const pillRef = useRef<DivElementOrNull>(null);
+  const buttonRefs = useRef<ButtonMap>({
     en: null,
     fr: null,
     es: null,
@@ -61,7 +64,8 @@ export function LanguageSwitcher() {
     }
 
     const fwd = to.l >= st.l;
-    const [lead, trail] = fwd ? (['r', 'l'] as const) : (['l', 'r'] as const);
+    const lead = fwd ? 'r' : 'l';
+    const trail = fwd ? 'l' : 'r';
 
     gsap.to(st, { [lead]: to[lead], duration: 0.32, ease: 'power3.out', onUpdate: paint });
     gsap.to(st, { [trail]: to[trail], duration: 0.5, ease: 'power3.inOut', onUpdate: paint });
@@ -82,6 +86,9 @@ export function LanguageSwitcher() {
       />
       {SUPPORTED_LOCALES.map((code) => {
         const isActive = locale === code;
+        const btnClass = isActive
+          ? 'ctwt-pressable relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider text-white transition-colors'
+          : 'ctwt-pressable relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider text-[#4B5563] transition-colors hover:text-[#030D22]';
         return (
           <button
             key={code}
@@ -91,9 +98,7 @@ export function LanguageSwitcher() {
             type="button"
             onClick={() => setLocale(code)}
             aria-pressed={isActive}
-            className={`ctwt-pressable relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider transition-colors ${
-              isActive ? 'text-white' : 'text-[#4B5563] hover:text-[#030D22]'
-            }`}
+            className={btnClass}
           >
             {LOCALE_LABELS[code]}
           </button>
