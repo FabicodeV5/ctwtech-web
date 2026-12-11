@@ -1,4 +1,16 @@
 import '@testing-library/jest-dom/vitest';
+import { vi } from 'vitest';
+
+vi.mock('gsap/ScrollTrigger', () => ({
+  ScrollTrigger: {
+    name: 'scrollTrigger',
+    register: () => {},
+    create: () => ({ kill: () => {} }),
+    refresh: () => {},
+    killAll: () => {},
+    getAll: () => [],
+  },
+}));
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

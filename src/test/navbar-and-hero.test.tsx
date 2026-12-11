@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -17,9 +17,10 @@ describe('Navbar, BrandLogo, and Calibrated Smooth Scroll Hero public seams', ()
     window.localStorage.clear();
     render(<App />);
 
-    expect(screen.getByRole('link', { name: /C T Williams Technologies Inc\./i })).toBeInTheDocument();
-    expect(screen.getByText('CT WILLIAMS')).toBeInTheDocument();
-    expect(screen.getByText('TECHNOLOGIES Inc.')).toBeInTheDocument();
+    const header = screen.getByRole('banner');
+    expect(within(header).getByRole('link', { name: /C T Williams Technologies Inc\./i })).toBeInTheDocument();
+    expect(within(header).getByText('CT WILLIAMS')).toBeInTheDocument();
+    expect(within(header).getByText('TECHNOLOGIES Inc.')).toBeInTheDocument();
 
     const heading = screen.getByRole('heading', {
       level: 1,

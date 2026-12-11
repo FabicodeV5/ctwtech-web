@@ -10,6 +10,8 @@ import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
 import { PromotionsAndCatalogue } from './components/PromotionsAndCatalogue';
+import { CompanyAndContact } from './components/CompanyAndContact';
+import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
 import { SolutionDetailSkeleton } from './components/Skeleton';
 
 const SolutionDetailPage = lazy(() =>
@@ -25,8 +27,7 @@ export function App() {
 
   useEffect(() => {
     const syncFromHash = () => {
-      const next = parseSolutionSlugFromHash(window.location.hash);
-      setActiveSolution(next);
+      setActiveSolution(parseSolutionSlugFromHash(window.location.hash));
     };
 
     window.addEventListener('hashchange', syncFromHash);
@@ -80,9 +81,14 @@ export function App() {
               <HeroScrollStage onSelectSolution={navigateToSolution} />
               <SolutionsShowcase onSelectSolution={navigateToSolution} />
               <PromotionsAndCatalogue onSelectSolution={navigateToSolution} />
+              <CompanyAndContact />
             </>
           )}
         </main>
+        <SpeakUpAndFooter
+          onSelectSolution={navigateToSolution}
+          onNavigateHome={navigateToHome}
+        />
       </div>
     </LocaleProvider>
   );

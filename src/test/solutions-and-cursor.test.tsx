@@ -108,7 +108,7 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     const primaryNav = screen.getByRole('navigation', { name: 'Primary' });
     await user.click(within(primaryNav).getByRole('link', { name: 'Starlink Satellite' }));
 
-    await user.click(await screen.findByRole('link', { name: 'Radio Communications' }));
+    await user.click(await within(screen.getByRole('main')).findByRole('link', { name: 'Radio Communications' }));
     expect(
       await screen.findByRole('heading', {
         level: 1,
