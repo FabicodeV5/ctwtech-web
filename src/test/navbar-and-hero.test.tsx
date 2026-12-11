@@ -5,6 +5,7 @@ import { App } from '../App';
 import {
   clampProgress,
   computeTargetVideoTime,
+  resolveHeroStage,
   syncVideoCurrentTime,
 } from '../motion/scrollVideoController';
 
@@ -21,7 +22,8 @@ describe('Navbar and Scroll Hero public seams', () => {
     expect(heading).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
     expect(heading.textContent).not.toMatch(/^\s*\d+/);
-    expect(screen.getByRole('link', { name: /View our products and services/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Starlink' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Access Control' })).toBeInTheDocument();
   });
 
   it('switches across French, Spanish, Portuguese, Chinese, and back to English', async () => {
@@ -46,6 +48,7 @@ describe('Navbar and Scroll Hero public seams', () => {
         name: /Brindamos soluciones tecnológicas/i,
       })
     ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Puertas Automáticas' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'PT' }));
     expect(document.documentElement.lang).toBe('pt');
@@ -69,7 +72,15 @@ describe('Navbar and Scroll Hero public seams', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('computes and synchronizes scroll-scrubbed video time safely across boundaries', () => {
+  it('maps scroll progress sequentially from overview logo stage through all six solutions ending on access-control', () => {
+    expect(resolveHeroStage(0)).toBe('overview');
+    expect(resolveHeroStage(0.2)).toBe('starlink');
+    expect(resolveHeroStage(0.35)).toBe('cctv');
+    expect(resolveHeroStage(0.5)).toBe('networking');
+    expect(resolveHeroStage(0.65)).toBe('air-conditioning');
+    expect(resolveHeroStage(0.8)).toBe('automatic-doors');
+    expect(resolveHeroStage(1)).toBe('access-control');
+
     expect(clampProgress(-0.4)).toBe(0);
     expect(clampProgress(1.8)).toBe(1);
     expect(computeTargetVideoTime(0.5, 10)).toBeCloseTo(4.98, 2);

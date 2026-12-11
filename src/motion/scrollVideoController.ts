@@ -1,11 +1,36 @@
 export const HERO_SCROLL_VIDEO_SRC = '/media/hero-scroll.mp4';
 export const HERO_SCROLL_POSTER_SRC = '/media/hero-scroll-poster.webp';
 
+export const HERO_STAGE_KEYS = [
+  'overview',
+  'starlink',
+  'cctv',
+  'networking',
+  'air-conditioning',
+  'automatic-doors',
+  'access-control',
+] as const;
+
+export type HeroStageKey = (typeof HERO_STAGE_KEYS)[number];
+export type SolutionStageKey = Exclude<HeroStageKey, 'overview'>;
+
 export function clampProgress(progress: number): number {
   if (!Number.isFinite(progress)) return 0;
   if (progress <= 0) return 0;
   if (progress >= 1) return 1;
   return progress;
+}
+
+export function resolveHeroStage(progress: number): HeroStageKey {
+  const clamped = clampProgress(progress);
+  if (clamped >= 0.999) {
+    return 'access-control';
+  }
+  const index = Math.min(
+    HERO_STAGE_KEYS.length - 1,
+    Math.floor(clamped * HERO_STAGE_KEYS.length)
+  );
+  return HERO_STAGE_KEYS[index];
 }
 
 export function computeTargetVideoTime(progress: number, durationSeconds: number): number {
