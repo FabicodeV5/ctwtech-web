@@ -10,8 +10,9 @@
   --ctwt-hero-electric-600: #1d4ed8;
   --ctwt-accent-cyan-400: #18d2d9;
 
-  --font-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -30,7 +31,7 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .ctwt-hero-backdrop {
@@ -202,4 +203,14 @@ textarea,
   .ctwt-skeleton-dark::after {
     animation: none;
   }
+}
+
+.font-mono,
+code {
+  font-family: var(--font-mono);
+}
+
+table,
+dl {
+  font-variant-numeric: tabular-nums;
 }
