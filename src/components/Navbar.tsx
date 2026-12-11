@@ -1,23 +1,64 @@
 import { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import {
+  SOLUTION_PAGE_UI,
+  getAllSolutionsForNav,
+  type SolutionSlug,
+} from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
 import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { SolutionGlyph } from './SolutionGlyph';
 
-export function Navbar() {
-  const { t } = useLocale();
+interface NavbarProps {
+  activeSolution?: SolutionSlug | null;
+  onNavigateHome?: (sectionHash?: string) => void;
+  onSelectSolution?: (slug: SolutionSlug) => void;
+}
+
+export function Navbar({
+  activeSolution = null,
+  onNavigateHome,
+  onSelectSolution,
+}: NavbarProps) {
+  const { locale, t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+
+  const allSolutions = getAllSolutionsForNav(locale);
+  const uiText = SOLUTION_PAGE_UI[locale];
 
   const chevronClass = solutionsOpen
     ? 'h-3.5 w-3.5 rotate-180 text-[#0A2B6E] transition-transform duration-200'
     : 'h-3.5 w-3.5 transition-transform duration-200';
+
+  const handleHomeLink = (hash: string) => {
+    setMobileOpen(false);
+    setSolutionsOpen(false);
+    if (onNavigateHome) {
+      onNavigateHome(hash);
+    }
+  };
+
+  const handleSolutionClick = (slug: SolutionSlug) => {
+    setMobileOpen(false);
+    setSolutionsOpen(false);
+    if (onSelectSolution) {
+      onSelectSolution(slug);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 lg:px-8">
         <a
           href="#home"
+          onClick={(e) => {
+            if (activeSolution && onNavigateHome) {
+              e.preventDefault();
+              handleHomeLink('#home');
+            }
+          }}
           aria-label={t.brandName}
           className="shrink-0 transition-opacity hover:opacity-90"
         >
@@ -27,6 +68,12 @@ export function Navbar() {
         <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
           <a
             href="#home"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#home');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
           >
             {t.nav.home}
@@ -41,25 +88,65 @@ export function Navbar() {
               type="button"
               onClick={() => setSolutionsOpen((prev) => !prev)}
               aria-expanded={solutionsOpen}
-              className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
+                activeSolution
+                  ? 'text-[#0A2B6E]'
+                  : 'text-[#4B5563] hover:text-[#0A2B6E]'
+              }`}
             >
               <span>{t.nav.solutions}</span>
               <ChevronDown className={chevronClass} />
             </button>
 
             {solutionsOpen && (
-              <div className="absolute top-full left-0 w-64 pt-3">
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/10">
-                  {t.nav.solutionItems.map((item) => (
-                    <a
-                      key={item.key}
-                      href={item.href}
-                      onClick={() => setSolutionsOpen(false)}
-                      className="block rounded-xl px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0A2B6E]"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
+              <div className="absolute top-full left-1/2 w-[36rem] -translate-x-1/3 pt-3">
+                <div className="overflow-hidden rounded-3xl border border-slate-200/95 bg-white p-4 shadow-2xl shadow-[#030D22]/15">
+                  <div className="border-b border-slate-100 px-3 pb-3">
+                    <p className="text-xs font-medium text-slate-500">
+                      {uiText.allTenMenuSubtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-1.5">
+                    {allSolutions.map((item) => {
+                      const isCurrent = activeSolution === item.slug;
+                      return (
+                        <a
+                          key={item.slug}
+                          href={item.href}
+                          onClick={(e) => {
+                            if (onSelectSolution) {
+                              e.preventDefault();
+                              handleSolutionClick(item.slug);
+                            }
+                          }}
+                          className={`group flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all ${
+                            isCurrent
+                              ? 'bg-[#030D22] text-white shadow-md'
+                              : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#0A2B6E]'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <span
+                              className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
+                                isCurrent
+                                  ? 'border-[#18D2D9]/40 bg-[#0A2B6E] text-[#18D2D9]'
+                                  : 'border-slate-200 bg-white text-[#0A2B6E] group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]'
+                              }`}
+                            >
+                              <SolutionGlyph slug={item.slug} className="h-4 w-4" />
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
+                          <ArrowUpRight
+                            className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                              isCurrent ? 'text-[#18D2D9]' : 'text-slate-400 group-hover:text-[#0A2B6E]'
+                            }`}
+                          />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
@@ -67,30 +154,60 @@ export function Navbar() {
 
           <a
             href="#promotions"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#promotions');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
           >
             {t.nav.promotions}
           </a>
           <a
             href="#catalogue"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#catalogue');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
           >
             {t.nav.catalogue}
           </a>
           <a
             href="#company"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#company');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
           >
             {t.nav.company}
           </a>
           <a
             href="#contact"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#contact');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
           >
             {t.nav.contact}
           </a>
           <a
             href="#speak-up"
+            onClick={(e) => {
+              if (activeSolution && onNavigateHome) {
+                e.preventDefault();
+                handleHomeLink('#speak-up');
+              }
+            }}
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:text-[#1D4ED8]"
           >
             {t.nav.speakUp}
@@ -116,7 +233,7 @@ export function Navbar() {
           <div className="flex flex-col gap-3">
             <a
               href="#home"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#home')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.home}
@@ -125,50 +242,56 @@ export function Navbar() {
               <span className="text-xs font-semibold tracking-[0.12em] text-[#030D22] uppercase">
                 {t.nav.solutions}
               </span>
-              <div className="grid grid-cols-2 gap-1.5 pt-1">
-                {t.nav.solutionItems.map((item) => (
+              <div className="grid grid-cols-1 gap-1.5 pt-1 sm:grid-cols-2">
+                {allSolutions.map((item) => (
                   <a
-                    key={item.key}
+                    key={item.slug}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700"
+                    onClick={(e) => {
+                      if (onSelectSolution) {
+                        e.preventDefault();
+                        handleSolutionClick(item.slug);
+                      }
+                    }}
+                    className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
                   >
-                    {item.label}
+                    <SolutionGlyph slug={item.slug} className="h-4 w-4 text-[#0A2B6E]" />
+                    <span>{item.label}</span>
                   </a>
                 ))}
               </div>
             </div>
             <a
               href="#promotions"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#promotions')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.promotions}
             </a>
             <a
               href="#catalogue"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#catalogue')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.catalogue}
             </a>
             <a
               href="#company"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#company')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.company}
             </a>
             <a
               href="#contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#contact')}
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.contact}
             </a>
             <a
               href="#speak-up"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleHomeLink('#speak-up')}
               className="text-xs font-semibold tracking-[0.12em] text-[#0A2B6E] uppercase"
             >
               {t.nav.speakUp}

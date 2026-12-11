@@ -1,19 +1,12 @@
+import { ArrowUpRight } from 'lucide-react';
 import {
-  ArrowUpRight,
-  Camera,
-  Clock,
-  DoorOpen,
-  Network,
-  PhoneCall,
-  Radio,
-  Satellite,
-  ShieldCheck,
-  Wifi,
-  Wind,
-} from 'lucide-react';
+  SOLUTION_PAGE_UI,
+  getSolutionRouteHref,
+  type SolutionSlug,
+} from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
-import type { SecondarySolutionKey } from '../i18n/translations';
 import type { SolutionStageKey } from '../motion/scrollVideoController';
+import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
 const PRIMARY_KEYS: SolutionStageKey[] = [
@@ -25,45 +18,17 @@ const PRIMARY_KEYS: SolutionStageKey[] = [
   'access-control',
 ];
 
-function PrimaryIcon({ stage }: { stage: SolutionStageKey }) {
-  const cls = 'h-6 w-6 text-[#0A2B6E] transition-colors duration-300 group-hover:text-[#18D2D9]';
-  switch (stage) {
-    case 'starlink':
-      return <Satellite className={cls} />;
-    case 'cctv':
-      return <Camera className={cls} />;
-    case 'networking':
-      return <Network className={cls} />;
-    case 'air-conditioning':
-      return <Wind className={cls} />;
-    case 'automatic-doors':
-      return <DoorOpen className={cls} />;
-    case 'access-control':
-      return <ShieldCheck className={cls} />;
-  }
+interface SolutionsShowcaseProps {
+  onSelectSolution: (slug: SolutionSlug) => void;
 }
 
-function SecondaryIcon({ itemKey }: { itemKey: SecondarySolutionKey }) {
-  const cls = 'h-5 w-5 text-[#18D2D9]';
-  switch (itemKey) {
-    case 'pbx':
-      return <PhoneCall className={cls} />;
-    case 'wifi':
-      return <Wifi className={cls} />;
-    case 'time-attendance':
-      return <Clock className={cls} />;
-    case 'radio':
-      return <Radio className={cls} />;
-  }
-}
-
-export function SolutionsShowcase() {
-  const { t } = useLocale();
+export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) {
+  const { locale, t } = useLocale();
+  const uiText = SOLUTION_PAGE_UI[locale];
 
   return (
     <section id="solutions" className="relative bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        {/* Core 6 Solutions Bento Grid — Zero search/filter clutter, zero eyebrows, zero numbers */}
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#030D22] sm:text-4xl lg:text-5xl">
             {t.solutionsSection.primaryHeading}
@@ -80,12 +45,21 @@ export function SolutionsShowcase() {
               <SpotlightCard
                 key={item.key}
                 id={item.key}
-                className="group scroll-mt-24 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-7 shadow-sm hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-xl hover:shadow-[#0A2B6E]/8"
+                onClick={() => onSelectSolution(item.key)}
+                role="link"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectSolution(item.key);
+                  }
+                }}
+                className="group cursor-pointer scroll-mt-24 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-7 shadow-sm hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-xl hover:shadow-[#0A2B6E]/8"
               >
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div>
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22]">
-                      <PrimaryIcon stage={item.key} />
+                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-[#0A2B6E] shadow-xs transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]">
+                      <SolutionGlyph slug={item.key} className="h-6 w-6" />
                     </div>
 
                     <h3 className="font-display mt-6 text-xl font-bold text-[#030D22]">
@@ -110,10 +84,15 @@ export function SolutionsShowcase() {
 
                   <div className="mt-8 border-t border-slate-200/70 pt-4">
                     <a
-                      href="#contact"
+                      href={getSolutionRouteHref(item.key)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSelectSolution(item.key);
+                      }}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#0A2B6E] transition-colors group-hover:text-[#1D4ED8]"
                     >
-                      <span>{t.solutionsSection.inquireLabel}</span>
+                      <span>{uiText.viewFullSpecsCta}</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   </div>
@@ -123,7 +102,6 @@ export function SolutionsShowcase() {
           })}
         </div>
 
-        {/* Specialized Secondary Solutions — Architectural Photography Showcase */}
         <div
           id="specialized-systems"
           className="mt-28 scroll-mt-24 rounded-[2rem] bg-gradient-to-br from-[#030D22] via-[#071A42] to-[#0A2B6E] p-8 text-white shadow-2xl shadow-[#030D22]/25 sm:p-12 lg:p-14"
@@ -142,7 +120,16 @@ export function SolutionsShowcase() {
               <SpotlightCard
                 key={sec.key}
                 id={sec.key}
-                className="group overflow-hidden rounded-3xl border border-white/15 bg-[#030D22]/75 shadow-xl"
+                onClick={() => onSelectSolution(sec.key)}
+                role="link"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectSolution(sec.key);
+                  }
+                }}
+                className="group cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-[#030D22]/75 shadow-xl"
               >
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="relative aspect-video w-full overflow-hidden bg-[#071A42]">
@@ -156,8 +143,8 @@ export function SolutionsShowcase() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/20 to-transparent"
                     />
-                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#18D2D9]/40 bg-[#030D22]/80 backdrop-blur-md">
-                      <SecondaryIcon itemKey={sec.key} />
+                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#18D2D9]/40 bg-[#030D22]/80 text-[#18D2D9] backdrop-blur-md">
+                      <SolutionGlyph slug={sec.key} className="h-5 w-5" />
                     </div>
                   </div>
 
@@ -184,10 +171,15 @@ export function SolutionsShowcase() {
                       </div>
 
                       <a
-                        href="#contact"
+                        href={getSolutionRouteHref(sec.key)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onSelectSolution(sec.key);
+                        }}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors hover:text-[#18D2D9]"
                       >
-                        <span>{t.solutionsSection.inquireLabel}</span>
+                        <span>{uiText.viewFullSpecsCta}</span>
                         <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
                       </a>
                     </div>

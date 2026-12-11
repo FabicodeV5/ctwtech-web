@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
 import {
   HERO_SCROLL_POSTER_SRC,
@@ -18,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface HeroScrollStageProps {
   videoSrc?: string;
   posterSrc?: string;
+  onSelectSolution?: (slug: SolutionSlug) => void;
 }
 
 const SOLUTION_ORDER: SolutionStageKey[] = [
@@ -36,6 +38,7 @@ type DivElementOrNull = HTMLDivElement | null;
 export function HeroScrollStage({
   videoSrc = HERO_SCROLL_VIDEO_SRC,
   posterSrc = HERO_SCROLL_POSTER_SRC,
+  onSelectSolution,
 }: HeroScrollStageProps) {
   const { t } = useLocale();
   const trackRef = useRef<SectionElementOrNull>(null);
@@ -132,7 +135,6 @@ export function HeroScrollStage({
 
         <div aria-hidden="true" className={fallbackGridClass} />
 
-        {/* Subtle left-only vignette so the right and center of the video shine unobstructed */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030D22]/80 via-[#030D22]/30 to-transparent"
@@ -168,7 +170,13 @@ export function HeroScrollStage({
             <div className="mt-8 flex flex-wrap items-center gap-4">
               {activeSolution ? (
                 <a
-                  href={activeSolution.href}
+                  href={getSolutionRouteHref(activeSolution.key)}
+                  onClick={(e) => {
+                    if (onSelectSolution) {
+                      e.preventDefault();
+                      onSelectSolution(activeSolution.key);
+                    }
+                  }}
                   className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
                 >
                   <span>{activeSolution.ctaLabel}</span>
@@ -176,11 +184,7 @@ export function HeroScrollStage({
                 </a>
               ) : (
                 <a
-                  href="#starlink"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    jumpToStage('starlink');
-                  }}
+                  href="#solutions"
                   className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
                 >
                   <span>{t.hero.primaryCta}</span>
@@ -189,7 +193,7 @@ export function HeroScrollStage({
               )}
 
               <a
-                href="#catalogue"
+                href="#specialized-systems"
                 className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#030D22]/40 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md hover:border-[#18D2D9]/70 hover:bg-[#030D22]/60"
               >
                 <span className="underline decoration-[#18D2D9]/70 underline-offset-4">
@@ -201,7 +205,6 @@ export function HeroScrollStage({
           </div>
         </div>
 
-        {/* Sleek bottom solution dock — zero right-side card obstruction */}
         <div className="absolute inset-x-0 bottom-5 z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 lg:px-8">
           <div className="flex flex-wrap items-center gap-2">
             {t.nav.solutionItems.map((item) => {
