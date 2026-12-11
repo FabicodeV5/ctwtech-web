@@ -44,6 +44,7 @@ export function HeroScrollStage({
   const videoRef = useRef<VideoElementOrNull>(null);
   const progressBarRef = useRef<DivElementOrNull>(null);
   const copyWrapRef = useRef<DivElementOrNull>(null);
+  const railScrollRef = useRef<DivElementOrNull>(null);
   const controllerRef = useRef<DemandRafController | null>(null);
 
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
@@ -154,6 +155,20 @@ export function HeroScrollStage({
     );
   }, [activeStage]);
 
+  useEffect(() => {
+    const rail = railScrollRef.current;
+    if (!rail || activeStage === 'overview') return;
+    const activeBtn = rail.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!activeBtn) return;
+    const targetLeft = activeBtn.offsetLeft - rail.clientWidth / 2 + activeBtn.clientWidth / 2;
+    if (typeof rail.scrollTo === 'function') {
+      rail.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: isReducedMotionPreferred() ? 'auto' : 'smooth',
+      });
+    }
+  }, [activeStage]);
+
   const jumpToStage = (targetStage: HeroStageKey) => {
     const track = trackRef.current;
     if (!track) return;
@@ -183,11 +198,11 @@ export function HeroScrollStage({
     <section
       id="home"
       ref={trackRef}
-      className="relative h-[560vh] bg-[#030D22]"
+      className="relative h-[340vh] bg-[#030D22] sm:h-[440vh] lg:h-[560vh]"
       data-scroll-video-track="true"
       data-active-stage={activeStage}
     >
-      <div className="ctwt-hero-backdrop sticky top-0 flex h-screen w-full items-center overflow-hidden">
+      <div className="ctwt-hero-backdrop sticky top-0 flex h-screen h-[100svh] w-full items-center overflow-hidden">
         <video
           ref={videoRef}
           src={resolvedVideoSrc}
@@ -220,9 +235,9 @@ export function HeroScrollStage({
           className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#030D22]/85 to-transparent"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-20 lg:px-8 lg:pb-16">
           <div ref={copyWrapRef} className="max-w-xl will-change-transform">
-            <h1 className="font-display text-4xl leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-[2rem] leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
               {headlineText}
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -242,7 +257,7 @@ export function HeroScrollStage({
               </div>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               {activeSolution ? (
                 <a
                   href={getSolutionRouteHref(activeSolution.key)}
@@ -252,7 +267,7 @@ export function HeroScrollStage({
                       onSelectSolution(activeSolution.key);
                     }
                   }}
-                  className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100"
+                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-3 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
                 >
                   <span>{activeSolution.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
@@ -268,7 +283,7 @@ export function HeroScrollStage({
               )}
               <a
                 href="#specialized-systems"
-                className="ctwt-pressable inline-flex items-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-6 py-3.5 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80"
+                className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-5 py-3 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80 sm:px-6 sm:py-3.5"
               >
                 <span>{t.hero.secondaryCta}</span>
                 <ArrowUpRight className="h-4 w-4 text-slate-300" />
@@ -278,13 +293,13 @@ export function HeroScrollStage({
         </div>
 
         <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/15 bg-[#030D22]/85 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 lg:px-8">
-            <div className="flex flex-wrap items-center">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-2 sm:px-5 lg:px-8">
+            <div ref={railScrollRef} className="ctwt-no-scrollbar flex w-full flex-nowrap items-center overflow-x-auto lg:w-auto lg:flex-wrap lg:overflow-visible">
               {t.nav.solutionItems.map((item) => {
                 const isCurrent = activeStage === item.key;
                 const tabClass = isCurrent
-                  ? 'ctwt-pressable cursor-pointer border-t-2 border-[#18D2D9] px-3.5 py-3.5 font-mono text-[11px] font-semibold tracking-[0.04em] text-white'
-                  : 'ctwt-pressable cursor-pointer border-t-2 border-transparent px-3.5 py-3.5 font-mono text-[11px] font-medium tracking-[0.04em] text-slate-400 hover:text-white';
+                  ? 'ctwt-pressable cursor-pointer border-t-2 border-[#18D2D9] min-h-[44px] shrink-0 whitespace-nowrap px-3.5 py-3 font-mono text-[11px] sm:py-3.5 font-semibold tracking-[0.04em] text-white'
+                  : 'ctwt-pressable cursor-pointer border-t-2 border-transparent min-h-[44px] shrink-0 whitespace-nowrap px-3.5 py-3 font-mono text-[11px] sm:py-3.5 font-medium tracking-[0.04em] text-slate-400 hover:text-white';
                 return (
                   <button
                     key={item.key}

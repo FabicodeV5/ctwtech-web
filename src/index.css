@@ -258,3 +258,26 @@ h1, h2, h3 {
   border-radius: var(--ctwt-radius-card);
   box-shadow: none;
 }
+
+/* === CTWT Mobile & Tablet Ergonomics === */
+html,
+body {
+  overflow-x: clip;
+}
+
+.ctwt-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ctwt-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
