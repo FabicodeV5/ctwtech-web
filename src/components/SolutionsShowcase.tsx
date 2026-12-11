@@ -132,7 +132,10 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                 className="group cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-[#030D22]/75 shadow-xl"
               >
                 <div className="relative z-10 flex h-full flex-col">
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#071A42]">
+                  <div
+                    data-no-cursor-aura="true"
+                    className="relative aspect-video w-full overflow-hidden bg-[#071A42]"
+                  >
                     <img
                       src={sec.imageSrc}
                       alt={sec.imageAlt}

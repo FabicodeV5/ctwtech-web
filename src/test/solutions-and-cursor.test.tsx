@@ -2,8 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
+import { isOverProtectedMedia } from '../components/CursorGlow';
 
-describe('All 10 Solutions Mega-Menu and Dedicated Solution Detail Pages', () => {
+describe('All 10 Solutions Mega-Menu, Photo Aura Suppression, and Solution Detail Pages', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.pushState(null, '', '#home');
@@ -34,6 +35,20 @@ describe('All 10 Solutions Mega-Menu and Dedicated Solution Detail Pages', () =>
     for (const label of expectedLabels) {
       expect(within(primaryNav).getByRole('link', { name: label })).toBeInTheDocument();
     }
+  });
+
+  it('suppresses the cursor aura over photos and media containers while keeping it active on normal page surfaces', () => {
+    render(<App />);
+
+    const pbxImage = screen.getByAltText(/Enterprise IP PBX desk telephone/i);
+    const pageHeading = screen.getByRole('heading', {
+      level: 2,
+      name: /Core Technological Architecture/i,
+    });
+
+    expect(isOverProtectedMedia(pbxImage)).toBe(true);
+    expect(isOverProtectedMedia(pbxImage.parentElement)).toBe(true);
+    expect(isOverProtectedMedia(pageHeading)).toBe(false);
   });
 
   it('opens the comprehensive Starlink solution page with all 4 hardware sets, specs, and comparison matrix', async () => {
@@ -75,7 +90,6 @@ describe('All 10 Solutions Mega-Menu and Dedicated Solution Detail Pages', () =>
       })
     ).toBeInTheDocument();
 
-    // Navigate directly from Starlink page to Radio Communications detail page
     await user.click(screen.getByRole('link', { name: 'Radio Communications' }));
     expect(
       screen.getByRole('heading', {
@@ -84,7 +98,6 @@ describe('All 10 Solutions Mega-Menu and Dedicated Solution Detail Pages', () =>
       })
     ).toBeInTheDocument();
 
-    // Return cleanly to Home overview
     await user.click(screen.getByRole('button', { name: /Back to Overview/i }));
     expect(
       screen.getByRole('heading', {

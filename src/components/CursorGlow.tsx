@@ -3,6 +3,11 @@ import gsap from 'gsap';
 
 type DivOrNull = HTMLDivElement | null;
 
+export function isOverProtectedMedia(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(target.closest('img, picture, [data-no-cursor-aura="true"]'));
+}
+
 export function CursorGlow() {
   const auraRef = useRef<DivOrNull>(null);
   const coreRef = useRef<DivOrNull>(null);
@@ -21,22 +26,43 @@ export function CursorGlow() {
     const xCore = gsap.quickTo(core, 'x', { duration: 0.16, ease: 'power3.out' });
     const yCore = gsap.quickTo(core, 'y', { duration: 0.16, ease: 'power3.out' });
 
-    let visible = false;
+    let auraActive = false;
 
     const handleMove = (event: PointerEvent) => {
-      if (!visible) {
-        visible = true;
-        gsap.to([aura, core], { opacity: 1, duration: 0.35, ease: 'power2.out' });
-      }
       xAura(event.clientX);
       yAura(event.clientY);
       xCore(event.clientX);
       yCore(event.clientY);
+
+      const overPhoto = isOverProtectedMedia(event.target);
+
+      if (overPhoto && auraActive) {
+        auraActive = false;
+        gsap.to([aura, core], {
+          opacity: 0,
+          duration: 0.18,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      } else if (!overPhoto && !auraActive) {
+        auraActive = true;
+        gsap.to([aura, core], {
+          opacity: 1,
+          duration: 0.28,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      }
     };
 
     const handleLeave = () => {
-      visible = false;
-      gsap.to([aura, core], { opacity: 0, duration: 0.35, ease: 'power2.out' });
+      auraActive = false;
+      gsap.to([aura, core], {
+        opacity: 0,
+        duration: 0.25,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
     };
 
     window.addEventListener('pointermove', handleMove, { passive: true });

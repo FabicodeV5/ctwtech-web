@@ -37,7 +37,7 @@ function HardwareVisualBanner({
 
   if (tier.imageSrc && !imgFailed) {
     return (
-      <div className="relative aspect-video w-full overflow-hidden bg-[#030D22]">
+      <div data-no-cursor-aura="true" className="relative aspect-video w-full overflow-hidden bg-[#030D22]">
         <img
           src={tier.imageSrc}
           alt={tier.name}
