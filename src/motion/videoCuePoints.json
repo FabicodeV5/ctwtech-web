@@ -1,0 +1,55 @@
+{
+  "durationSeconds": 10.0167,
+  "calibrationMode": "continuous-morph-calibrated",
+  "cues": [
+    {
+      "stage": "overview",
+      "startProgress": 0.0,
+      "endProgress": 0.13,
+      "startTime": 0.0,
+      "endTime": 1.302
+    },
+    {
+      "stage": "starlink",
+      "startProgress": 0.13,
+      "endProgress": 0.27,
+      "startTime": 1.302,
+      "endTime": 2.705
+    },
+    {
+      "stage": "cctv",
+      "startProgress": 0.27,
+      "endProgress": 0.42,
+      "startTime": 2.705,
+      "endTime": 4.207
+    },
+    {
+      "stage": "networking",
+      "startProgress": 0.42,
+      "endProgress": 0.57,
+      "startTime": 4.207,
+      "endTime": 5.71
+    },
+    {
+      "stage": "air-conditioning",
+      "startProgress": 0.57,
+      "endProgress": 0.72,
+      "startTime": 5.71,
+      "endTime": 7.212
+    },
+    {
+      "stage": "automatic-doors",
+      "startProgress": 0.72,
+      "endProgress": 0.86,
+      "startTime": 7.212,
+      "endTime": 8.614
+    },
+    {
+      "stage": "access-control",
+      "startProgress": 0.86,
+      "endProgress": 1.0,
+      "startTime": 8.614,
+      "endTime": 10.017
+    }
+  ]
+}

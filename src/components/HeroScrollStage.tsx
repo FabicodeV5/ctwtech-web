@@ -7,11 +7,13 @@ import { useLocale } from '../i18n/LocaleContext';
 import {
   HERO_SCROLL_POSTER_SRC,
   HERO_SCROLL_VIDEO_SRC,
+  VIDEO_STAGE_CUES,
   clampProgress,
+  dampProgress,
+  getStageAnchorProgress,
   resolveHeroStage,
   syncVideoCurrentTime,
   type HeroStageKey,
-  type SolutionStageKey,
 } from '../motion/scrollVideoController';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,15 +23,6 @@ interface HeroScrollStageProps {
   posterSrc?: string;
   onSelectSolution?: (slug: SolutionSlug) => void;
 }
-
-const SOLUTION_ORDER: SolutionStageKey[] = [
-  'starlink',
-  'cctv',
-  'networking',
-  'air-conditioning',
-  'automatic-doors',
-  'access-control',
-];
 
 type SectionElementOrNull = HTMLElement | null;
 type VideoElementOrNull = HTMLVideoElement | null;
@@ -44,9 +37,22 @@ export function HeroScrollStage({
   const trackRef = useRef<SectionElementOrNull>(null);
   const videoRef = useRef<VideoElementOrNull>(null);
   const progressBarRef = useRef<DivElementOrNull>(null);
+  const copyWrapRef = useRef<DivElementOrNull>(null);
+
+  const targetProgressRef = useRef(0);
+  const smoothProgressRef = useRef(0);
+
   const [videoReady, setVideoReady] = useState(false);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
+  // Prime video decoder so first wheel tick has zero decode stall
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+  }, [videoReady]);
+
+  // High-frequency inertial rAF loop tying scroll -> damped video frame -> exact stage cue
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -55,40 +61,73 @@ export function HeroScrollStage({
       trigger: track,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 0.4,
+      scrub: true,
       onUpdate: (self) => {
-        const progress = clampProgress(self.progress);
-        const video = videoRef.current;
-        if (video) {
-          syncVideoCurrentTime(video, progress);
-        }
-        if (progressBarRef.current) {
-          gsap.set(progressBarRef.current, { scaleX: progress });
-        }
-        const nextStage = resolveHeroStage(progress);
-        setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+        targetProgressRef.current = clampProgress(self.progress);
       },
     });
 
+    let rafId = 0;
+    let lastTimestamp = performance.now();
+
+    const tick = (now: number) => {
+      const dt = (now - lastTimestamp) / 1000;
+      lastTimestamp = now;
+
+      const smoothed = dampProgress(
+        smoothProgressRef.current,
+        targetProgressRef.current,
+        dt,
+        9.5
+      );
+      smoothProgressRef.current = smoothed;
+
+      const video = videoRef.current;
+      let effectiveProgress = smoothed;
+
+      if (video && video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+        const syncedTime = syncVideoCurrentTime(video, smoothed);
+        // Derive UI stage from the actual displayed video frame time so text & video never drift apart
+        effectiveProgress = clampProgress(syncedTime / Math.max(0.05, video.duration - 0.03));
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${effectiveProgress.toFixed(4)})`;
+      }
+
+      const nextStage = resolveHeroStage(effectiveProgress);
+      setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
     return () => {
+      window.cancelAnimationFrame(rafId);
       trigger.kill();
     };
   }, []);
 
+  // Gentle micro-transition when the active solution card switches
+  useEffect(() => {
+    const el = copyWrapRef.current;
+    if (!el) return;
+    gsap.fromTo(
+      el,
+      { opacity: 0.45, y: 10 },
+      { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', overwrite: 'auto' }
+    );
+  }, [activeStage]);
+
   const jumpToStage = (targetStage: HeroStageKey) => {
     const track = trackRef.current;
     if (!track) return;
-    const allStages: HeroStageKey[] = ['overview', ...SOLUTION_ORDER];
-    const idx = allStages.indexOf(targetStage);
-    if (idx < 0) return;
 
     const rect = track.getBoundingClientRect();
     const trackTop = window.scrollY + rect.top;
     const scrollableDistance = Math.max(1, track.offsetHeight - window.innerHeight);
-    const ratio =
-      targetStage === 'access-control'
-        ? 1
-        : (idx + 0.35) / allStages.length;
+    const ratio = getStageAnchorProgress(targetStage);
 
     window.scrollTo({
       top: trackTop + scrollableDistance * ratio,
@@ -103,7 +142,7 @@ export function HeroScrollStage({
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 brightness-110 contrast-105 transition-opacity duration-700'
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 brightness-110 contrast-105 transition-opacity duration-700 will-change-contents'
     : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
 
   const fallbackGridClass = videoReady
@@ -114,7 +153,7 @@ export function HeroScrollStage({
     <section
       id="home"
       ref={trackRef}
-      className="relative h-[440vh] bg-[#030D22]"
+      className="relative h-[560vh] bg-[#030D22]"
       data-scroll-video-track="true"
       data-active-stage={activeStage}
     >
@@ -128,6 +167,7 @@ export function HeroScrollStage({
           preload="auto"
           aria-label={t.hero.videoAriaLabel}
           onLoadedMetadata={() => setVideoReady(true)}
+          onCanPlay={() => setVideoReady(true)}
           onError={() => setVideoReady(false)}
           data-video-ready={videoReady ? 'true' : 'false'}
           className={videoClass}
@@ -145,12 +185,12 @@ export function HeroScrollStage({
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-          <div className="max-w-xl">
-            <h1 className="font-display text-4xl leading-[1.08] font-bold text-white drop-shadow-[0_4px_24px_rgba(3,13,34,0.85)] transition-all duration-300 sm:text-5xl lg:text-[3.5rem]">
+          <div ref={copyWrapRef} className="max-w-xl will-change-transform">
+            <h1 className="font-display text-4xl leading-[1.08] font-bold text-white drop-shadow-[0_4px_24px_rgba(3,13,34,0.85)] sm:text-5xl lg:text-[3.5rem]">
               {headlineText}
             </h1>
 
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90 drop-shadow-[0_2px_12px_rgba(3,13,34,0.9)] transition-all duration-300 sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90 drop-shadow-[0_2px_12px_rgba(3,13,34,0.9)] sm:text-lg">
               {subheadlineText}
             </p>
 
@@ -231,7 +271,16 @@ export function HeroScrollStage({
           </p>
         </div>
 
+        {/* Segmented cue ticks on bottom progress bar showing exact video cut points */}
         <div className="absolute right-0 bottom-0 left-0 h-[3px] bg-white/15">
+          {VIDEO_STAGE_CUES.slice(1).map((cue) => (
+            <span
+              key={cue.stage}
+              aria-hidden="true"
+              style={{ left: `${(cue.startProgress * 100).toFixed(2)}%` }}
+              className="pointer-events-none absolute top-0 h-full w-[1.5px] bg-white/35"
+            />
+          ))}
           <div
             ref={progressBarRef}
             aria-hidden="true"
