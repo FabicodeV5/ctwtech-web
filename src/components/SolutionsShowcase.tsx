@@ -55,11 +55,11 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                     onSelectSolution(item.key);
                   }
                 }}
-                className="group cursor-pointer scroll-mt-24 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-7 shadow-sm hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-xl hover:shadow-[#0A2B6E]/8"
+                className="group cursor-pointer scroll-mt-24 rounded-md border border-slate-200/90 bg-slate-50/70 p-7 shadow-none hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-none hover:shadow-[#0A2B6E]/8"
               >
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div>
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-[#0A2B6E] shadow-xs transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]">
+                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0A2B6E] shadow-none transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]">
                       <SolutionGlyph slug={item.key} className="h-6 w-6" />
                     </div>
 
@@ -75,7 +75,7 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                       {item.specs.map((spec) => (
                         <li
                           key={spec}
-                          className="rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700"
+                          className="rounded-sm border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700"
                         >
                           {spec}
                         </li>
@@ -130,7 +130,7 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                     onSelectSolution(sec.key);
                   }
                 }}
-                className="group cursor-pointer overflow-hidden rounded-3xl border border-white/15 bg-[#030D22]/75 shadow-xl"
+                className="group cursor-pointer overflow-hidden rounded-md border border-white/15 bg-[#030D22]/75 shadow-none"
               >
                 <div className="relative z-10 flex h-full flex-col">
                   <div
@@ -149,7 +149,7 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/20 to-transparent"
                     />
-                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#18D2D9]/40 bg-[#030D22]/80 text-[#18D2D9] backdrop-blur-md">
+                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#18D2D9]/40 bg-[#030D22]/80 text-[#18D2D9] backdrop-blur-xs">
                       <SolutionGlyph slug={sec.key} className="h-5 w-5" />
                     </div>
                   </div>
@@ -169,7 +169,7 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                         {sec.highlights.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-[#18D2D9]/30 bg-[#18D2D9]/10 px-3 py-1 text-xs font-medium text-[#18D2D9]"
+                            className="rounded-sm border border-[#18D2D9]/30 bg-[#18D2D9]/10 px-3 py-1 text-xs font-medium text-[#18D2D9]"
                           >
                             {tag}
                           </span>

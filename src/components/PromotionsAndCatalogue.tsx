@@ -31,7 +31,7 @@ function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
       aria-label={ariaLabel}
       viewBox={`0 0 ${total} ${total}`}
       shapeRendering="crispEdges"
-      className="h-40 w-40 rounded-2xl bg-white p-2.5 shadow-lg"
+      className="h-40 w-40 rounded-md bg-white p-2.5 shadow-none"
     >
       <rect x="0" y="0" width={total} height={total} fill="#FFFFFF" />
       {STORE_QR_ROWS.map((row, y) =>
@@ -66,7 +66,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
               href={ONLINE_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="ctwt-pressable inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#0A2B6E]/25 bg-white px-5 py-3 text-xs font-bold tracking-wide text-[#0A2B6E] shadow-xs transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white lg:self-auto"
+              className="ctwt-pressable inline-flex shrink-0 items-center gap-2 self-start rounded-sm border border-[#0A2B6E]/25 bg-white px-5 py-3 text-xs font-bold tracking-wide text-[#0A2B6E] shadow-none transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white lg:self-auto"
             >
               <ShoppingBag className="h-4 w-4 text-[#18D2D9]" />
               <span>{ONLINE_STORE_DISPLAY}</span>
@@ -78,13 +78,13 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
             {content.promotions.map((promo) => (
               <SpotlightCard
                 key={promo.id}
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200/95 bg-white p-7 shadow-sm hover:border-[#18D2D9]/65 hover:shadow-xl hover:shadow-[#0A2B6E]/8"
+                className="group flex flex-col justify-between rounded-md border border-slate-200/95 bg-white p-7 shadow-none hover:border-[#18D2D9]/65 hover:shadow-none hover:shadow-[#0A2B6E]/8"
               >
                 <div className="relative z-10">
                   <button
                     type="button"
                     onClick={() => onSelectSolution(promo.solutionSlug)}
-                    className="ctwt-pressable inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-[#0A2B6E] transition-colors group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]"
+                    className="ctwt-pressable inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-[#0A2B6E] transition-colors group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]"
                   >
                     <SolutionGlyph slug={promo.solutionSlug} className="h-6 w-6" />
                   </button>
@@ -105,7 +105,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                     href={ONLINE_STORE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ctwt-pressable inline-flex items-center justify-center gap-2 rounded-full bg-[#030D22] px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-[#0A2B6E]"
+                    className="ctwt-pressable inline-flex items-center justify-center gap-2 rounded-sm bg-[#030D22] px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-[#0A2B6E]"
                   >
                     <ShoppingBag className="h-4 w-4 text-[#18D2D9]" />
                     <span>{promo.storeCta}</span>
@@ -113,7 +113,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                   </a>
                   <a
                     href="#contact"
-                    className="ctwt-pressable inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0A2B6E]/40 hover:bg-white hover:text-[#0A2B6E]"
+                    className="ctwt-pressable inline-flex items-center justify-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0A2B6E]/40 hover:bg-white hover:text-[#0A2B6E]"
                   >
                     <span>{promo.quoteCta}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -127,7 +127,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
 
       <section id="catalogue" className="scroll-mt-24 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="ctwt-hero-backdrop relative overflow-hidden rounded-[2.25rem] p-8 text-white shadow-2xl shadow-[#030D22]/25 sm:p-12 lg:p-16">
+          <div className="ctwt-hero-backdrop relative overflow-hidden rounded-[2.25rem] p-8 text-white shadow-none shadow-[#030D22]/25 sm:p-12 lg:p-16">
             <div aria-hidden="true" className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-25" />
             <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-8">
@@ -144,7 +144,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                   {content.storeHighlights.map((highlight) => (
                     <span
                       key={highlight}
-                      className="rounded-full border border-[#18D2D9]/35 bg-[#030D22]/55 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md"
+                      className="rounded-sm border border-[#18D2D9]/35 bg-[#030D22]/55 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-xs"
                     >
                       {highlight}
                     </span>
@@ -155,7 +155,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                     href={ONLINE_STORE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ctwt-pressable inline-flex items-center gap-2.5 rounded-full bg-[#18D2D9] px-7 py-4 text-sm font-bold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
+                    className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-[#18D2D9] px-7 py-4 text-sm font-bold text-[#030D22] shadow-none shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
                   >
                     <ShoppingBag className="h-4 w-4" />
                     <span>{content.visitStoreCta}</span>
@@ -165,7 +165,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                     href={COMPANY_PROFILE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#030D22]/45 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md hover:border-[#18D2D9]/70 hover:bg-[#030D22]/70"
+                    className="ctwt-pressable inline-flex items-center gap-2 rounded-sm border border-white/25 bg-[#030D22]/45 px-6 py-4 text-sm font-semibold text-white backdrop-blur-xs hover:border-[#18D2D9]/70 hover:bg-[#030D22]/70"
                   >
                     <FileText className="h-4 w-4 text-[#18D2D9]" />
                     <span>{content.downloadProfileCta}</span>
@@ -179,7 +179,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                   href={ONLINE_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col items-center rounded-3xl border border-white/15 bg-[#030D22]/70 p-6 text-center backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:border-[#18D2D9]/60"
+                  className="group flex flex-col items-center rounded-md border border-white/15 bg-[#030D22]/70 p-6 text-center backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:border-[#18D2D9]/60"
                 >
                   <StoreQrGraphic ariaLabel={content.qrAriaLabel} />
                   <span className="font-display mt-4 text-sm font-bold tracking-wide text-[#18D2D9]">
@@ -207,7 +207,7 @@ export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalo
                 <SpotlightCard
                   key={brand}
                   enableTilt={false}
-                  className="flex items-center justify-center gap-2.5 rounded-2xl border border-slate-200/90 bg-slate-50/70 px-5 py-6 text-center shadow-2xs"
+                  className="flex items-center justify-center gap-2.5 rounded-md border border-slate-200/90 bg-slate-50/70 px-5 py-6 text-center shadow-2xs"
                 >
                   <Building2 className="relative z-10 h-4 w-4 shrink-0 text-[#0A2B6E]" />
                   <span className="font-display relative z-10 text-sm font-bold tracking-tight text-[#030D22]">

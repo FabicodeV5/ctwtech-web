@@ -51,7 +51,7 @@ function HardwareVisualBanner({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/15 to-transparent"
         />
-        <div className="absolute bottom-3.5 left-4 inline-flex items-center gap-2 rounded-full border border-[#18D2D9]/45 bg-[#030D22]/80 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#18D2D9] backdrop-blur-md">
+        <div className="absolute bottom-3.5 left-4 inline-flex items-center gap-2 rounded-sm border border-[#18D2D9]/45 bg-[#030D22]/80 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#18D2D9] backdrop-blur-xs">
           <Cpu className="h-3.5 w-3.5" />
           <span>{tier.visualCode}</span>
         </div>
@@ -78,10 +78,10 @@ function HardwareVisualBanner({
       </svg>
 
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#18D2D9]/40 bg-[#030D22]/75 text-[#18D2D9] shadow-lg backdrop-blur-md">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#18D2D9]/40 bg-[#030D22]/75 text-[#18D2D9] shadow-none backdrop-blur-xs">
           <SolutionGlyph slug={slug} className="h-6 w-6" />
         </span>
-        <span className="rounded-full border border-white/20 bg-[#030D22]/65 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#18D2D9] backdrop-blur-md">
+        <span className="rounded-sm border border-white/20 bg-[#030D22]/65 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#18D2D9] backdrop-blur-xs">
           {tier.visualCode}
         </span>
       </div>
@@ -116,7 +116,7 @@ export function SolutionDetailPage({
           <button
             type="button"
             onClick={() => onBackHome('#home')}
-            className="ctwt-pressable inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:border-[#18D2D9]/60 hover:bg-white/12"
+            className="ctwt-pressable inline-flex cursor-pointer items-center gap-2 rounded-sm border border-white/20 bg-white/8 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:border-[#18D2D9]/60 hover:bg-white/12"
           >
             <ArrowLeft className="h-4 w-4 text-[#18D2D9]" />
             <span>{ui.backToHome}</span>
@@ -124,7 +124,7 @@ export function SolutionDetailPage({
 
           <div className="mt-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#18D2D9]/45 bg-[#030D22]/70 text-[#18D2D9] shadow-lg shadow-[#18D2D9]/15">
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-md border border-[#18D2D9]/45 bg-[#030D22]/70 text-[#18D2D9] shadow-none shadow-[#18D2D9]/15">
                 <SolutionGlyph slug={slug} className="h-7 w-7" />
               </div>
 
@@ -144,7 +144,7 @@ export function SolutionDetailPage({
                 <button
                   type="button"
                   onClick={() => onBackHome('#contact')}
-                  className="ctwt-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-lg shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
+                  className="ctwt-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-none shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
                 >
                   <span>{ui.requestDeployment}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ export function SolutionDetailPage({
 
                 <a
                   href="#comparison-matrix"
-                  className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#030D22]/45 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-md hover:border-[#18D2D9]/70"
+                  className="ctwt-pressable inline-flex items-center gap-2 rounded-sm border border-white/25 bg-[#030D22]/45 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-xs hover:border-[#18D2D9]/70"
                 >
                   <span>{ui.compareSpecsAnchor}</span>
                   <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
@@ -164,7 +164,7 @@ export function SolutionDetailPage({
               {detail.keyMetrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl border border-white/15 bg-[#030D22]/60 p-4 backdrop-blur-md"
+                  className="rounded-md border border-white/15 bg-[#030D22]/60 p-4 backdrop-blur-xs"
                 >
                   <div className="font-display text-xl font-bold text-[#18D2D9] sm:text-2xl">
                     {metric.value}
@@ -195,7 +195,7 @@ export function SolutionDetailPage({
             <SpotlightCard
               key={tier.id}
               enableTilt={false}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/95 bg-white shadow-lg shadow-slate-900/5 hover:border-[#18D2D9]/70"
+              className="group flex flex-col overflow-hidden rounded-md border border-slate-200/95 bg-white shadow-none shadow-slate-900/5 hover:border-[#18D2D9]/70"
             >
               <HardwareVisualBanner tier={tier} slug={slug} />
 
@@ -205,7 +205,7 @@ export function SolutionDetailPage({
                     {tier.highlights.map((badge) => (
                       <span
                         key={badge}
-                        className="rounded-full border border-[#0A2B6E]/20 bg-slate-100 px-3 py-1 text-xs font-semibold text-[#0A2B6E]"
+                        className="rounded-sm border border-[#0A2B6E]/20 bg-slate-100 px-3 py-1 text-xs font-semibold text-[#0A2B6E]"
                       >
                         {badge}
                       </span>
@@ -220,7 +220,7 @@ export function SolutionDetailPage({
                   </p>
 
                   {/* Precision Hardware Spec Sheet */}
-                  <dl className="mt-6 divide-y divide-slate-200/80 rounded-2xl border border-slate-200/90 bg-slate-50/75 px-4 py-2">
+                  <dl className="mt-6 divide-y divide-slate-200/80 rounded-md border border-slate-200/90 bg-slate-50/75 px-4 py-2">
                     {tier.specs.map((row) => (
                       <div
                         key={row.label}
@@ -266,7 +266,7 @@ export function SolutionDetailPage({
             {ui.comparisonHeading}
           </h2>
 
-          <div className="mt-8 overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-8 overflow-x-auto rounded-md border border-slate-200 bg-white shadow-none">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-[#030D22] text-white">
@@ -312,7 +312,7 @@ export function SolutionDetailPage({
           {detail.deployments.map((dep) => (
             <SpotlightCard
               key={dep.sector}
-              className="rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm"
+              className="rounded-md border border-slate-200/90 bg-white p-7 shadow-none"
             >
               <div className="relative z-10">
                 <h3 className="font-display text-xl font-bold text-[#030D22]">
@@ -338,7 +338,7 @@ export function SolutionDetailPage({
         </div>
 
         {/* Turnkey Delivery Flow — Zero numerical prefixes */}
-        <div className="mt-20 rounded-3xl bg-gradient-to-br from-[#030D22] via-[#071A42] to-[#0A2B6E] p-8 text-white sm:p-12">
+        <div className="mt-20 rounded-md bg-gradient-to-br from-[#030D22] via-[#071A42] to-[#0A2B6E] p-8 text-white sm:p-12">
           <div className="flex items-center gap-3">
             <Layers className="h-6 w-6 text-[#18D2D9]" />
             <h2 className="font-display text-2xl font-bold sm:text-3xl">
@@ -350,9 +350,9 @@ export function SolutionDetailPage({
             {detail.workflowSteps.map((step) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-white/15 bg-[#030D22]/55 p-6 backdrop-blur-md"
+                className="rounded-md border border-white/15 bg-[#030D22]/55 p-6 backdrop-blur-xs"
               >
-                <div className="h-1.5 w-10 rounded-full bg-[#18D2D9]" />
+                <div className="h-1.5 w-10 rounded-sm bg-[#18D2D9]" />
                 <h3 className="font-display mt-4 text-lg font-bold text-white">
                   {step.title}
                 </h3>
@@ -364,7 +364,7 @@ export function SolutionDetailPage({
           </div>
 
           {/* Direct Georgetown HQ Consultation Callout */}
-          <div className="mt-10 flex flex-col justify-between gap-6 rounded-2xl border border-[#18D2D9]/35 bg-[#030D22]/75 p-6 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col justify-between gap-6 rounded-md border border-[#18D2D9]/35 bg-[#030D22]/75 p-6 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-xl font-bold text-white">
                 {ui.consultBannerTitle}
@@ -376,7 +376,7 @@ export function SolutionDetailPage({
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="tel:+5922274247"
-                className="ctwt-pressable inline-flex items-center gap-2 rounded-full bg-[#18D2D9] px-5 py-3 text-xs font-bold text-[#030D22] shadow-lg shadow-[#18D2D9]/20"
+                className="ctwt-pressable inline-flex items-center gap-2 rounded-sm bg-[#18D2D9] px-5 py-3 text-xs font-bold text-[#030D22] shadow-none shadow-[#18D2D9]/20"
               >
                 <PhoneCall className="h-4 w-4" />
                 <span>{ui.consultBannerPhoneLabel}</span>
@@ -402,9 +402,9 @@ export function SolutionDetailPage({
                     onSelectSolution(item.slug);
                   }}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`ctwt-pressable inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+                  className={`ctwt-pressable inline-flex items-center gap-2 rounded-sm border px-4 py-2 text-xs font-semibold transition-all ${
                     isCurrent
-                      ? 'border-[#030D22] bg-[#030D22] text-[#18D2D9] shadow-md'
+                      ? 'border-[#030D22] bg-[#030D22] text-[#18D2D9] shadow-none'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#0A2B6E] hover:bg-white hover:text-[#0A2B6E]'
                   }`}
                 >
