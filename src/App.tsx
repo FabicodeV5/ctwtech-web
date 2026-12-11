@@ -78,7 +78,7 @@ export function App() {
     }
     setPromotionsActive(false);
     if (window.location.search) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '#home'));
     }
     setActiveSolution(slug);
     scrollToTop();
@@ -103,6 +103,9 @@ export function App() {
       return;
     }
     setPromotionsActive(false);
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '#home'));
+    }
     if (window.location.hash !== sectionHash) {
       window.history.pushState({ section: sectionHash }, '', sectionHash);
     }

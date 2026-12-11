@@ -99,29 +99,19 @@ export function Navbar({ activeSolution = null,
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
         <a
           href="#home"
-          onClick={(e) => {
-            if ((activeSolution || promotionsActive) && onNavigateHome) {
-              e.preventDefault();
-              handleHomeLink('#home');
-            }
-          }}
+          
           aria-label={t.brandName}
           className="shrink-0 transition-opacity hover:opacity-90"
-         aria-current={activeSolution === null ? 'page' : undefined}>
+         aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
           <BrandLogo variant="dark" showTagline={false} />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
           <a
             href="#home"
-            onClick={(e) => {
-              if ((activeSolution || promotionsActive) && onNavigateHome) {
-                e.preventDefault();
-                handleHomeLink('#home');
-              }
-            }}
+            
             className={navLinkClass}
-           aria-current={activeSolution === null ? 'page' : undefined}>
+           aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
             <span>{t.nav.home}</span>
             <span aria-hidden="true" className={activeBarClass} />
           </a>
@@ -290,9 +280,9 @@ export function Navbar({ activeSolution = null,
           <div className="flex flex-col gap-3">
             <a
               href="#home"
-              onClick={() => handleHomeLink('#home')}
+              
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
-             aria-current={activeSolution === null ? 'page' : undefined}>
+             aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
               {t.nav.home}
             </a>
             <div className="flex flex-col gap-1.5 border-y border-slate-100 py-2.5">
