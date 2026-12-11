@@ -12,6 +12,7 @@ import { SolutionsShowcase } from './components/SolutionsShowcase';
 import { PromotionsAndCatalogue } from './components/PromotionsAndCatalogue';
 import { CompanyAndContact } from './components/CompanyAndContact';
 import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { SolutionDetailSkeleton } from './components/Skeleton';
 
 const SolutionDetailPage = lazy(() =>
@@ -85,6 +86,7 @@ export function App() {
             </>
           )}
         </main>
+        <WhatsAppWidget activeSolution={activeSolution} />
         <SpeakUpAndFooter
           onSelectSolution={navigateToSolution}
           onNavigateHome={navigateToHome}

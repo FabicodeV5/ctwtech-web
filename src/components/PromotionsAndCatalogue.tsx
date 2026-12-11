@@ -13,6 +13,7 @@ import {
   STORE_SHOWCASE_CONTENT,
 } from '../data/promotionsAndStoreData';
 import type { SolutionSlug } from '../data/solutionRoutes';
+import { STORE_QR_ROWS, STORE_QR_SIZE } from '../data/storeQrMatrix';
 import { useLocale } from '../i18n/LocaleContext';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
@@ -21,47 +22,25 @@ interface PromotionsAndCatalogueProps {
   onSelectSolution: (slug: SolutionSlug) => void;
 }
 
-const QR_MATRIX: readonly string[] = [
-  '11111110101101111111',
-  '10000010011001000001',
-  '10111010110101011101',
-  '10111010010101011101',
-  '10111010101101011101',
-  '10000010110001000001',
-  '11111110101011111111',
-  '00000000110100000000',
-  '11011011001110110110',
-  '01100101101001011001',
-  '10111010110110101110',
-  '00101101001101010011',
-  '00000000101101101010',
-  '11111110110010110101',
-  '10000010011101001110',
-  '10111010100110110011',
-  '10111010111001011100',
-  '10111010010110100111',
-  '10000010101101011001',
-  '11111110110100110111',
-];
-
 function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
+  const pad = 2;
+  const total = STORE_QR_SIZE + pad * 2;
   return (
     <svg
       role="img"
       aria-label={ariaLabel}
-      viewBox="0 0 24 24"
-      className="h-36 w-36 rounded-2xl bg-white p-3 shadow-lg"
+      viewBox={`0 0 ${total} ${total}`}
+      shapeRendering="crispEdges"
+      className="h-40 w-40 rounded-2xl bg-white p-2.5 shadow-lg"
     >
-      <rect x="0" y="0" width="24" height="24" rx="2" fill="#FFFFFF" />
-      {QR_MATRIX.map((row, y) =>
+      <rect x="0" y="0" width={total} height={total} fill="#FFFFFF" />
+      {STORE_QR_ROWS.map((row, y) =>
         row.split('').map((cell, x) =>
           cell === '1' ? (
-            <rect key={`${x}-${y}`} x={x + 2} y={y + 2} width="0.92" height="0.92" rx="0.18" fill="#030D22" />
+            <rect key={`${x}-${y}`} x={x + pad} y={y + pad} width="1" height="1" fill="#030D22" />
           ) : null
         )
       )}
-      <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.8" fill="#0A2B6E" />
-      <circle cx="12" cy="12" r="0.95" fill="#18D2D9" />
     </svg>
   );
 }
