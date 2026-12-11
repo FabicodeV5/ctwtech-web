@@ -48,7 +48,7 @@ export function HeroScrollStage({
   const controllerRef = useRef<DemandRafController | null>(null);
 
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
-  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string>(videoSrc);
+  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string | undefined>(() => (getHeroVideoPreload() === 'auto' && typeof window !== 'undefined' && !/jsdom/i.test(navigator.userAgent) ? undefined : videoSrc));
   const [videoReady, setVideoReady] = useState(false);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
@@ -69,7 +69,7 @@ export function HeroScrollStage({
         setResolvedVideoSrc(objectUrl);
       })
       .catch(() => {
-        // Keep streaming directly from videoSrc on network/abort errors
+        if (!abortController.signal.aborted) setResolvedVideoSrc(videoSrc);
       });
 
     return () => {
@@ -94,7 +94,7 @@ export function HeroScrollStage({
     if (!track) return;
 
     const controller = createDemandRafController({
-      smoothSpeed: 9.5,
+      smoothSpeed: 7.5,
       onFrame: (smoothed) => {
         const video = videoRef.current;
         let effectiveProgress = smoothed;
@@ -191,7 +191,7 @@ export function HeroScrollStage({
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 opacity-100 transition-opacity duration-700 will-change-contents lg:object-cover'
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 opacity-100 transition-opacity duration-700 transform-gpu lg:object-cover'
     : 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 lg:object-cover';
 
   return (
