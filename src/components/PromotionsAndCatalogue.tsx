@@ -1,7 +1,6 @@
 import {
   ArrowUpRight,
   Building2,
-  CheckCircle2,
   ExternalLink,
   FileText,
   ShoppingBag,
@@ -15,7 +14,6 @@ import {
 import type { SolutionSlug } from '../data/solutionRoutes';
 import { STORE_QR_ROWS, STORE_QR_SIZE } from '../data/storeQrMatrix';
 import { useLocale } from '../i18n/LocaleContext';
-import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
 interface PromotionsAndCatalogueProps {
@@ -45,85 +43,13 @@ function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
   );
 }
 
-export function PromotionsAndCatalogue({ onSelectSolution }: PromotionsAndCatalogueProps) {
+export function PromotionsAndCatalogue(_props: PromotionsAndCatalogueProps) {
+  void _props;
   const { locale } = useLocale();
   const content = STORE_SHOWCASE_CONTENT[locale];
 
   return (
     <div className="bg-white">
-      <section id="promotions" className="scroll-mt-24 border-t border-slate-200/80 bg-slate-50/75 py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-3xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[#030D22] sm:text-4xl lg:text-5xl">
-                {content.promotionsHeading}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                {content.promotionsSubheading}
-              </p>
-            </div>
-            <a
-              href={ONLINE_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ctwt-pressable inline-flex shrink-0 items-center gap-2 self-start rounded-sm border border-[#0A2B6E]/25 bg-white px-5 py-3 text-xs font-bold tracking-wide text-[#0A2B6E] shadow-none transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white lg:self-auto"
-            >
-              <ShoppingBag className="h-4 w-4 text-[#18D2D9]" />
-              <span>{ONLINE_STORE_DISPLAY}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
-            {content.promotions.map((promo) => (
-              <SpotlightCard
-                key={promo.id}
-                className="group flex flex-col justify-between rounded-md border border-slate-200/95 bg-white p-7 shadow-none hover:border-[#18D2D9]/65 hover:shadow-none hover:shadow-[#0A2B6E]/8"
-              >
-                <div className="relative z-10">
-                  <button
-                    type="button"
-                    onClick={() => onSelectSolution(promo.solutionSlug)}
-                    className="ctwt-pressable inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-[#0A2B6E] transition-colors group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]"
-                  >
-                    <SolutionGlyph slug={promo.solutionSlug} className="h-6 w-6" />
-                  </button>
-                  <h3 className="font-display mt-6 text-xl font-bold text-[#030D22]">{promo.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{promo.summary}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
-                    {promo.deliverables.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-xs font-semibold text-slate-800">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0A2B6E]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="relative z-10 mt-8 flex flex-col gap-2.5 border-t border-slate-200/75 pt-5">
-                  <a
-                    href={ONLINE_STORE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ctwt-pressable inline-flex items-center justify-center gap-2 rounded-sm bg-[#030D22] px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-[#0A2B6E]"
-                  >
-                    <ShoppingBag className="h-4 w-4 text-[#18D2D9]" />
-                    <span>{promo.storeCta}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#18D2D9]" />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="ctwt-pressable inline-flex items-center justify-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0A2B6E]/40 hover:bg-white hover:text-[#0A2B6E]"
-                  >
-                    <span>{promo.quoteCta}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="catalogue" className="scroll-mt-24 py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">

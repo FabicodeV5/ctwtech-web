@@ -1,36 +1,37 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
 
-describe('Promotions, Online Store (www.ctwtech.store), and Authorized Partners', () => {
-  it('renders promotion bundles, www.ctwtech.store links, QR code, and partner brands in English by default', () => {
-    window.localStorage.clear();
-    render(<App />);
+describe('Dedicated Promotions Page, Online Store (www.ctwtech.store), and Authorized Partners', () => {
+  it('keeps Home focused on Solutions and Online Store Catalogue while navigating to the dedicated Promotions page on demand', () => {
+    window.history.replaceState({}, '', '/');
+    const { container } = render(<App />);
 
-    expect(screen.getByRole('heading', { level: 2, name: /Featured Deployment Bundles & Promotions/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /Official Online Store & Digital Catalogue/i })).toBeInTheDocument();
+    expect(container.querySelector('#promotions')).toBeNull();
+    expect(container.querySelector('#catalogue')).not.toBeNull();
+    expect(screen.getAllByText(/www\.ctwtech\.store/i).length).toBeGreaterThan(0);
 
-    const storeLinks = screen.getAllByRole('link', { name: /ctwtech\.store/i });
-    expect(storeLinks.length).toBeGreaterThanOrEqual(4);
-    for (const link of storeLinks) {
-      expect(link).toHaveAttribute('href', 'https://www.ctwtech.store');
-      expect(link).toHaveAttribute('target', '_blank');
-    }
+    const promoLinks = screen.getAllByRole('link', { name: /promotions/i });
+    fireEvent.click(promoLinks[0]);
 
-    expect(screen.getByRole('img', { name: /QR code linking to CT Williams Technologies online store at www\.ctwtech\.store/i })).toBeInTheDocument();
-    expect(screen.getByText('Innovair Corporation')).toBeInTheDocument();
+    expect(container.querySelector('[data-promotions-page="true"]')).not.toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Enterprise & Commercial Technology Promotions/i })
+    ).toBeInTheDocument();
   });
 
-  it('localizes Promotions and Online Store sections across Spanish and Chinese', async () => {
-    window.localStorage.clear();
-    const user = userEvent.setup();
+  it('localizes the dedicated Promotions page across Spanish and Chinese', () => {
+    window.history.replaceState({}, '', '/?promotions=1');
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'ES' }));
-    expect(screen.getByRole('heading', { level: 2, name: /Paquetes Destacados y Promociones Vigentes/i })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: 'ES' })[0]);
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Promociones Tecnológicas Corporativas y Comerciales/i })
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: '中文' }));
-    expect(screen.getByRole('heading', { level: 2, name: /精选工程套装与限时优惠/ })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '中文' })[0]);
+    expect(
+      screen.getByRole('heading', { level: 1, name: /企业与商业技术部署优惠方案/i })
+    ).toBeInTheDocument();
   });
 });

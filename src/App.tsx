@@ -1,3 +1,5 @@
+import { PromotionsPage } from './components/PromotionsPage';
+import { getPromotionsRouteHref, isPromotionsRouteActive } from './utils/promotionsRoute';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   getSolutionRouteHref,
@@ -47,10 +49,12 @@ export function App() {
   const [activeSolution, setActiveSolution] = useState<SolutionSlug | null>(() =>
     typeof window === 'undefined' ? null : parseSolutionSlugFromHash(window.location.hash)
   );
+  const [promotionsActive, setPromotionsActive] = useState<boolean>(() => isPromotionsRouteActive());
 
   useEffect(() => {
     const syncFromHash = () => {
       setActiveSolution(parseSolutionSlugFromHash(window.location.hash));
+      setPromotionsActive(isPromotionsRouteActive());
     };
 
     window.addEventListener('hashchange', syncFromHash);
@@ -72,15 +76,34 @@ export function App() {
     if (window.location.hash !== targetHash) {
       window.history.pushState({ solution: slug }, '', targetHash);
     }
+    setPromotionsActive(false);
     setActiveSolution(slug);
     scrollToTop();
     focusMain();
   };
 
+  const handleSelectPromotions = () => {
+    setActiveSolution(null);
+    setPromotionsActive(true);
+    window.history.pushState({ promotions: true }, '', getPromotionsRouteHref());
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+  };
+
   const navigateToHome = (sectionHash = '#home') => {
+    if (sectionHash === '#promotions') {
+      setActiveSolution(null);
+      setPromotionsActive(true);
+      window.history.pushState({ promotions: true }, '', getPromotionsRouteHref());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+      return;
+    }
+    setPromotionsActive(false);
     if (window.location.hash !== sectionHash) {
       window.history.pushState({ section: sectionHash }, '', sectionHash);
     }
+    setPromotionsActive(false);
     setActiveSolution(null);
     requestAnimationFrame(() => {
       scrollToSectionByHash(sectionHash);
@@ -94,7 +117,7 @@ export function App() {
     <LocaleProvider>
       <div className="relative min-h-screen bg-white text-[#0F172A]">
         <SkipToContentLink />
-        <Navbar
+        <Navbar promotionsActive={promotionsActive} onSelectPromotions={handleSelectPromotions}
           activeSolution={activeSolution}
           onNavigateHome={navigateToHome}
           onSelectSolution={navigateToSolution}
@@ -108,7 +131,9 @@ export function App() {
                 onSelectSolution={navigateToSolution}
               />
             </Suspense>
-          ) : (
+          ) : promotionsActive ? (
+          <PromotionsPage onSelectSolution={navigateToSolution} onNavigateHome={navigateToHome} />
+        ) : (
             <>
               <HeroScrollStage onSelectSolution={navigateToSolution} />
               <SolutionsShowcase onSelectSolution={navigateToSolution} />
@@ -118,7 +143,7 @@ export function App() {
           )}
         </main>
         <WhatsAppWidget activeSolution={activeSolution} />
-        <SpeakUpAndFooter
+        <SpeakUpAndFooter onSelectPromotions={handleSelectPromotions}
           onSelectSolution={navigateToSolution}
           onNavigateHome={navigateToHome}
         />

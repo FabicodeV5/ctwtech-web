@@ -51,7 +51,7 @@ describe('History Sync (popstate), Safe Section Scrolling, and Accessibility', (
       window.dispatchEvent(new Event('popstate'));
     });
 
-    expect(screen.getByRole('heading', { level: 2, name: /Featured Deployment Bundles & Promotions/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Official Online Store & Digital Catalogue/i })).toBeInTheDocument();
   });
 
   it('handles malformed section hashes safely without throwing DOMException', () => {

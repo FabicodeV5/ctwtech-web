@@ -1,3 +1,4 @@
+import { getPromotionsRouteHref } from '../utils/promotionsRoute';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import {
@@ -10,6 +11,8 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { SolutionGlyph } from './SolutionGlyph';
 
 interface NavbarProps {
+  promotionsActive?: boolean;
+  onSelectPromotions?: () => void;
   activeSolution?: SolutionSlug | null;
   onNavigateHome?: (sectionHash?: string) => void;
   onSelectSolution?: (slug: SolutionSlug) => void;
@@ -17,11 +20,9 @@ interface NavbarProps {
 
 type DivOrNull = HTMLDivElement | null;
 
-export function Navbar({
-  activeSolution = null,
+export function Navbar({ activeSolution = null,
   onNavigateHome,
-  onSelectSolution,
-}: NavbarProps) {
+  onSelectSolution, promotionsActive = false, onSelectPromotions }: NavbarProps) {
   const { locale, t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsHovered, setSolutionsHovered] = useState(false);
@@ -99,7 +100,7 @@ export function Navbar({
         <a
           href="#home"
           onClick={(e) => {
-            if (activeSolution && onNavigateHome) {
+            if ((activeSolution || promotionsActive) && onNavigateHome) {
               e.preventDefault();
               handleHomeLink('#home');
             }
@@ -114,7 +115,7 @@ export function Navbar({
           <a
             href="#home"
             onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
+              if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#home');
               }
@@ -202,13 +203,8 @@ export function Navbar({
           </div>
 
           <a
-            href="#promotions"
-            onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
-                e.preventDefault();
-                handleHomeLink('#promotions');
-              }
-            }}
+            href={getPromotionsRouteHref()} aria-current={promotionsActive ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMobileOpen(false); if (onSelectPromotions) { onSelectPromotions(); } else if (onNavigateHome) { onNavigateHome('#promotions'); } }}
+            
             className={navLinkClass}
           >
             <span>{t.nav.promotions}</span>
@@ -218,7 +214,7 @@ export function Navbar({
           <a
             href="#catalogue"
             onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
+              if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#catalogue');
               }
@@ -232,7 +228,7 @@ export function Navbar({
           <a
             href="#company"
             onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
+              if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#company');
               }
@@ -246,7 +242,7 @@ export function Navbar({
           <a
             href="#contact"
             onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
+              if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#contact');
               }
@@ -260,7 +256,7 @@ export function Navbar({
           <a
             href="#speak-up"
             onClick={(e) => {
-              if (activeSolution && onNavigateHome) {
+              if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#speak-up');
               }
@@ -323,8 +319,8 @@ export function Navbar({
               </div>
             </div>
             <a
-              href="#promotions"
-              onClick={() => handleHomeLink('#promotions')}
+              href={getPromotionsRouteHref()} aria-current={promotionsActive ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMobileOpen(false); if (onSelectPromotions) { onSelectPromotions(); } else if (onNavigateHome) { onNavigateHome('#promotions'); } }}
+              
               className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
             >
               {t.nav.promotions}

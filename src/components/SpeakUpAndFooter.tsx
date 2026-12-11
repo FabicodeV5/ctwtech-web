@@ -1,3 +1,4 @@
+import { getPromotionsRouteHref } from '../utils/promotionsRoute';
 import { useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, ExternalLink, Lock, Mail, Phone, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
@@ -11,6 +12,7 @@ import { BrandLogo } from './BrandLogo';
 interface SpeakUpAndFooterProps {
   onSelectSolution: (slug: SolutionSlug) => void;
   onNavigateHome: (sectionHash?: string) => void;
+  onSelectPromotions?: () => void;
 }
 
 interface ReportDeliveryState {
@@ -18,7 +20,7 @@ interface ReportDeliveryState {
   referenceId: string | null;
 }
 
-export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAndFooterProps) {
+export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome, onSelectPromotions }: SpeakUpAndFooterProps) {
   const { locale, t } = useLocale();
   const content = CORPORATE_CONTENT[locale];
   const directory = BRANCH_DIRECTORY[locale];
@@ -183,7 +185,7 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAn
               <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">{content.footerCompanyTitle}</h3>
               <ul className="mt-4 space-y-2.5 text-xs text-slate-300">
                 <li><a href="#home" onClick={() => onNavigateHome('#home')} className="hover:text-white">{t.nav.home}</a></li>
-                <li><a href="#promotions" onClick={() => onNavigateHome('#promotions')} className="hover:text-white">{t.nav.promotions}</a></li>
+                <li><a href={getPromotionsRouteHref()} onClick={(e) => { if (onSelectPromotions) { e.preventDefault(); onSelectPromotions(); } else { onNavigateHome('#promotions'); } }} className="hover:text-white">{t.nav.promotions}</a></li>
                 <li><a href="#catalogue" onClick={() => onNavigateHome('#catalogue')} className="hover:text-white">{t.nav.catalogue}</a></li>
                 <li><a href="#company" onClick={() => onNavigateHome('#company')} className="hover:text-white">{t.nav.company}</a></li>
                 <li><a href="#contact" onClick={() => onNavigateHome('#contact')} className="hover:text-white">{t.nav.contact}</a></li>
