@@ -6,6 +6,7 @@ import {
 } from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
 import type { SolutionStageKey } from '../motion/scrollVideoController';
+import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -136,10 +137,12 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                     data-no-cursor-aura="true"
                     className="relative aspect-video w-full overflow-hidden bg-[#071A42]"
                   >
-                    <img
+                    <SkeletonImage
                       src={sec.imageSrc}
                       alt={sec.imageAlt}
                       loading="lazy"
+                      skeletonVariant="dark"
+                      wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div

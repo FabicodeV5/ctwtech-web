@@ -17,6 +17,7 @@ import {
   type SolutionSlug,
 } from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
+import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -38,10 +39,12 @@ function HardwareVisualBanner({
   if (tier.imageSrc && !imgFailed) {
     return (
       <div data-no-cursor-aura="true" className="relative aspect-video w-full overflow-hidden bg-[#030D22]">
-        <img
+        <SkeletonImage
           src={tier.imageSrc}
           alt={tier.name}
-          onError={() => setImgFailed(true)}
+          skeletonVariant="dark"
+          wrapperClassName="h-full w-full"
+          onImageError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div

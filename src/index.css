@@ -145,3 +145,61 @@ textarea,
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* Futuristic IT Skeleton Shimmer System */
+@keyframes ctwt-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ctwt-skeleton-light {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.ctwt-skeleton-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+  animation: ctwt-shimmer 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ctwt-skeleton-dark {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #030d22 0%, #071a42 55%, #0a2b6e 100%);
+}
+
+.ctwt-skeleton-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(24, 210, 217, 0.16) 45%,
+    rgba(255, 255, 255, 0.12) 52%,
+    transparent 100%
+  );
+  animation: ctwt-shimmer 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctwt-skeleton-light::after,
+  .ctwt-skeleton-dark::after {
+    animation: none;
+  }
+}

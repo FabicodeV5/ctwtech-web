@@ -43,6 +43,7 @@ export interface SecondarySolutionCard {
 export interface TranslationDictionary {
   brandName: string;
   brandMotto: string;
+  loadingStatus: string;
   nav: {
     home: string;
     solutions: string;
@@ -80,6 +81,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   en: {
     brandName: 'C T Williams Technologies Inc.',
     brandMotto: 'Shaping the future today',
+    loadingStatus: 'Loading content',
     nav: {
       home: 'Home',
       solutions: 'Our Solutions',
@@ -221,6 +223,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   fr: {
     brandName: 'C T Williams Technologies Inc.',
     brandMotto: "Façonner l'avenir dès aujourd'hui",
+    loadingStatus: 'Chargement du contenu',
     nav: {
       home: 'Accueil',
       solutions: 'Nos Solutions',
@@ -362,6 +365,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   es: {
     brandName: 'C T Williams Technologies Inc.',
     brandMotto: 'Construyendo el futuro hoy',
+    loadingStatus: 'Cargando contenido',
     nav: {
       home: 'Inicio',
       solutions: 'Soluciones',
@@ -503,6 +507,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   pt: {
     brandName: 'C T Williams Technologies Inc.',
     brandMotto: 'Moldando o futuro hoje',
+    loadingStatus: 'Carregando conteúdo',
     nav: {
       home: 'Início',
       solutions: 'Nossas Soluções',
@@ -644,6 +649,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   zh: {
     brandName: 'C T Williams Technologies Inc.',
     brandMotto: '今日塑造未来',
+    loadingStatus: '正在加载内容',
     nav: {
       home: '首页',
       solutions: '解决方案',

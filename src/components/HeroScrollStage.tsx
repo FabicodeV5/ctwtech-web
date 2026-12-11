@@ -173,6 +173,13 @@ export function HeroScrollStage({
           className={videoClass}
         />
 
+        {!videoReady && (
+          <div
+            aria-hidden="true"
+            data-hero-video-skeleton="true"
+            className="ctwt-skeleton-dark pointer-events-none absolute inset-0 opacity-65"
+          />
+        )}
         <div aria-hidden="true" className={fallbackGridClass} />
 
         <div
