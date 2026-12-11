@@ -1,16 +1,21 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, ExternalLink, Lock, Phone, ShieldAlert, ShoppingBag } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ExternalLink, Lock, Mail, Phone, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
 import { CORPORATE_CONTENT } from '../data/corporateContent';
 import { ONLINE_STORE_DISPLAY, ONLINE_STORE_URL } from '../data/promotionsAndStoreData';
 import { getAllSolutionsForNav, getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
-import { OFFICIAL_CONTACTS, deliverFormPayload } from '../services/formDelivery';
+import { OFFICIAL_CONTACTS, buildMailtoUrl, deliverFormPayload } from '../services/formDelivery';
 import { BrandLogo } from './BrandLogo';
 
 interface SpeakUpAndFooterProps {
   onSelectSolution: (slug: SolutionSlug) => void;
   onNavigateHome: (sectionHash?: string) => void;
+}
+
+interface ReportDeliveryState {
+  mode: 'webhook' | 'manual';
+  referenceId: string | null;
 }
 
 export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAndFooterProps) {
@@ -23,22 +28,34 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAn
   const [details, setDetails] = useState('');
   const [anonymous, setAnonymous] = useState(true);
   const [reporterContact, setReporterContact] = useState('');
+  const [websiteTrap, setWebsiteTrap] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [ticketCode, setTicketCode] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [delivery, setDelivery] = useState<ReportDeliveryState | null>(null);
+
+  const reportBody = `Category: ${content.categories[categoryIdx] ?? 'General'}\nAnonymous: ${anonymous ? 'Yes' : 'No'}\nContact: ${anonymous ? 'Withheld' : reporterContact || 'Not provided'}\nDetails:\n${details}`;
 
   const handleReportSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!details.trim()) return;
     setSubmitting(true);
+    setErrorMsg(null);
     try {
-      const res = await deliverFormPayload('speakup', {
-        category: content.categories[categoryIdx] ?? 'General',
-        details,
-        anonymous,
-        reporterContact: anonymous ? '' : reporterContact,
-        locale,
-      });
-      setTicketCode(res.referenceId);
+      const res = await deliverFormPayload(
+        'speakup',
+        {
+          category: content.categories[categoryIdx] ?? 'General',
+          details,
+          anonymous,
+          reporterContact: anonymous ? '' : reporterContact,
+          locale,
+        },
+        { honeypot: websiteTrap }
+      );
+      if (res.deliveredVia === 'blocked') return;
+      setDelivery({ mode: res.deliveredVia, referenceId: res.referenceId });
+    } catch {
+      setErrorMsg(directory.speakUpErrorLabel);
     } finally {
       setSubmitting(false);
     }
@@ -72,17 +89,43 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAn
               </a>
             </div>
 
-            {ticketCode ? (
+            {delivery ? (
               <div role="status" className="mt-8 rounded-2xl border border-[#18D2D9]/50 bg-[#030D22] p-8 text-white">
-                <CheckCircle2 className="h-9 w-9 text-[#18D2D9]" />
-                <h3 className="font-display mt-4 text-xl font-bold">{content.reportSuccessTitle}</h3>
-                <p className="mt-2 text-sm text-slate-300">
-                  {content.reportReferenceLabel}:{' '}
-                  <strong className="ctwt-selectable font-mono text-[#18D2D9]">{ticketCode}</strong>
-                </p>
+                {delivery.mode === 'webhook' ? (
+                  <>
+                    <CheckCircle2 className="h-9 w-9 text-[#18D2D9]" />
+                    <h3 className="font-display mt-4 text-xl font-bold">{content.reportSuccessTitle}</h3>
+                    {delivery.referenceId && (
+                      <p className="mt-2 text-sm text-slate-300">
+                        {content.reportReferenceLabel}:{' '}
+                        <strong className="ctwt-selectable font-mono text-[#18D2D9]">{delivery.referenceId}</strong>
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <AlertTriangle className="h-9 w-9 text-amber-400" />
+                    <h3 className="font-display mt-4 text-xl font-bold">{directory.speakUpManualTitle}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{directory.speakUpManualBody}</p>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <a href={`tel:+${OFFICIAL_CONTACTS.whatsappDigits}`} className="ctwt-pressable inline-flex items-center gap-2 rounded-full bg-[#18D2D9] px-5 py-2.5 text-xs font-bold text-[#030D22]">
+                        <Phone className="h-4 w-4" />
+                        <span className="font-mono">{OFFICIAL_CONTACTS.whatsappDisplay}</span>
+                      </a>
+                      <a href={buildMailtoUrl('Confidential Speak Up Report', reportBody)} className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold text-white hover:border-[#18D2D9]">
+                        <Mail className="h-4 w-4 text-[#18D2D9]" />
+                        <span>{directory.emailFallbackCta}</span>
+                      </a>
+                    </div>
+                  </>
+                )}
               </div>
             ) : (
               <form onSubmit={handleReportSubmit} className="mt-8 space-y-5">
+                <div aria-hidden="true" className="hidden">
+                  <label htmlFor="ctwt-speakup-website">Website</label>
+                  <input id="ctwt-speakup-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={websiteTrap} onChange={(e) => setWebsiteTrap(e.target.value)} />
+                </div>
                 <div>
                   <label htmlFor="ctwt-speakup-category" className="block text-xs font-bold text-slate-700">{content.categoryLabel}</label>
                   <select id="ctwt-speakup-category" value={categoryIdx} onChange={(e) => setCategoryIdx(Number(e.target.value))} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/70 px-4 py-3 text-sm font-medium text-[#030D22] outline-none focus:border-[#0A2B6E] focus:bg-white">
@@ -103,6 +146,7 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome }: SpeakUpAn
                     <input id="ctwt-speakup-contact" type="text" value={reporterContact} onChange={(e) => setReporterContact(e.target.value)} placeholder={content.reporterContactPlaceholder} className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/70 px-4 py-3 text-sm text-[#030D22] outline-none focus:border-[#0A2B6E] focus:bg-white" />
                   </div>
                 )}
+                {errorMsg && (<p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">{errorMsg}</p>)}
                 <button type="submit" disabled={submitting} className="ctwt-pressable inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0A2B6E] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#030D22] disabled:opacity-60">
                   <Lock className="h-4 w-4 text-[#18D2D9]" />
                   <span>{submitting ? directory.sendingLabel : content.submitReportCta}</span>

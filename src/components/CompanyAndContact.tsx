@@ -1,11 +1,16 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send, Shield } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send, Shield } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
 import { CORPORATE_CONTENT } from '../data/corporateContent';
 import { SOLUTION_NAV_LABELS, getAllSolutionsForNav, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS, buildMailtoUrl, buildWhatsAppUrl, deliverFormPayload } from '../services/formDelivery';
 import { SpotlightCard } from './SpotlightCard';
+
+interface FormDeliveryState {
+  mode: 'webhook' | 'manual';
+  referenceId: string | null;
+}
 
 export function CompanyAndContact() {
   const { locale } = useLocale();
@@ -18,9 +23,10 @@ export function CompanyAndContact() {
   const [phone, setPhone] = useState('');
   const [selectedSlug, setSelectedSlug] = useState<SolutionSlug>('starlink');
   const [message, setMessage] = useState('');
+  const [websiteTrap, setWebsiteTrap] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [delivery, setDelivery] = useState<FormDeliveryState | null>(null);
 
   const summaryBody = `Name: ${fullName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${message}`;
 
@@ -30,15 +36,13 @@ export function CompanyAndContact() {
     setSubmitting(true);
     setErrorMsg(null);
     try {
-      const result = await deliverFormPayload('contact', {
-        fullName,
-        email,
-        phone,
-        solution: selectedSlug,
-        message,
-        locale,
-      });
-      setReferenceId(result.referenceId);
+      const result = await deliverFormPayload(
+        'contact',
+        { fullName, email, phone, solution: selectedSlug, message, locale },
+        { honeypot: websiteTrap }
+      );
+      if (result.deliveredVia === 'blocked') return;
+      setDelivery({ mode: result.deliveredVia, referenceId: result.referenceId });
     } catch {
       setErrorMsg(directory.deliveryErrorLabel);
     } finally {
@@ -138,18 +142,28 @@ export function CompanyAndContact() {
             <div className="rounded-3xl border border-slate-200/95 bg-white p-8 shadow-lg shadow-slate-900/5 lg:col-span-7 lg:p-10">
               <h3 className="font-display text-2xl font-bold text-[#030D22]">{content.formTitle}</h3>
 
-              {referenceId ? (
+              {delivery ? (
                 <div role="status" className="mt-6 rounded-2xl border border-[#18D2D9]/50 bg-[#030D22] p-7 text-white">
-                  <CheckCircle2 className="h-9 w-9 text-[#18D2D9]" />
-                  <h4 className="font-display mt-4 text-xl font-bold">{content.quoteSuccessTitle}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{content.quoteSuccessBody}</p>
-                  <p className="mt-2 font-mono text-xs text-[#18D2D9]">{referenceId}</p>
+                  {delivery.mode === 'webhook' ? (
+                    <CheckCircle2 className="h-9 w-9 text-[#18D2D9]" />
+                  ) : (
+                    <AlertCircle className="h-9 w-9 text-amber-400" />
+                  )}
+                  <h4 className="font-display mt-4 text-xl font-bold">
+                    {delivery.mode === 'webhook' ? content.quoteSuccessTitle : directory.manualDispatchTitle}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    {delivery.mode === 'webhook' ? content.quoteSuccessBody : directory.manualDispatchBody}
+                  </p>
+                  {delivery.referenceId && (
+                    <p className="mt-2 font-mono text-xs text-[#18D2D9]">{delivery.referenceId}</p>
+                  )}
                   <div className="mt-5 flex flex-wrap gap-3">
                     <a href={buildWhatsAppUrl(summaryBody)} target="_blank" rel="noopener noreferrer" className="ctwt-pressable inline-flex items-center gap-2 rounded-full bg-[#18D2D9] px-5 py-2.5 text-xs font-bold text-[#030D22]">
                       <MessageCircle className="h-4 w-4" />
                       <span>{directory.whatsappFallbackCta}</span>
                     </a>
-                    <a href={buildMailtoUrl(`Consultation Request (${referenceId})`, summaryBody)} className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold text-white hover:border-[#18D2D9]">
+                    <a href={buildMailtoUrl(delivery.referenceId ? `Consultation Request (${delivery.referenceId})` : 'Consultation Request', summaryBody)} className="ctwt-pressable inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold text-white hover:border-[#18D2D9]">
                       <Mail className="h-4 w-4 text-[#18D2D9]" />
                       <span>{directory.emailFallbackCta}</span>
                     </a>
@@ -157,6 +171,10 @@ export function CompanyAndContact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                  <div aria-hidden="true" className="hidden">
+                    <label htmlFor="ctwt-contact-website">Website</label>
+                    <input id="ctwt-contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={websiteTrap} onChange={(e) => setWebsiteTrap(e.target.value)} />
+                  </div>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="ctwt-contact-name" className="block text-xs font-bold text-slate-700">{content.nameLabel}</label>
