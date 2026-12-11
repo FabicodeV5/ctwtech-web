@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
+import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Navbar() {
@@ -14,18 +15,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 lg:px-8">
         <a
           href="#home"
-          className="font-display flex shrink-0 items-center gap-2.5 text-base font-bold tracking-tight text-[#030D22]"
+          aria-label={t.brandName}
+          className="shrink-0 transition-opacity hover:opacity-90"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A2B6E] text-xs font-bold tracking-wider text-[#18D2D9]">
-            CTW
-          </span>
-          <span className="hidden sm:inline">CTWilliams</span>
+          <BrandLogo variant="dark" showTagline={true} />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
           <a
             href="#home"
             className="whitespace-nowrap text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase transition-colors hover:text-[#0A2B6E]"
@@ -105,7 +104,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? t.nav.closeMenuLabel : t.nav.openMenuLabel}
             aria-expanded={mobileOpen}
-            className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-[#030D22] lg:hidden"
+            className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-[#030D22] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -113,7 +112,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
+        <div className="border-t border-slate-200 bg-white px-5 py-4 xl:hidden">
           <div className="flex flex-col gap-3">
             <a
               href="#home"

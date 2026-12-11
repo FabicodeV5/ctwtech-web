@@ -9,10 +9,14 @@ import {
   syncVideoCurrentTime,
 } from '../motion/scrollVideoController';
 
-describe('Navbar and Scroll Hero public seams', () => {
-  it('renders English as the default primary language with zero eyebrows or numbered headings', () => {
+describe('Navbar, BrandLogo, and Scroll Hero public seams', () => {
+  it('renders official CT Williams branding and English as default primary language with zero eyebrows or numbered headings', () => {
     window.localStorage.clear();
     render(<App />);
+
+    expect(screen.getByRole('link', { name: /C T Williams Technologies Inc\./i })).toBeInTheDocument();
+    expect(screen.getByText('CT WILLIAMS')).toBeInTheDocument();
+    expect(screen.getByText('TECHNOLOGIES Inc.')).toBeInTheDocument();
 
     const heading = screen.getByRole('heading', {
       level: 1,
