@@ -99,3 +99,49 @@ h3,
   mask-composite: exclude;
   z-index: 2;
 }
+
+/* App-like pointer behavior: prevent accidental I-beam text cursor across UI copy */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+li,
+dt,
+dd,
+th,
+td,
+label,
+article,
+section,
+div {
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a,
+button,
+[role="button"],
+[role="link"],
+summary,
+select,
+a *,
+button *,
+[role="button"] *,
+[role="link"] * {
+  cursor: pointer;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.ctwt-selectable {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}

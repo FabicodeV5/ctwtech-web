@@ -49,6 +49,9 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     expect(isOverProtectedMedia(pbxImage)).toBe(true);
     expect(isOverProtectedMedia(pbxImage.parentElement)).toBe(true);
     expect(isOverProtectedMedia(pageHeading)).toBe(false);
+    const auraContainer = document.querySelector('[data-cursor-aura="true"]');
+    expect(auraContainer).toBeInTheDocument();
+    expect(auraContainer?.children.length).toBe(1);
   });
 
   it('translates the entire Starlink detail page (kits, spec labels, metrics, architecture summary, and navbar) into Chinese and Spanish', async () => {
