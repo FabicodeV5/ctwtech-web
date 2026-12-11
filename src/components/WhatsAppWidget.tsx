@@ -49,11 +49,11 @@ export function WhatsAppWidget({ activeSolution = null }: WhatsAppWidgetProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={copy.cta}
-      className="ctwt-pressable fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#18D2D9]/45 bg-[#030D22]/95 px-4 py-3 text-xs font-semibold text-white shadow-xl shadow-[#030D22]/30 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#18D2D9] hover:bg-[#0A2B6E]"
+      className="ctwt-pressable fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 rounded-sm border border-[#18D2D9]/45 bg-[#030D22]/95 px-4 py-3 text-xs font-semibold text-white shadow-md shadow-slate-900/20 shadow-[#030D22]/30 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#18D2D9] hover:bg-[#0A2B6E]"
     >
       <span className="relative flex h-2.5 w-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+        <span className="absolute inline-flex h-full w-full rounded-sm bg-emerald-400 opacity-75" />
+        <span className="relative inline-flex h-2.5 w-2.5 rounded-sm bg-emerald-400" />
       </span>
       <MessageCircle className="h-4 w-4 text-[#18D2D9]" />
       <span className="hidden sm:inline">{copy.cta}</span>
