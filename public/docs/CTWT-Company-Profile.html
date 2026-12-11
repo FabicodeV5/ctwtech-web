@@ -3,40 +3,95 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>C T Williams Technologies Inc. — Company Profile</title>
+    <title>C T Williams Technologies Inc. — Official Company Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; margin: 0; padding: 36px; line-height: 1.55; }
-      .hero { background: linear-gradient(120deg, #030d22, #0a2b6e); color: #fff; padding: 32px; border-radius: 16px; }
-      .hero h1 { margin: 0 0 6px; font-size: 26px; }
-      .cyan { color: #18d2d9; font-weight: 700; }
-      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
-      .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
-      .card h2 { margin: 0 0 4px; font-size: 16px; color: #030d22; }
-      .card p { margin: 0; font-size: 13.5px; color: #475569; }
-      .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid #cbd5e1; font-size: 13px; color: #334155; }
+      :root { --navy: #030D22; --blue: #0A2B6E; --cyan: #18D2D9; --ink: #0F172A; --muted: #475569; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); background: #F8FAFC; line-height: 1.6; }
+      .sheet { max-width: 920px; margin: 32px auto; background: #FFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; }
+      header { background: var(--navy); color: #FFF; padding: 36px 40px; border-bottom: 4px solid var(--cyan); }
+      header h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+      header p { margin: 8px 0 0; color: #CBD5E1; font-size: 14px; }
+      main { padding: 36px 40px; }
+      h2 { font-size: 18px; color: var(--blue); border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; margin: 28px 0 14px; }
+      h2:first-of-type { margin-top: 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; background: #F8FAFC; }
+      .card h3 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+      .card p { margin: 4px 0; font-size: 13px; color: var(--muted); }
+      .mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--blue); }
+      ul.solutions { columns: 2; gap: 24px; padding-left: 18px; margin: 0; font-size: 14px; }
+      ul.solutions li { margin-bottom: 6px; }
+      footer { background: #F1F5F9; padding: 18px 40px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+      @media print {
+        body { background: #FFF; }
+        .sheet { margin: 0; border: none; border-radius: 0; max-width: 100%; }
+      }
     </style>
   </head>
   <body>
-    <div class="hero">
-      <h1>C T Williams Technologies Inc.</h1>
-      <p><span class="cyan">Shaping the future today</span> — Technological Solutions for Home, Office &amp; Business</p>
-      <p style="margin-top:10px;">Online Store: <strong>https://www.ctwtech.store</strong> &nbsp;|&nbsp; Web: <strong>https://www.ctwtech.com</strong></p>
-    </div>
-    <div class="grid">
-      <div class="card"><h2>Starlink Connectivity</h2><p>Standard Gen 3, Mini, Performance Gen 3 IP69K &amp; Maritime In-Motion terminals with Dual-WAN failover.</p></div>
-      <div class="card"><h2>IP CCTV Surveillance</h2><p>4K Color-Night cameras, 32x auto-tracking PTZ, ANPR gate recognition, and RAID NVR servers.</p></div>
-      <div class="card"><h2>Enterprise Networking</h2><p>Structured Cat6A cabling, OS2/OM4 fusion-spliced fiber optics, Layer-3 PoE++ switches &amp; SD-WAN.</p></div>
-      <div class="card"><h2>Air Conditioning</h2><p>Authorized Innovair inverter splits, commercial cassettes, multi-zone VRF, and 24/7 server cooling.</p></div>
-      <div class="card"><h2>Automatic Doors</h2><p>Touchless commercial bi-parting sliding glass doors, telescopic operators, and perimeter gates.</p></div>
-      <div class="card"><h2>Access Control</h2><p>3D anti-spoof facial &amp; fingerprint terminals, monitored electromagnetic locks, and turnstiles.</p></div>
-      <div class="card"><h2>PBX Telephony</h2><p>Unified IP voice systems, executive desk consoles, multi-level IVR, and mobile extensions.</p></div>
-      <div class="card"><h2>WiFi Management</h2><p>High-density Wi-Fi 6/7 ceiling arrays, IP67 outdoor yard coverage, and 60 GHz wireless bridges.</p></div>
-      <div class="card"><h2>Time Attendance</h2><p>Touchless facial &amp; palm attendance terminals with automated shift rules and payroll export.</p></div>
-      <div class="card"><h2>Radio Communications</h2><p>IP68 digital DMR portables, 50W fleet transceivers, and Starlink-linked multi-site repeaters.</p></div>
-    </div>
-    <div class="foot">
-      <strong>HQ:</strong> Lot 4 Mandela Ave., Georgetown, Guyana &nbsp;|&nbsp;
-      <strong>Tel:</strong> +592 227-4247 / +592 227-4111 / +1 718-924-2247
-    </div>
+    <article class="sheet">
+      <header>
+        <h1>C T Williams Technologies Inc.</h1>
+        <p>&ldquo;Shaping the future today&rdquo; — Telecommunications, Security &amp; Engineering Infrastructure across Guyana</p>
+      </header>
+      <main>
+        <h2>Core Engineering Portfolio</h2>
+        <ul class="solutions">
+          <li>Starlink Satellite Connectivity (Enterprise &amp; Residential)</li>
+          <li>CCTV &amp; AI Video Surveillance</li>
+          <li>Enterprise Networking &amp; Fiber Infrastructure</li>
+          <li>Commercial &amp; Residential HVAC / Air Conditioning</li>
+          <li>Automatic Sliding &amp; Swing Doors</li>
+          <li>Biometric &amp; RFID Access Control Systems</li>
+          <li>Fire Alarm &amp; Life Safety Systems</li>
+          <li>Two-Way Radio Communications</li>
+          <li>Structured Cabling &amp; Server Rooms</li>
+          <li>Preventive Maintenance &amp; SLA Field Support</li>
+        </ul>
+
+        <h2>Official Guyana Locations</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Mandela Avenue Headquarters</h3>
+            <p>Lot 4 Mandela Avenue, Georgetown, Guyana</p>
+            <p class="mono">+592 227-4247</p>
+            <p>Mon – Fri: 08:00 – 16:30</p>
+          </div>
+          <div class="card">
+            <h3>Amazonia Mall Retail Branch</h3>
+            <p>Amazonia Mall, Block M Providence, East Bank Demerara, Georgetown, Guyana</p>
+            <p class="mono">+592 227-4111</p>
+            <p>Mon – Sat: 10:00 AM – 8:00 PM · Sun: until 8:00 PM</p>
+          </div>
+        </div>
+
+        <h2>Direct Channels &amp; Online Store</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Store, WhatsApp &amp; Ethics Hotline</h3>
+            <p>Store / Text: <span class="mono">+592 223-9666</span></p>
+            <p>WhatsApp &amp; Speak Up Hotline: <span class="mono">+592 622-1061</span></p>
+            <p>US / International: <span class="mono">+1 718-924-2247</span></p>
+          </div>
+          <div class="card">
+            <h3>Digital &amp; Procurement</h3>
+            <p>Email: <span class="mono">info@ctwtech.com</span></p>
+            <p>Corporate Website: <span class="mono">https://www.ctwtech.com</span></p>
+            <p>Online Hardware Store: <span class="mono">https://www.ctwtech.store</span></p>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>C T Williams Technologies Inc. — Georgetown, Guyana</span>
+        <span>Press Ctrl+P / Cmd+P to save as PDF</span>
+      </footer>
+    </article>
   </body>
 </html>
