@@ -5,23 +5,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { getHeroVideoPreload } from '../motion/mediaPreload';
-import {
-  createDemandRafController,
-  isReducedMotionPreferred,
-  type DemandRafController,
-} from '../motion/heroRafLoop';
-import {
-  HERO_SCROLL_POSTER_SRC,
-  HERO_SCROLL_VIDEO_SRC,
-  VIDEO_STAGE_CUES,
-  clampProgress,
-  computeTargetVideoTime,
-  getStageAnchorProgress,
-  resolveHeroStage,
-  syncVideoCurrentTime,
-  type HeroStageKey,
-} from '../motion/scrollVideoController';
-
+import { createDemandRafController, isReducedMotionPreferred, type DemandRafController } from '../motion/heroRafLoop';
+import { HERO_SCROLL_POSTER_SRC, HERO_SCROLL_VIDEO_SRC, VIDEO_STAGE_CUES, clampProgress, computeTargetVideoTime, getStageAnchorProgress, resolveHeroStage, syncVideoCurrentTime, type HeroStageKey } from '../motion/scrollVideoController';
 gsap.registerPlugin(ScrollTrigger);
 
 interface HeroScrollStageProps {
@@ -330,9 +315,6 @@ export function HeroScrollStage({
                 );
               })}
             </div>
-            <p className="hidden font-mono text-[11px] tracking-wide text-slate-400 md:block">
-              {t.hero.scrollHint}
-            </p>
           </div>
 
           <div className="relative h-[2px] w-full bg-white/10">
