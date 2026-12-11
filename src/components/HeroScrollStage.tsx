@@ -50,6 +50,7 @@ export function HeroScrollStage({
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
   const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string>(videoSrc);
   const [videoReady, setVideoReady] = useState(false);
+  const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
   useEffect(() => {
     setResolvedVideoSrc(videoSrc);
@@ -78,7 +79,6 @@ export function HeroScrollStage({
       }
     };
   }, [videoSrc, videoPreload]);
-  const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
   useEffect(() => {
     const video = videoRef.current;
@@ -191,8 +191,8 @@ export function HeroScrollStage({
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-100 brightness-105 contrast-105 transition-opacity duration-700 will-change-contents'
-    : 'pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 opacity-100 transition-opacity duration-700 will-change-contents lg:object-cover'
+    : 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 lg:object-cover';
 
   return (
     <section
@@ -202,54 +202,71 @@ export function HeroScrollStage({
       data-scroll-video-track="true"
       data-active-stage={activeStage}
     >
-      <div className="ctwt-hero-backdrop sticky top-0 flex h-screen h-[100svh] w-full items-center overflow-hidden">
-        <video
-          ref={videoRef}
-          src={resolvedVideoSrc}
-          poster={posterSrc}
-          muted
-          playsInline
-          preload={videoPreload}
-          aria-label={t.hero.videoAriaLabel}
-          onLoadedMetadata={() => setVideoReady(true)}
-          onCanPlay={() => setVideoReady(true)}
-          onError={() => setVideoReady(false)}
-          data-video-ready={videoReady ? 'true' : 'false'}
-          className={videoClass}
-        />
+      <div className="ctwt-hero-backdrop sticky top-16 flex h-[calc(100vh-4rem)] h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden lg:block">
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#030D22] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full">
+          <img
+            src={posterSrc}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain brightness-105 contrast-105 lg:object-cover"
+          />
 
-        {!videoReady && (
+          <video
+            ref={videoRef}
+            src={resolvedVideoSrc}
+            poster={posterSrc}
+            muted
+            playsInline
+            preload={videoPreload}
+            aria-label={t.hero.videoAriaLabel}
+            onLoadedMetadata={() => setVideoReady(true)}
+            onLoadedData={(e) => {
+              const v = e.currentTarget;
+              setVideoReady(true);
+              if (!/jsdom/i.test(navigator.userAgent) && typeof v.play === 'function') {
+                v.play().then(() => { v.pause(); controllerRef.current?.flush(); }).catch(() => { v.pause(); });
+              }
+            }}
+            onCanPlay={() => setVideoReady(true)}
+            onError={() => setVideoReady(false)}
+            data-video-ready={videoReady ? 'true' : 'false'}
+            className={videoClass}
+          />
+
+          {!videoReady && (
+            <div
+              aria-hidden="true"
+              data-hero-video-skeleton="true"
+              className="ctwt-skeleton-dark pointer-events-none absolute inset-0 opacity-20"
+            />
+          )}
+
           <div
             aria-hidden="true"
-            data-hero-video-skeleton="true"
-            className="ctwt-skeleton-dark pointer-events-none absolute inset-0 opacity-65"
+            className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-r lg:from-[#030D22]/90 lg:via-[#030D22]/45 lg:to-[#030D22]/10"
           />
-        )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-36 lg:bg-gradient-to-t lg:from-[#030D22]/85 lg:to-transparent"
+          />
+        </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030D22]/90 via-[#030D22]/45 to-[#030D22]/10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#030D22]/85 to-transparent"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-20 lg:px-8 lg:pb-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-3 sm:px-6 sm:py-5 lg:h-full lg:px-8 lg:pb-16">
           <div ref={copyWrapRef} className="max-w-xl will-change-transform">
-            <h1 className="font-display text-[2rem] leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-2xl leading-[1.12] font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[3.5rem] lg:leading-[1.06]">
               {headlineText}
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-slate-200 sm:mt-4 sm:text-base lg:mt-5 lg:text-lg">
               {subheadlineText}
             </p>
 
             {activeSolution && (
-              <div className="mt-6 flex flex-wrap items-center gap-y-2 border-l-2 border-[#18D2D9] pl-4 font-mono text-xs text-slate-200">
+              <div className="mt-3.5 flex flex-wrap items-center gap-y-1.5 border-l-2 border-[#18D2D9] pl-3 font-mono text-[11px] text-slate-200 sm:mt-5 sm:pl-4 sm:text-xs">
                 {activeSolution.specs.map((spec, idx) => (
                   <span
                     key={spec}
-                    className={idx > 0 ? 'ml-3 border-l border-white/25 pl-3' : ''}
+                    className={idx > 0 ? 'ml-2.5 border-l border-white/25 pl-2.5 sm:ml-3 sm:pl-3' : ''}
                   >
                     {spec}
                   </span>
@@ -257,7 +274,7 @@ export function HeroScrollStage({
               </div>
             )}
 
-            <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-4 flex flex-col items-stretch gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
               {activeSolution ? (
                 <a
                   href={getSolutionRouteHref(activeSolution.key)}
@@ -267,7 +284,7 @@ export function HeroScrollStage({
                       onSelectSolution(activeSolution.key);
                     }
                   }}
-                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-3 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
+                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
                 >
                   <span>{activeSolution.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
@@ -275,7 +292,7 @@ export function HeroScrollStage({
               ) : (
                 <a
                   href="#solutions"
-                  className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-white px-6 py-3.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100"
+                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
                 >
                   <span>{t.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
@@ -283,7 +300,7 @@ export function HeroScrollStage({
               )}
               <a
                 href="#specialized-systems"
-                className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-5 py-3 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80 sm:px-6 sm:py-3.5"
+                className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-5 py-2.5 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80 sm:px-6 sm:py-3.5"
               >
                 <span>{t.hero.secondaryCta}</span>
                 <ArrowUpRight className="h-4 w-4 text-slate-300" />
@@ -292,14 +309,14 @@ export function HeroScrollStage({
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/15 bg-[#030D22]/85 backdrop-blur-xs">
+        <div className="relative z-10 shrink-0 border-t border-white/15 bg-[#030D22]/90 backdrop-blur-xs lg:absolute lg:inset-x-0 lg:bottom-0">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-2 sm:px-5 lg:px-8">
             <div ref={railScrollRef} className="ctwt-no-scrollbar flex w-full flex-nowrap items-center overflow-x-auto lg:w-auto lg:flex-wrap lg:overflow-visible">
               {t.nav.solutionItems.map((item) => {
                 const isCurrent = activeStage === item.key;
                 const tabClass = isCurrent
-                  ? 'ctwt-pressable cursor-pointer border-t-2 border-[#18D2D9] min-h-[44px] shrink-0 whitespace-nowrap px-3.5 py-3 font-mono text-[11px] sm:py-3.5 font-semibold tracking-[0.04em] text-white'
-                  : 'ctwt-pressable cursor-pointer border-t-2 border-transparent min-h-[44px] shrink-0 whitespace-nowrap px-3.5 py-3 font-mono text-[11px] sm:py-3.5 font-medium tracking-[0.04em] text-slate-400 hover:text-white';
+                  ? 'ctwt-pressable min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-t-2 border-[#18D2D9] px-3.5 py-3 font-mono text-[11px] font-semibold tracking-[0.04em] text-white sm:py-3.5'
+                  : 'ctwt-pressable min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-t-2 border-transparent px-3.5 py-3 font-mono text-[11px] font-medium tracking-[0.04em] text-slate-400 hover:text-white sm:py-3.5';
                 return (
                   <button
                     key={item.key}

@@ -272,12 +272,12 @@ export function Navbar({
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
-          <LanguageSwitcher />
+          <div className="hidden lg:flex items-center"><LanguageSwitcher /></div>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? t.nav.closeMenuLabel : t.nav.openMenuLabel}
-            aria-expanded={mobileOpen}
+            aria-expanded={mobileOpen} data-mobile-menu-toggle="true"
             className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-slate-200 text-[#030D22] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -287,6 +287,10 @@ export function Navbar({
 
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-5 py-4 xl:hidden">
+          <div data-mobile-locale-switcher="true" className="mb-4 border-b border-slate-200 pb-4 lg:hidden">
+            <LanguageSwitcher />
+          </div>
+
           <div className="flex flex-col gap-3">
             <a
               href="#home"
