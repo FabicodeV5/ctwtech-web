@@ -5,7 +5,7 @@ import { Navbar } from '../components/Navbar';
 import { SolutionDetailPage } from '../components/SolutionDetailPage';
 import { LocaleProvider } from '../i18n/LocaleContext';
 
-describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Guyana Coverage Vector Map', () => {
+describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Detailed Georgetown/EBD Vector Map', () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
@@ -32,19 +32,16 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Guyana Coverage
     expect(toggleBtn.className).toContain('min-h-[44px]');
     expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
 
-    // Simulate terrestrial fiber cut -> automatic failover to Starlink Enterprise LEO
     fireEvent.click(toggleBtn);
     expect(simulator!.getAttribute('data-failover-state')).toBe('starlink-failover');
     expect(toggleBtn.getAttribute('aria-pressed')).toBe('true');
 
-    // Localize to Spanish and Chinese
     fireEvent.click(screen.getByRole('button', { name: 'ES' }));
     expect(simulator!.textContent).toContain('Conmutación Automática Fibra');
 
     fireEvent.click(screen.getByRole('button', { name: '中文' }));
     expect(simulator!.textContent).toContain('双 WAN');
 
-    // Non-connectivity solutions (e.g., air-conditioning) should not render Dual-WAN simulator
     rerender(
       <LocaleProvider>
         <Navbar activeSolution="air-conditioning" />
@@ -58,7 +55,7 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Guyana Coverage
     expect(container.querySelector('[data-dualwan-simulator="true"]')).toBeNull();
   });
 
-  it('renders the CSP-safe SVG Guyana Coverage Map in #contact and switches between HQ, Amazonia Mall, and Interior hubs', () => {
+  it('renders the detailed Georgetown & East Bank Demerara SVG map with only HQ and Amazonia Mall (no Interior/Offshore)', () => {
     const { container } = render(
       <LocaleProvider>
         <Navbar />
@@ -66,25 +63,38 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Guyana Coverage
       </LocaleProvider>
     );
 
-    const mapEl = container.querySelector('[data-guyana-coverage-map="true"]');
+    const mapEl = container.querySelector('[data-guyana-coverage-map="true"]')!;
     expect(mapEl).not.toBeNull();
-    expect(mapEl!.querySelector('svg')).not.toBeNull();
-    expect(mapEl!.getAttribute('data-active-hub')).toBe('hq');
+    expect(mapEl.querySelector('svg')).not.toBeNull();
+    expect(mapEl.getAttribute('data-active-hub')).toBe('hq');
 
-    const mallBtn = mapEl!.querySelector<HTMLButtonElement>('[data-coverage-hub="mall"]')!;
-    const interiorBtn = mapEl!.querySelector<HTMLButtonElement>('[data-coverage-hub="interior"]')!;
+    // Outdated Interior & Offshore hub must not exist
+    expect(mapEl.querySelector('[data-coverage-hub="interior"]')).toBeNull();
+    expect(mapEl.textContent).not.toMatch(/Interior|Offshore/i);
+
+    // Cartographic landmarks present
+    expect(mapEl.textContent).toContain('ATLANTIC OCEAN');
+    expect(mapEl.textContent).toContain('DEMERARA RIVER');
+    expect(mapEl.textContent).toContain('HARBOUR BRIDGE');
+    expect(mapEl.textContent).toContain('HEROES HWY');
+
+    const hqBtn = mapEl.querySelector<HTMLButtonElement>('[data-coverage-hub="hq"]')!;
+    const mallBtn = mapEl.querySelector<HTMLButtonElement>('[data-coverage-hub="mall"]')!;
+    expect(hqBtn.className).toContain('min-h-[44px]');
     expect(mallBtn.className).toContain('min-h-[44px]');
-    expect(interiorBtn.className).toContain('min-h-[44px]');
+
+    // Directions link points to Google Maps for HQ, then updates to Amazonia Mall
+    const dirLink = mapEl.querySelector<HTMLAnchorElement>('[data-coverage-directions="true"]')!;
+    expect(dirLink.href).toContain('google.com/maps');
+    expect(dirLink.href).toContain('Mandela');
 
     fireEvent.click(mallBtn);
-    expect(mapEl!.getAttribute('data-active-hub')).toBe('mall');
-    expect(mapEl!.textContent).toContain('Amazonia Mall');
-
-    fireEvent.click(interiorBtn);
-    expect(mapEl!.getAttribute('data-active-hub')).toBe('interior');
+    expect(mapEl.getAttribute('data-active-hub')).toBe('mall');
+    expect(mapEl.textContent).toContain('Amazonia Mall');
+    expect(dirLink.href).toContain('Amazonia+Mall');
 
     // Localizes cleanly to Spanish
     fireEvent.click(screen.getByRole('button', { name: 'ES' }));
-    expect(mapEl!.textContent).toContain('Cobertura Operativa y Sedes');
+    expect(mapEl.textContent).toContain('Nuestras Dos Sedes');
   });
 });
