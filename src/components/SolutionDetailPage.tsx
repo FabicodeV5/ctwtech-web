@@ -7,6 +7,7 @@ import {
   Cpu,
   Layers,
   PhoneCall,
+  Printer,
 } from 'lucide-react';
 import {
   SOLUTION_PAGE_UI,
@@ -17,9 +18,52 @@ import {
   type SolutionSlug,
 } from '../data/solutionCatalog';
 import { useLocale } from '../i18n/LocaleContext';
+import { OFFICIAL_CONTACTS } from '../services/formDelivery';
+import { BrandLogo } from './BrandLogo';
 import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
+
+const DATASHEET_PRINT_COPY: Record<
+  string,
+  {
+    buttonLabel: string;
+    docTag: string;
+    hqLabel: string;
+    mallLabel: string;
+  }
+> = {
+  en: {
+    buttonLabel: 'Download Technical Spec Sheet',
+    docTag: 'OFFICIAL ENGINEERING DATASHEET',
+    hqLabel: 'Georgetown HQ',
+    mallLabel: 'Amazonia Mall',
+  },
+  fr: {
+    buttonLabel: 'Télécharger la Fiche Technique',
+    docTag: 'FICHE TECHNIQUE OFFICIELLE',
+    hqLabel: 'Siège Georgetown',
+    mallLabel: 'Amazonia Mall',
+  },
+  es: {
+    buttonLabel: 'Descargar Ficha Técnica (PDF)',
+    docTag: 'FICHA TÉCNICA DE INGENIERÍA',
+    hqLabel: 'Sede Georgetown',
+    mallLabel: 'Amazonia Mall',
+  },
+  pt: {
+    buttonLabel: 'Baixar Ficha Técnica (PDF)',
+    docTag: 'FICHA TÉCNICA DE ENGENHARIA',
+    hqLabel: 'Sede Georgetown',
+    mallLabel: 'Amazonia Mall',
+  },
+  zh: {
+    buttonLabel: '下载技术规格书 (PDF)',
+    docTag: '官方工程技术规格书',
+    hqLabel: '乔治敦总部',
+    mallLabel: 'Amazonia Mall 门店',
+  },
+};
 
 interface SolutionDetailPageProps {
   slug: SolutionSlug;
@@ -102,9 +146,31 @@ export function SolutionDetailPage({
   const detail = getSolutionDetail(locale, slug);
   const ui = SOLUTION_PAGE_UI[locale];
   const navSolutions = getAllSolutionsForNav(locale);
+  const printCopy = DATASHEET_PRINT_COPY[locale] ?? DATASHEET_PRINT_COPY.en;
+
+  const handlePrintDatasheet = () => {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') {
+      window.print();
+    }
+  };
 
   return (
     <article className="bg-white text-[#0F172A]" data-solution-detail-page={slug}>
+      {/* Print-only executive header */}
+      <div
+        data-solution-print-header="true"
+        className="hidden border-b-2 border-[#030D22] px-6 py-4 print:flex print:items-center print:justify-between"
+      >
+        <BrandLogo variant="dark" showTagline={false} />
+        <div className="text-right">
+          <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#0A2B6E] uppercase">
+            {printCopy.docTag}
+          </p>
+          <p className="mt-0.5 font-mono text-[10px] text-slate-600">
+            REF: CTWT-{slug.toUpperCase()}
+          </p>
+        </div>
+      </div>
       {/* Deep Navy Architectural Hero — Zero eyebrows, zero numbered headings */}
       <section className="ctwt-hero-backdrop relative overflow-hidden py-16 text-white lg:py-24">
         <div
@@ -113,14 +179,29 @@ export function SolutionDetailPage({
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 lg:px-8">
-          <button
-            type="button"
-            onClick={() => onBackHome('#home')}
-            className="ctwt-pressable inline-flex cursor-pointer items-center gap-2 rounded-sm border border-white/20 bg-white/8 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:border-[#18D2D9]/60 hover:bg-white/12"
+          <div
+            data-print-hide="true"
+            className="flex flex-wrap items-center justify-between gap-3 print:hidden"
           >
-            <ArrowLeft className="h-4 w-4 text-[#18D2D9]" />
-            <span>{ui.backToHome}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => onBackHome('#home')}
+              className="ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm border border-white/20 bg-white/8 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:border-[#18D2D9]/60 hover:bg-white/12"
+            >
+              <ArrowLeft className="h-4 w-4 text-[#18D2D9]" />
+              <span>{ui.backToHome}</span>
+            </button>
+
+            <button
+              type="button"
+              data-solution-print-btn="true"
+              onClick={handlePrintDatasheet}
+              className="ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm border border-[#18D2D9]/50 bg-[#030D22]/80 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:border-[#18D2D9] hover:bg-[#0A2B6E]"
+            >
+              <Printer className="h-4 w-4 text-[#18D2D9]" />
+              <span>{printCopy.buttonLabel}</span>
+            </button>
+          </div>
 
           <div className="mt-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
@@ -416,6 +497,27 @@ export function SolutionDetailPage({
           </div>
         </div>
       </section>
+          {/* Print-only executive contact footer */}
+      <div
+        data-solution-print-footer="true"
+        className="hidden border-t border-slate-300 px-6 py-4 text-[11px] text-slate-700 print:block"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="font-bold text-[#030D22]">C T Williams Technologies Inc.</p>
+            <p className="mt-0.5">
+              {printCopy.hqLabel}: {OFFICIAL_CONTACTS.hqAddress} ({OFFICIAL_CONTACTS.hqPhone})
+            </p>
+            <p>
+              {printCopy.mallLabel}: {OFFICIAL_CONTACTS.mallAddress} ({OFFICIAL_CONTACTS.mallPhone})
+            </p>
+          </div>
+          <div className="text-right font-mono">
+            <p>{OFFICIAL_CONTACTS.email}</p>
+            <p>WhatsApp: {OFFICIAL_CONTACTS.whatsappDisplay}</p>
+          </div>
+        </div>
+      </div>
     </article>
   );
 }
