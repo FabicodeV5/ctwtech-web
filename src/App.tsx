@@ -3,9 +3,10 @@ import { getPromotionsRouteHref, isPromotionsRouteActive } from './utils/promoti
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   getSolutionRouteHref,
-  parseSolutionSlugFromHash,
+  parseSolutionSlugFromLocation,
   type SolutionSlug,
 } from './data/solutionRoutes';
+import { applyPageSeoMetadata } from './utils/seoMetadata';
 import type { Locale } from './i18n/translations';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
 import { Navbar } from './components/Navbar';
@@ -44,17 +45,31 @@ function SkipToContentLink() {
   );
 }
 
+function SeoMetadataSync({
+  activeSolution,
+  promotionsActive,
+}: {
+  activeSolution: SolutionSlug | null;
+  promotionsActive: boolean;
+}) {
+  const { locale } = useLocale();
+  useEffect(() => {
+    applyPageSeoMetadata({ locale, activeSolution, promotionsActive });
+  }, [locale, activeSolution, promotionsActive]);
+  return null;
+}
+
 export function App() {
   const mainRef = useRef<HTMLElement | null>(null);
   const [activeSolution, setActiveSolution] = useState<SolutionSlug | null>(() =>
-    typeof window === 'undefined' ? null : parseSolutionSlugFromHash(window.location.hash)
+    typeof window === 'undefined' ? null : parseSolutionSlugFromLocation(window.location)
   );
   const [promotionsActive, setPromotionsActive] = useState<boolean>(() => isPromotionsRouteActive());
   const [contactPrefill, setContactPrefill] = useState<ContactPrefillPayload | null>(null);
 
   useEffect(() => {
     const syncFromHash = () => {
-      setActiveSolution(parseSolutionSlugFromHash(window.location.hash));
+      setActiveSolution(parseSolutionSlugFromLocation(window.location));
       setPromotionsActive(isPromotionsRouteActive());
     };
 
@@ -129,6 +144,7 @@ export function App() {
     <LocaleProvider>
       <div className="relative min-h-screen bg-white text-[#0F172A]">
         <SkipToContentLink />
+        <SeoMetadataSync activeSolution={activeSolution} promotionsActive={promotionsActive} />
         <Navbar promotionsActive={promotionsActive} onSelectPromotions={handleSelectPromotions}
           activeSolution={activeSolution}
           onNavigateHome={navigateToHome}

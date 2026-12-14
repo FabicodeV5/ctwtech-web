@@ -192,6 +192,20 @@ export function parseSolutionSlugFromHash(hash: string): SolutionSlug | null {
   return isSolutionSlug(candidate) ? candidate : null;
 }
 
+export function parseSolutionSlugFromSearch(search: string): SolutionSlug | null {
+  if (!search) return null;
+  const params = new URLSearchParams(search);
+  const candidate = params.get('solution')?.trim().toLowerCase();
+  return isSolutionSlug(candidate) ? candidate : null;
+}
+
+export function parseSolutionSlugFromLocation(location: {
+  hash: string;
+  search: string;
+}): SolutionSlug | null {
+  return parseSolutionSlugFromHash(location.hash) ?? parseSolutionSlugFromSearch(location.search);
+}
+
 export function getAllSolutionsForNav(
   locale: Locale
 ): Array<{ slug: SolutionSlug; label: string; href: string }> {
