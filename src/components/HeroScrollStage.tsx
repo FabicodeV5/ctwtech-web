@@ -17,6 +17,7 @@ import {
   syncVideoCurrentTime,
   type HeroStageKey,
 } from '../motion/scrollVideoController';
+import { createFrameBlob, parseFramesBundle, type FramesBundle } from '../motion/heroFramesBundle';
 import { withBaseUrl } from '../utils/assetUrl';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,50 +33,14 @@ type VideoElementOrNull = HTMLVideoElement | null;
 type CanvasElementOrNull = HTMLCanvasElement | null;
 type DivElementOrNull = HTMLDivElement | null;
 
-interface FramesBundle {
-  buffer: ArrayBuffer;
-  mimeType: string;
-  frameCount: number;
-  width: number;
-  height: number;
-  offsets: Uint32Array;
-  lengths: Uint32Array;
-}
 
 const FRAMES_BUNDLE_URL = withBaseUrl('/media/hero-frames.bin');
-const BUNDLE_MAGIC = 0x43545746;
 const MAX_DECODED_FRAMES = 14;
 const MAX_CONCURRENT_DECODES = 2;
 
 let framesBundleCache: FramesBundle | null = null;
 let framesBundlePromise: Promise<FramesBundle> | null = null;
 
-function parseFramesBundle(buffer: ArrayBuffer): FramesBundle {
-  if (buffer.byteLength < 20) {
-    throw new Error('Invalid hero frames bundle header');
-  }
-  const view = new DataView(buffer);
-  const magic = view.getUint32(0, true);
-  if (magic !== BUNDLE_MAGIC) {
-    throw new Error('Unexpected hero frames bundle magic');
-  }
-  const formatCode = view.getUint32(4, true);
-  const frameCount = view.getUint32(8, true);
-  const width = view.getUint32(12, true);
-  const height = view.getUint32(16, true);
-  const mimeType = formatCode === 2 ? 'image/jpeg' : 'image/webp';
-
-  const offsets = new Uint32Array(frameCount);
-  const lengths = new Uint32Array(frameCount);
-  let cursor = 20;
-  for (let i = 0; i < frameCount; i += 1) {
-    offsets[i] = view.getUint32(cursor, true);
-    lengths[i] = view.getUint32(cursor + 4, true);
-    cursor += 8;
-  }
-
-  return { buffer, mimeType, frameCount, width, height, offsets, lengths };
-}
 
 function loadFramesBundle(): Promise<FramesBundle> {
   if (framesBundleCache) return Promise.resolve(framesBundleCache);
@@ -208,11 +173,7 @@ export function HeroScrollStage({
       if (cache.has(frameIndex) || inFlight.has(frameIndex)) return;
 
       inFlight.add(frameIndex);
-      const offset = bundle.offsets[frameIndex];
-      const length = bundle.lengths[frameIndex];
-      const blob = new Blob([bundle.buffer.slice(offset, offset + length)], {
-        type: bundle.mimeType,
-      });
+      const blob = createFrameBlob(bundle, frameIndex);
 
       createImageBitmap(blob)
         .then((bitmap) => {
