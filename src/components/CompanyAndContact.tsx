@@ -1,4 +1,5 @@
 import { CompanySection } from './CompanySection';
+import { SiteScopeBuilder } from './SiteScopeBuilder';
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
@@ -42,6 +43,13 @@ export function CompanyAndContact() {
   const cleanPhone = phone.trim();
   const cleanMessage = message.trim();
   const summaryBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${cleanMessage}`;
+
+  const handleApplyScope = (scope: { primarySolution: SolutionSlug; brief: string }) => {
+    setSelectedSlug(scope.primarySolution);
+    setMessage(scope.brief);
+    setDelivery(null);
+    setErrorMsg(null);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -87,6 +95,8 @@ export function CompanyAndContact() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{content.contactSubheading}</p>
           </div>
+
+          <SiteScopeBuilder onApplyScope={handleApplyScope} />
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-6 lg:col-span-5">
