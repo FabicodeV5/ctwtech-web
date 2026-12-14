@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import { ExternalLink, Layers, MapPin, Minus, Navigation, Phone, Plus } from 'lucide-react';
+import { ExternalLink, MapPin, Minus, Navigation, Phone, Plus } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS } from '../services/formDelivery';
 import { getVisibleTiles, latLngToWorldPx, type MapTheme } from '../utils/webMercator';
@@ -21,8 +21,8 @@ const HUB_LOCATIONS: Record<HubKey, HubLocation> = {
   hq: {
     key: 'hq',
     lat: 6.7985,
-    lng: -58.1396,
-    coordsLabel: '6.7985° N, 58.1396° W',
+    lng: -58.148,
+    coordsLabel: '6.7985° N, 58.1480° W',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Lot+4+Mandela+Avenue+Georgetown+Guyana',
     phone: OFFICIAL_CONTACTS.hqPhone,
@@ -30,9 +30,9 @@ const HUB_LOCATIONS: Record<HubKey, HubLocation> = {
   },
   mall: {
     key: 'mall',
-    lat: 6.7600,
-    lng: -58.1764,
-    coordsLabel: '6.7600° N, 58.1764° W',
+    lat: 6.7585,
+    lng: -58.1755,
+    coordsLabel: '6.7585° N, 58.1755° W',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Amazonia+Mall+Providence+East+Bank+Demerara+Guyana',
     phone: OFFICIAL_CONTACTS.mallPhone,
@@ -60,6 +60,7 @@ interface CoverageMapCopy {
   directionsCta: string;
   darkStyleLabel: string;
   streetStyleLabel: string;
+  satelliteStyleLabel: string;
   zoomInLabel: string;
   zoomOutLabel: string;
   hubs: Record<HubKey, HubCopy>;
@@ -73,6 +74,7 @@ const COVERAGE_MAP_COPY: Record<string, CoverageMapCopy> = {
     directionsCta: 'Open in Google Maps',
     darkStyleLabel: 'Dark',
     streetStyleLabel: 'Street',
+    satelliteStyleLabel: 'Sat',
     zoomInLabel: 'Zoom in map',
     zoomOutLabel: 'Zoom out map',
     hubs: {
@@ -101,6 +103,7 @@ const COVERAGE_MAP_COPY: Record<string, CoverageMapCopy> = {
     directionsCta: 'Ouvrir dans Google Maps',
     darkStyleLabel: 'Sombre',
     streetStyleLabel: 'Plan',
+    satelliteStyleLabel: 'Sat',
     zoomInLabel: 'Zoom avant',
     zoomOutLabel: 'Zoom arrière',
     hubs: {
@@ -129,6 +132,7 @@ const COVERAGE_MAP_COPY: Record<string, CoverageMapCopy> = {
     directionsCta: 'Abrir en Google Maps',
     darkStyleLabel: 'Oscuro',
     streetStyleLabel: 'Calles',
+    satelliteStyleLabel: 'Sat',
     zoomInLabel: 'Acercar mapa',
     zoomOutLabel: 'Alejar mapa',
     hubs: {
@@ -157,6 +161,7 @@ const COVERAGE_MAP_COPY: Record<string, CoverageMapCopy> = {
     directionsCta: 'Abrir no Google Maps',
     darkStyleLabel: 'Escuro',
     streetStyleLabel: 'Ruas',
+    satelliteStyleLabel: 'Sat',
     zoomInLabel: 'Ampliar mapa',
     zoomOutLabel: 'Reduzir mapa',
     hubs: {
@@ -185,6 +190,7 @@ const COVERAGE_MAP_COPY: Record<string, CoverageMapCopy> = {
     directionsCta: '在 Google 地图中打开',
     darkStyleLabel: '深色',
     streetStyleLabel: '街道',
+    satelliteStyleLabel: '卫星',
     zoomInLabel: '放大地图',
     zoomOutLabel: '缩小地图',
     hubs: {
@@ -238,18 +244,28 @@ export function GuyanaCoverageMap() {
   };
 
   const centerCoords =
-    viewMode === 'both' ? OVERVIEW_CENTER : { lat: HUB_LOCATIONS[viewMode].lat, lng: HUB_LOCATIONS[viewMode].lng };
+    viewMode === 'both'
+      ? OVERVIEW_CENTER
+      : { lat: HUB_LOCATIONS[viewMode].lat, lng: HUB_LOCATIONS[viewMode].lng };
   const centerWorldPx = latLngToWorldPx(centerCoords.lat, centerCoords.lng, zoom);
   const tiles = getVisibleTiles(centerCoords.lat, centerCoords.lng, zoom, theme, 2);
 
   const pinOffsets: Record<HubKey, { x: number; y: number }> = {
     hq: {
-      x: Math.round(latLngToWorldPx(HUB_LOCATIONS.hq.lat, HUB_LOCATIONS.hq.lng, zoom).x - centerWorldPx.x),
-      y: Math.round(latLngToWorldPx(HUB_LOCATIONS.hq.lat, HUB_LOCATIONS.hq.lng, zoom).y - centerWorldPx.y),
+      x: Math.round(
+        latLngToWorldPx(HUB_LOCATIONS.hq.lat, HUB_LOCATIONS.hq.lng, zoom).x - centerWorldPx.x
+      ),
+      y: Math.round(
+        latLngToWorldPx(HUB_LOCATIONS.hq.lat, HUB_LOCATIONS.hq.lng, zoom).y - centerWorldPx.y
+      ),
     },
     mall: {
-      x: Math.round(latLngToWorldPx(HUB_LOCATIONS.mall.lat, HUB_LOCATIONS.mall.lng, zoom).x - centerWorldPx.x),
-      y: Math.round(latLngToWorldPx(HUB_LOCATIONS.mall.lat, HUB_LOCATIONS.mall.lng, zoom).y - centerWorldPx.y),
+      x: Math.round(
+        latLngToWorldPx(HUB_LOCATIONS.mall.lat, HUB_LOCATIONS.mall.lng, zoom).x - centerWorldPx.x
+      ),
+      y: Math.round(
+        latLngToWorldPx(HUB_LOCATIONS.mall.lat, HUB_LOCATIONS.mall.lng, zoom).y - centerWorldPx.y
+      ),
     },
   };
 
@@ -269,14 +285,33 @@ export function GuyanaCoverageMap() {
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
-    const dx = Math.max(-180, Math.min(180, dragRef.current.baseX + (e.clientX - dragRef.current.startX)));
-    const dy = Math.max(-140, Math.min(140, dragRef.current.baseY + (e.clientY - dragRef.current.startY)));
+    const dx = Math.max(
+      -180,
+      Math.min(180, dragRef.current.baseX + (e.clientX - dragRef.current.startX))
+    );
+    const dy = Math.max(
+      -140,
+      Math.min(140, dragRef.current.baseY + (e.clientY - dragRef.current.startY))
+    );
     setPanOffset({ x: dx, y: dy });
   };
 
   const handlePointerUp = () => {
     dragRef.current = null;
   };
+
+  const tileFilter =
+    theme === 'dark'
+      ? 'invert(96%) hue-rotate(196deg) brightness(0.86) contrast(1.12) saturate(0.6)'
+      : theme === 'street'
+        ? 'contrast(1.03)'
+        : 'contrast(1.06) saturate(1.05)';
+
+  const themeOptions: Array<{ key: MapTheme; label: string }> = [
+    { key: 'dark', label: copy.darkStyleLabel },
+    { key: 'street', label: copy.streetStyleLabel },
+    { key: 'satellite', label: copy.satelliteStyleLabel },
+  ];
 
   return (
     <div
@@ -300,7 +335,7 @@ export function GuyanaCoverageMap() {
         </span>
       </div>
 
-      {/* Real-Street Interactive Web Mercator Tile Viewport */}
+      {/* Real-Street / Satellite Interactive Web Mercator Viewport */}
       <div
         role="region"
         aria-label={copy.heading}
@@ -309,7 +344,7 @@ export function GuyanaCoverageMap() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={`relative mt-3 h-[300px] w-full cursor-grab overflow-hidden rounded-sm border border-white/15 select-none active:cursor-grabbing sm:h-[320px] ${
-          theme === 'dark' ? 'bg-[#071429]' : 'bg-[#E5E7EB]'
+          theme === 'street' ? 'bg-[#E5E7EB]' : 'bg-[#071429]'
         }`}
       >
         {/* Centered Slippy Tile Plane */}
@@ -329,6 +364,7 @@ export function GuyanaCoverageMap() {
               draggable={false}
               loading="lazy"
               decoding="async"
+              referrerPolicy="strict-origin-when-cross-origin"
               style={{
                 position: 'absolute',
                 left: `${tile.left}px`,
@@ -336,10 +372,7 @@ export function GuyanaCoverageMap() {
                 width: '256px',
                 height: '256px',
                 maxWidth: 'none',
-                filter:
-                  theme === 'dark'
-                    ? 'brightness(1.12) contrast(1.06) saturate(1.15)'
-                    : 'contrast(1.03)',
+                filter: tileFilter,
               }}
             />
           ))}
@@ -348,7 +381,7 @@ export function GuyanaCoverageMap() {
           {theme === 'dark' && (
             <div
               aria-hidden="true"
-              className="absolute -top-[640px] -left-[640px] h-[1280px] w-[1280px] bg-[#0A2B6E]/18 mix-blend-screen"
+              className="absolute -top-[640px] -left-[640px] h-[1280px] w-[1280px] bg-[#0A2B6E]/22 mix-blend-screen"
             />
           )}
 
@@ -366,10 +399,10 @@ export function GuyanaCoverageMap() {
               y1={pinOffsets.hq.y}
               x2={pinOffsets.mall.x}
               y2={pinOffsets.mall.y}
-              stroke={theme === 'dark' ? '#18D2D9' : '#0A2B6E'}
-              strokeWidth="2.2"
+              stroke={theme === 'street' ? '#0A2B6E' : '#18D2D9'}
+              strokeWidth="2.4"
               strokeDasharray="6 5"
-              strokeOpacity="0.85"
+              strokeOpacity="0.9"
             />
           </svg>
         </div>
@@ -413,7 +446,7 @@ export function GuyanaCoverageMap() {
                   className={`whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold shadow-md transition-colors ${
                     isSelected
                       ? 'border-[#18D2D9] bg-[#030D22]/95 text-[#18D2D9]'
-                      : 'border-white/25 bg-[#030D22]/88 text-white group-hover:border-[#18D2D9]/60'
+                      : 'border-white/25 bg-[#030D22]/90 text-white group-hover:border-[#18D2D9]/60'
                   }`}
                 >
                   {label}
@@ -423,19 +456,36 @@ export function GuyanaCoverageMap() {
           })}
         </div>
 
-        {/* Floating Map Controls (Top-Right: Style Switch + Zoom) */}
+        {/* Floating Map Controls (Top-Right: Layer Switcher + Zoom) */}
         <div className="absolute top-2.5 right-2.5 z-10 flex flex-col items-end gap-1.5">
-          <button
-            type="button"
-            data-map-theme-toggle="true"
-            onClick={() => setTheme((prev) => (prev === 'dark' ? 'street' : 'dark'))}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-sm border border-white/20 bg-[#030D22]/90 px-2.5 font-mono text-[10px] font-semibold text-white shadow-md backdrop-blur-xs hover:border-[#18D2D9] hover:text-[#18D2D9]"
+          <div
+            role="radiogroup"
+            aria-label="Map style"
+            className="inline-flex overflow-hidden rounded-sm border border-white/20 bg-[#030D22]/92 shadow-md backdrop-blur-xs"
           >
-            <Layers aria-hidden="true" className="h-3.5 w-3.5 text-[#18D2D9]" />
-            <span>{theme === 'dark' ? copy.streetStyleLabel : copy.darkStyleLabel}</span>
-          </button>
+            {themeOptions.map((opt) => {
+              const active = theme === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  data-map-theme-btn={opt.key}
+                  onClick={() => setTheme(opt.key)}
+                  className={`cursor-pointer px-2.5 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#18D2D9] text-[#030D22]'
+                      : 'text-slate-200 hover:bg-[#0A2B6E] hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
-          <div className="flex flex-col overflow-hidden rounded-sm border border-white/20 bg-[#030D22]/90 shadow-md backdrop-blur-xs">
+          <div className="flex flex-col overflow-hidden rounded-sm border border-white/20 bg-[#030D22]/92 shadow-md backdrop-blur-xs">
             <button
               type="button"
               data-map-zoom-in="true"
@@ -460,8 +510,8 @@ export function GuyanaCoverageMap() {
         </div>
 
         {/* Attribution Badge (Bottom-Right) */}
-        <div className="pointer-events-none absolute right-2 bottom-1.5 z-10 rounded-xs bg-[#030D22]/80 px-1.5 py-0.5 font-mono text-[9px] text-slate-300">
-          © OpenStreetMap · CARTO
+        <div className="pointer-events-none absolute right-2 bottom-1.5 z-10 rounded-xs bg-[#030D22]/85 px-1.5 py-0.5 font-mono text-[9px] text-slate-300">
+          {theme === 'satellite' ? 'Imagery © Esri, Maxar' : '© OpenStreetMap contributors'}
         </div>
       </div>
 

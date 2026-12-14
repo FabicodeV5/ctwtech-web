@@ -4,23 +4,27 @@ import { CompanyAndContact } from '../components/CompanyAndContact';
 import { Navbar } from '../components/Navbar';
 import { SolutionDetailPage } from '../components/SolutionDetailPage';
 import { LocaleProvider } from '../i18n/LocaleContext';
-import { buildCartoTileUrl, getVisibleTiles, latLngToWorldPx } from '../utils/webMercator';
+import { buildMapTileUrl, getVisibleTiles, latLngToWorldPx } from '../utils/webMercator';
 
-describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Real-Street Georgetown/EBD Map', () => {
+describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Keyless Real-Street/Satellite Georgetown Map', () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
 
-  it('computes accurate Web Mercator coordinates and Retina CARTO tile URLs for Georgetown', () => {
-    const hqPx = latLngToWorldPx(6.7985, -58.1396, 15);
-    const mallPx = latLngToWorldPx(6.7600, -58.1764, 15);
-    expect(hqPx.x).toBeGreaterThan(mallPx.x); // HQ is east of Providence
-    expect(hqPx.y).toBeLessThan(mallPx.y); // HQ is north of Providence
+  it('computes accurate Web Mercator coordinates and keyless OSM / Esri Satellite tile URLs', () => {
+    const hqPx = latLngToWorldPx(6.7985, -58.148, 15);
+    const mallPx = latLngToWorldPx(6.7585, -58.1755, 15);
+    expect(hqPx.x).toBeGreaterThan(mallPx.x);
+    expect(hqPx.y).toBeLessThan(mallPx.y);
 
-    const tiles = getVisibleTiles(6.7985, -58.1396, 15, 'dark', 1);
+    const tiles = getVisibleTiles(6.7985, -58.148, 15, 'dark', 1);
     expect(tiles.length).toBe(9);
-    expect(tiles[0].url).toMatch(/^https:\/\/[abcd]\.basemaps\.cartocdn\.com\/dark_all\/15\/\d+\/\d+@2x\.png$/);
-    expect(buildCartoTileUrl(15, 100, 100, 'street')).toContain('/rastertiles/voyager/15/');
+    expect(tiles[0].url).toMatch(/^https:\/\/tile\.openstreetmap\.org\/15\/\d+\/\d+\.png$/);
+
+    // Esri World Imagery uses /{z}/{y}/{x} ordering
+    expect(buildMapTileUrl(15, 11092, 15763, 'satellite')).toBe(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/15763/11092'
+    );
   });
 
   it('renders the Dual-WAN SVG simulator on starlink and networking pages, switches routes on simulated fiber outage, and localizes', () => {
@@ -68,7 +72,7 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Real-Street Geo
     expect(container.querySelector('[data-dualwan-simulator="true"]')).toBeNull();
   });
 
-  it('renders the interactive real-street Retina tile map with HQ, Amazonia Mall, Both view, zoom/style controls, and zero Interior/Offshore text', () => {
+  it('renders keyless OSM Dark/Street and Esri Satellite tiles with HQ, Amazonia Mall, Both view, and zero Interior/Offshore text', () => {
     const { container } = render(
       <LocaleProvider>
         <Navbar />
@@ -82,9 +86,10 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Real-Street Geo
     expect(mapEl.getAttribute('data-map-theme')).toBe('dark');
     expect(mapEl.getAttribute('data-map-zoom')).toBe('15');
 
-    // Real Retina map tiles rendered
-    const tileImgs = mapEl.querySelectorAll<HTMLImageElement>('img[src*="basemaps.cartocdn.com"]');
-    expect(tileImgs.length).toBe(25);
+    // Keyless OpenStreetMap tiles rendered (never API-key-gated CARTO)
+    const osmImgs = mapEl.querySelectorAll<HTMLImageElement>('img[src*="tile.openstreetmap.org"]');
+    expect(osmImgs.length).toBe(25);
+    expect(mapEl.querySelector('img[src*="cartocdn"]')).toBeNull();
 
     // Outdated Interior & Offshore hub must not exist
     expect(mapEl.querySelector('[data-coverage-hub="interior"]')).toBeNull();
@@ -110,11 +115,17 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Real-Street Geo
     fireEvent.click(bothBtn);
     expect(mapEl.getAttribute('data-map-zoom')).toBe('12');
 
-    // Zoom + and Street theme toggle work cleanly
+    // Zoom + and Satellite / Street layer buttons work cleanly
     fireEvent.click(mapEl.querySelector('[data-map-zoom-in="true"]')!);
     expect(mapEl.getAttribute('data-map-zoom')).toBe('13');
 
-    fireEvent.click(mapEl.querySelector('[data-map-theme-toggle="true"]')!);
+    fireEvent.click(mapEl.querySelector('[data-map-theme-btn="satellite"]')!);
+    expect(mapEl.getAttribute('data-map-theme')).toBe('satellite');
+    expect(
+      mapEl.querySelectorAll<HTMLImageElement>('img[src*="server.arcgisonline.com"]').length
+    ).toBe(25);
+
+    fireEvent.click(mapEl.querySelector('[data-map-theme-btn="street"]')!);
     expect(mapEl.getAttribute('data-map-theme')).toBe('street');
 
     // Localizes cleanly to Spanish

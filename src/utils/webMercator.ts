@@ -1,7 +1,6 @@
 export const TILE_SIZE = 256;
-const CARTO_SUBDOMAINS = ['a', 'b', 'c', 'd'] as const;
 
-export type MapTheme = 'dark' | 'street';
+export type MapTheme = 'dark' | 'street' | 'satellite';
 
 export interface WorldPoint {
   x: number;
@@ -27,12 +26,17 @@ export function latLngToWorldPx(lat: number, lng: number, zoom: number): WorldPo
   return { x, y };
 }
 
-export function buildCartoTileUrl(z: number, x: number, y: number, theme: MapTheme): string {
+export function buildMapTileUrl(z: number, x: number, y: number, theme: MapTheme): string {
   const worldTiles = 2 ** z;
   const wrappedX = ((x % worldTiles) + worldTiles) % worldTiles;
-  const sub = CARTO_SUBDOMAINS[Math.abs(wrappedX + y) % CARTO_SUBDOMAINS.length];
-  const stylePath = theme === 'dark' ? 'dark_all' : 'rastertiles/voyager';
-  return `https://${sub}.basemaps.cartocdn.com/${stylePath}/${z}/${wrappedX}/${y}@2x.png`;
+
+  if (theme === 'satellite') {
+    // Esri ArcGIS World Imagery uses /{z}/{y}/{x} order and requires no API key
+    return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${wrappedX}`;
+  }
+
+  // OpenStreetMap standard raster tiles (keyless, full street & landmark labels)
+  return `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`;
 }
 
 export function getVisibleTiles(
@@ -60,7 +64,7 @@ export function getVisibleTiles(
         z: zoom,
         left: Math.round(tx * TILE_SIZE - centerPx.x),
         top: Math.round(ty * TILE_SIZE - centerPx.y),
-        url: buildCartoTileUrl(zoom, tx, ty, theme),
+        url: buildMapTileUrl(zoom, tx, ty, theme),
       });
     }
   }
