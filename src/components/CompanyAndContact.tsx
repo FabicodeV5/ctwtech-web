@@ -1,7 +1,8 @@
 import { CompanySection } from './CompanySection';
 import { GuyanaCoverageMap } from './GuyanaCoverageMap';
 import { SiteScopeBuilder } from './SiteScopeBuilder';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { buildEngineeringScopeBrief } from '../data/siteScopeBuilder';
 import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
 import { CORPORATE_CONTENT } from '../data/corporateContent';
@@ -23,7 +24,16 @@ const COOLDOWN_NOTICE: Record<string, string> = {
   zh: '请等待 15 秒后再提交新的请求。',
 };
 
-export function CompanyAndContact() {
+export interface ContactPrefillPayload {
+  solution: SolutionSlug;
+  nonce: number;
+}
+
+interface CompanyAndContactProps {
+  contactPrefill?: ContactPrefillPayload | null;
+}
+
+export function CompanyAndContact({ contactPrefill = null }: CompanyAndContactProps) {
   const { locale } = useLocale();
   const content = CORPORATE_CONTENT[locale];
   const directory = BRANCH_DIRECTORY[locale];
@@ -44,6 +54,20 @@ export function CompanyAndContact() {
   const cleanPhone = phone.trim();
   const cleanMessage = message.trim();
   const summaryBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${cleanMessage}`;
+
+  useEffect(() => {
+    if (!contactPrefill?.solution || !contactPrefill.nonce) return;
+    const built = buildEngineeringScopeBrief({
+      locale,
+      siteType: 'corporate',
+      systems: [contactPrefill.solution],
+      urgency: 'planned',
+    });
+    setSelectedSlug(built.primarySolution);
+    setMessage(built.brief);
+    setDelivery(null);
+    setErrorMsg(null);
+  }, [contactPrefill?.nonce, contactPrefill?.solution, locale]);
 
   const handleApplyScope = (scope: { primarySolution: SolutionSlug; brief: string }) => {
     setSelectedSlug(scope.primarySolution);
@@ -97,7 +121,11 @@ export function CompanyAndContact() {
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{content.contactSubheading}</p>
           </div>
 
-          <SiteScopeBuilder onApplyScope={handleApplyScope} />
+          <SiteScopeBuilder
+            onApplyScope={handleApplyScope}
+            prefillSystem={contactPrefill?.solution ?? null}
+            prefillNonce={contactPrefill?.nonce ?? 0}
+          />
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-6 lg:col-span-5">

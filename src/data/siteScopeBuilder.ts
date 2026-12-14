@@ -2,10 +2,7 @@ import type { SolutionSlug } from './solutionRoutes';
 
 export type ScopeSiteType = 'corporate' | 'mining' | 'retail' | 'maritime';
 export type ScopeUrgency = 'immediate' | 'planned' | 'budgeting';
-export type ScopeSystemSlug = Extract<
-  SolutionSlug,
-  'starlink' | 'cctv' | 'networking' | 'air-conditioning' | 'automatic-doors' | 'access-control'
->;
+export type ScopeSystemSlug = SolutionSlug;
 
 export const SCOPE_SITE_OPTIONS: readonly ScopeSiteType[] = [
   'corporate',
@@ -18,9 +15,13 @@ export const SCOPE_SYSTEM_OPTIONS: readonly ScopeSystemSlug[] = [
   'starlink',
   'cctv',
   'networking',
-  'air-conditioning',
-  'automatic-doors',
+  'wifi',
+  'pbx',
+  'radio',
   'access-control',
+  'time-attendance',
+  'automatic-doors',
+  'air-conditioning',
 ] as const;
 
 export const SCOPE_URGENCY_OPTIONS: readonly ScopeUrgency[] = [
@@ -52,7 +53,8 @@ export interface ScopeBuilderCopy {
 const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
   en: {
     heading: 'Project Scope Builder',
-    subheading: 'Configure your site profile, required engineering systems, and deployment timeline to pre-fill a technical quote brief.',
+    subheading:
+      'Configure your site profile, required engineering systems, and deployment timeline to pre-fill a technical quote brief.',
     stepSiteLabel: 'Site Environment',
     stepSystemsLabel: 'Required Systems',
     stepUrgencyLabel: 'Deployment Window',
@@ -75,9 +77,13 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
       starlink: 'Starlink Enterprise & Failover',
       cctv: 'IP Surveillance & CCTV 4K',
       networking: 'Enterprise Networking & Fiber',
-      'air-conditioning': 'Commercial HVAC & Cooling',
-      'automatic-doors': 'Automatic Doors & Entry',
+      wifi: 'Enterprise Wi-Fi & Point-to-Point',
+      pbx: 'IP-PBX & VoIP Telephony',
+      radio: 'Two-Way Digital Radio Systems',
       'access-control': 'Smart Access Control',
+      'time-attendance': 'Biometric Time & Attendance',
+      'automatic-doors': 'Automatic Doors & Entry',
+      'air-conditioning': 'Commercial HVAC & Cooling',
     },
     urgencies: {
       immediate: { label: 'Immediate (< 14 Days)', detail: 'Priority field mobilization' },
@@ -87,7 +93,8 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
   },
   fr: {
     heading: 'Configurateur de Portée Technique',
-    subheading: 'Sélectionnez le type de site, les systèmes requis et votre calendrier pour pré-remplir une demande de devis structurée.',
+    subheading:
+      'Sélectionnez le type de site, les systèmes requis et votre calendrier pour pré-remplir une demande de devis structurée.',
     stepSiteLabel: 'Type de Site',
     stepSystemsLabel: 'Systèmes Requis',
     stepUrgencyLabel: 'Calendrier',
@@ -110,9 +117,13 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
       starlink: 'Starlink Entreprise & Secours',
       cctv: 'Vidéosurveillance IP / CCTV 4K',
       networking: 'Réseaux & Fibre Optique',
-      'air-conditioning': 'Climatisation Commerciale HVAC',
-      'automatic-doors': 'Portes Automatiques & Entrées',
+      wifi: 'Wi-Fi Entreprise & Liaisons Sans Fil',
+      pbx: 'Téléphonie IP-PBX & VoIP',
+      radio: 'Radiocommunication Numérique',
       'access-control': 'Contrôle d’Accès Intelligent',
+      'time-attendance': 'Pointage Biométrique & Présence',
+      'automatic-doors': 'Portes Automatiques & Entrées',
+      'air-conditioning': 'Climatisation Commerciale HVAC',
     },
     urgencies: {
       immediate: { label: 'Immédiat (< 14 Jours)', detail: 'Mobilisation prioritaire' },
@@ -122,7 +133,8 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
   },
   es: {
     heading: 'Configurador de Alcance Técnico',
-    subheading: 'Define el tipo de sitio, los sistemas requeridos y el plazo para pre-llenar una solicitud de cotización lista para ingeniería.',
+    subheading:
+      'Define el tipo de sitio, los sistemas requeridos y el plazo para pre-llenar una solicitud de cotización lista para ingeniería.',
     stepSiteLabel: 'Tipo de Sitio',
     stepSystemsLabel: 'Sistemas Requeridos',
     stepUrgencyLabel: 'Plazo de Despliegue',
@@ -145,9 +157,13 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
       starlink: 'Starlink Empresarial y Failover',
       cctv: 'Videovigilancia IP / CCTV 4K',
       networking: 'Redes Empresariales y Fibra',
-      'air-conditioning': 'Climatización Comercial HVAC',
-      'automatic-doors': 'Puertas Automáticas y Accesos',
+      wifi: 'Wi-Fi Empresarial y Enlaces PtP',
+      pbx: 'Telefonía IP-PBX y VoIP',
+      radio: 'Radiocomunicación Digital Dos Vías',
       'access-control': 'Control de Acceso Inteligente',
+      'time-attendance': 'Control Biométrico de Asistencia',
+      'automatic-doors': 'Puertas Automáticas y Accesos',
+      'air-conditioning': 'Climatización Comercial HVAC',
     },
     urgencies: {
       immediate: { label: 'Inmediato (< 14 Días)', detail: 'Movilización prioritaria en campo' },
@@ -157,7 +173,8 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
   },
   pt: {
     heading: 'Configurador de Escopo Técnico',
-    subheading: 'Defina o perfil do local, os sistemas necessários e o prazo para preencher automaticamente um resumo técnico de cotação.',
+    subheading:
+      'Defina o perfil do local, os sistemas necessários e o prazo para preencher automaticamente um resumo técnico de cotação.',
     stepSiteLabel: 'Tipo de Local',
     stepSystemsLabel: 'Sistemas Necessários',
     stepUrgencyLabel: 'Prazo de Implantação',
@@ -180,9 +197,13 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
       starlink: 'Starlink Corporativo e Failover',
       cctv: 'CFTV IP 4K e Monitoramento',
       networking: 'Redes Corporativas e Fibra',
-      'air-conditioning': 'Climatização Comercial HVAC',
-      'automatic-doors': 'Portas Automáticas e Acessos',
+      wifi: 'Wi-Fi Corporativo e Links PtP',
+      pbx: 'Telefonia IP-PBX e VoIP',
+      radio: 'Rádio Comunicação Digital',
       'access-control': 'Controle de Acesso Inteligente',
+      'time-attendance': 'Ponto Biométrico e Frequência',
+      'automatic-doors': 'Portas Automáticas e Acessos',
+      'air-conditioning': 'Climatização Comercial HVAC',
     },
     urgencies: {
       immediate: { label: 'Imediato (< 14 Dias)', detail: 'Mobilização prioritária em campo' },
@@ -192,7 +213,8 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
   },
   zh: {
     heading: '项目技术范围配置器',
-    subheading: '选择场地类型、所需系统与部署周期，一键生成工程报价需求并填入下方表单。',
+    subheading:
+      '选择场地类型、所需系统与部署周期，一键生成工程报价需求并填入下方表单。',
     stepSiteLabel: '场地环境',
     stepSystemsLabel: '所需系统',
     stepUrgencyLabel: '部署周期',
@@ -215,9 +237,13 @@ const SCOPE_BUILDER_COPY: Record<string, ScopeBuilderCopy> = {
       starlink: 'Starlink 企业卫星通信与热备',
       cctv: '4K IP 安防监控 (CCTV)',
       networking: '企业网络与光纤工程',
-      'air-conditioning': '商用暖通空调 (HVAC)',
+      wifi: '企业级 Wi-Fi 与无线桥接',
+      pbx: 'IP-PBX 企业语音通信系统',
+      radio: '数字对讲与集群无线电',
+      'access-control': '智能门禁控制系统',
+      'time-attendance': '生物识别考勤管理',
       'automatic-doors': '自动门禁通道系统',
-      'access-control': '智能门禁与考勤控制',
+      'air-conditioning': '商用暖通空调 (HVAC)',
     },
     urgencies: {
       immediate: { label: '紧急部署 (< 14 天)', detail: '优先安排现场工程师进场' },

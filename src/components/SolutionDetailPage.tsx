@@ -69,6 +69,7 @@ const DATASHEET_PRINT_COPY: Record<
 interface SolutionDetailPageProps {
   slug: SolutionSlug;
   onBackHome: (sectionHash?: string) => void;
+  onRequestQuote?: (slug: SolutionSlug) => void;
   onSelectSolution: (slug: SolutionSlug) => void;
 }
 
@@ -141,6 +142,7 @@ function HardwareVisualBanner({
 export function SolutionDetailPage({
   slug,
   onBackHome,
+  onRequestQuote,
   onSelectSolution,
 }: SolutionDetailPageProps) {
   const { locale } = useLocale();
@@ -225,7 +227,8 @@ export function SolutionDetailPage({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => onBackHome('#contact')}
+                  data-solution-quote-cta="true"
+                  onClick={() => (onRequestQuote ? onRequestQuote(slug) : onBackHome('#contact'))}
                   className="ctwt-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-none shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
                 >
                   <span>{ui.requestDeployment}</span>
@@ -325,7 +328,8 @@ export function SolutionDetailPage({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onBackHome('#contact')}
+                    data-solution-quote-cta="true"
+                  onClick={() => (onRequestQuote ? onRequestQuote(slug) : onBackHome('#contact'))}
                     className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#0A2B6E] transition-colors hover:text-[#1D4ED8]"
                   >
                     <span>{ui.requestDeployment}</span>

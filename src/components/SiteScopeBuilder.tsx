@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDownRight, Check, MessageCircle, SlidersHorizontal } from 'lucide-react';
 import type { SolutionSlug } from '../data/solutionRoutes';
 import {
@@ -16,9 +16,15 @@ import { buildWhatsAppUrl } from '../services/formDelivery';
 
 interface SiteScopeBuilderProps {
   onApplyScope: (scope: { primarySolution: SolutionSlug; brief: string }) => void;
+  prefillSystem?: SolutionSlug | null;
+  prefillNonce?: number;
 }
 
-export function SiteScopeBuilder({ onApplyScope }: SiteScopeBuilderProps) {
+export function SiteScopeBuilder({
+  onApplyScope,
+  prefillSystem = null,
+  prefillNonce = 0,
+}: SiteScopeBuilderProps) {
   const { locale } = useLocale();
   const copy = getScopeBuilderCopy(locale);
 
@@ -26,6 +32,12 @@ export function SiteScopeBuilder({ onApplyScope }: SiteScopeBuilderProps) {
   const [selectedSystems, setSelectedSystems] = useState<ScopeSystemSlug[]>(['starlink']);
   const [urgency, setUrgency] = useState<ScopeUrgency>('planned');
   const [applied, setApplied] = useState(false);
+
+  useEffect(() => {
+    if (!prefillSystem || !prefillNonce) return;
+    setSelectedSystems([prefillSystem]);
+    setApplied(true);
+  }, [prefillSystem, prefillNonce]);
 
   const toggleSystem = (slug: ScopeSystemSlug) => {
     setApplied(false);

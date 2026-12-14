@@ -6,42 +6,62 @@ import { buildWhatsAppUrl } from '../services/formDelivery';
 
 interface WhatsAppWidgetProps {
   activeSolution?: SolutionSlug | null;
+  promotionsActive?: boolean;
 }
 
-const LABELS: Record<Locale, { cta: string; generalMsg: string; solutionPrefix: string }> = {
+const LABELS: Record<
+  Locale,
+  { cta: string; generalMsg: string; solutionPrefix: string; promotionsMsg: string }
+> = {
   en: {
     cta: 'WhatsApp Engineering',
     generalMsg: 'Hello CT Williams Technologies, I would like a technical consultation or quote.',
     solutionPrefix: 'Hello CT Williams Technologies, I would like specs and a quote for',
+    promotionsMsg:
+      'Hello CT Williams Technologies, I would like details and availability on your current enterprise promotions.',
   },
   es: {
     cta: 'WhatsApp Ingeniería',
     generalMsg: 'Hola CT Williams Technologies, deseo una asesoría técnica o cotización.',
     solutionPrefix: 'Hola CT Williams Technologies, deseo información y cotización sobre',
+    promotionsMsg:
+      'Hola CT Williams Technologies, deseo información y disponibilidad sobre las promociones vigentes.',
   },
   fr: {
     cta: 'WhatsApp Ingénierie',
-    generalMsg: 'Bonjour CT Williams Technologies, je souhaite une consultation technique ou un devis.',
+    generalMsg:
+      'Bonjour CT Williams Technologies, je souhaite une consultation technique ou un devis.',
     solutionPrefix: 'Bonjour CT Williams Technologies, je souhaite un devis concernant',
+    promotionsMsg:
+      'Bonjour CT Williams Technologies, je souhaite connaître les disponibilités de vos promotions en cours.',
   },
   pt: {
     cta: 'WhatsApp Engenharia',
-    generalMsg: 'Olá CT Williams Technologies, gostaria de uma consultoria técnica ou orçamento.',
+    generalMsg:
+      'Olá CT Williams Technologies, gostaria de uma consultoria técnica ou orçamento.',
     solutionPrefix: 'Olá CT Williams Technologies, gostaria de informações e orçamento para',
+    promotionsMsg:
+      'Olá CT Williams Technologies, gostaria de detalhes e disponibilidade sobre as promoções vigentes.',
   },
   zh: {
     cta: 'WhatsApp 工程咨询',
     generalMsg: '您好 CT Williams Technologies，我想咨询技术方案与报价。',
     solutionPrefix: '您好 CT Williams Technologies，我想咨询以下方案的规格与报价：',
+    promotionsMsg: '您好 CT Williams Technologies，我想咨询当前企业促销套餐的详情与库存情况。',
   },
 };
 
-export function WhatsAppWidget({ activeSolution = null }: WhatsAppWidgetProps) {
+export function WhatsAppWidget({
+  activeSolution = null,
+  promotionsActive = false,
+}: WhatsAppWidgetProps) {
   const { locale } = useLocale();
   const copy = LABELS[locale];
   const message = activeSolution
     ? `${copy.solutionPrefix} ${SOLUTION_NAV_LABELS[locale][activeSolution]}.`
-    : copy.generalMsg;
+    : promotionsActive
+      ? copy.promotionsMsg
+      : copy.generalMsg;
 
   return (
     <a

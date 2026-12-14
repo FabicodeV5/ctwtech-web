@@ -12,7 +12,7 @@ import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
 import { PromotionsAndCatalogue } from './components/PromotionsAndCatalogue';
-import { CompanyAndContact } from './components/CompanyAndContact';
+import { CompanyAndContact, type ContactPrefillPayload } from './components/CompanyAndContact';
 import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { SolutionDetailSkeleton } from './components/Skeleton';
@@ -50,6 +50,7 @@ export function App() {
     typeof window === 'undefined' ? null : parseSolutionSlugFromHash(window.location.hash)
   );
   const [promotionsActive, setPromotionsActive] = useState<boolean>(() => isPromotionsRouteActive());
+  const [contactPrefill, setContactPrefill] = useState<ContactPrefillPayload | null>(null);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -91,6 +92,11 @@ export function App() {
     window.history.pushState({ promotions: true }, '', getPromotionsRouteHref());
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+  };
+
+  const handleRequestSolutionQuote = (slug: SolutionSlug) => {
+    setContactPrefill({ solution: slug, nonce: Date.now() });
+    navigateToHome('#contact');
   };
 
   const navigateToHome = (sectionHash = '#home') => {
@@ -135,6 +141,7 @@ export function App() {
                 slug={activeSolution}
                 onBackHome={navigateToHome}
                 onSelectSolution={navigateToSolution}
+                onRequestQuote={handleRequestSolutionQuote}
               />
             </Suspense>
           ) : promotionsActive ? (
@@ -144,11 +151,11 @@ export function App() {
               <HeroScrollStage onSelectSolution={navigateToSolution} />
               <SolutionsShowcase onSelectSolution={navigateToSolution} />
               <PromotionsAndCatalogue />
-              <CompanyAndContact />
+              <CompanyAndContact contactPrefill={contactPrefill} />
             </>
           )}
         </main>
-        <WhatsAppWidget activeSolution={activeSolution} />
+        <WhatsAppWidget activeSolution={activeSolution} promotionsActive={promotionsActive} />
         <SpeakUpAndFooter onSelectPromotions={handleSelectPromotions}
           onSelectSolution={navigateToSolution}
           onNavigateHome={navigateToHome}
