@@ -8,7 +8,7 @@ import {
 import {
   COMPANY_PROFILE_URL,
   ONLINE_STORE_DISPLAY,
-  ONLINE_STORE_URL,
+  buildOnlineStoreUrl,
   STORE_SHOWCASE_CONTENT,
 } from '../data/promotionsAndStoreData';
 import { STORE_QR_ROWS, STORE_QR_SIZE } from '../data/storeQrMatrix';
@@ -72,7 +72,7 @@ export function PromotionsAndCatalogue() {
                 </div>
                 <div className="mt-9 flex flex-wrap items-center gap-4">
                   <a
-                    href={ONLINE_STORE_URL}
+                    href={buildOnlineStoreUrl('home_catalogue_cta', locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ctwt-pressable inline-flex items-center gap-2.5 rounded-sm bg-[#18D2D9] px-7 py-4 text-sm font-bold text-[#030D22] shadow-none shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
@@ -96,7 +96,7 @@ export function PromotionsAndCatalogue() {
 
               <div className="flex flex-col items-center justify-center lg:col-span-4">
                 <a
-                  href={ONLINE_STORE_URL}
+                  href={buildOnlineStoreUrl('home_catalogue_qr', locale)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex flex-col items-center rounded-md border border-white/15 bg-[#030D22]/70 p-6 text-center backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 hover:border-[#18D2D9]/60"

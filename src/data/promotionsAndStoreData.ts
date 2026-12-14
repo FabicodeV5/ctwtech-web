@@ -3,6 +3,25 @@ import type { Locale } from '../i18n/translations';
 import type { SolutionSlug } from './solutionRoutes';
 
 export const ONLINE_STORE_URL = 'https://www.ctwtech.store';
+
+export type StoreUtmCampaign =
+  | 'home_catalogue_cta'
+  | 'home_catalogue_qr'
+  | 'promotions_hero'
+  | 'promotions_card'
+  | 'footer_brand';
+
+export function buildOnlineStoreUrl(campaign: StoreUtmCampaign, content?: string): string {
+  const url = new URL(ONLINE_STORE_URL);
+  url.searchParams.set('utm_source', 'ctwtech.com');
+  url.searchParams.set('utm_medium', 'referral');
+  url.searchParams.set('utm_campaign', campaign);
+  const cleanContent = content?.trim();
+  if (cleanContent) {
+    url.searchParams.set('utm_content', cleanContent);
+  }
+  return url.toString();
+}
 export const ONLINE_STORE_DISPLAY = 'www.ctwtech.store';
 export const COMPANY_PROFILE_URL = withBaseUrl('/docs/CTWT-Company-Profile.html');
 

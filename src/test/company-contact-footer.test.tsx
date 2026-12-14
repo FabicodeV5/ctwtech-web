@@ -36,7 +36,7 @@ describe('Form Integrity, Security Hardening, Real Branches, and Footer', () => 
     expect(screen.queryByText(/CTWT-\d{6}/)).not.toBeInTheDocument();
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: /www\.ctwtech\.store/i })).toHaveAttribute('href', 'https://www.ctwtech.store');
+    expect(within(footer).getByRole('link', { name: /www\.ctwtech\.store/i })).toHaveAttribute('href', 'https://www.ctwtech.store/?utm_source=ctwtech.com&utm_medium=referral&utm_campaign=footer_brand');
   });
 
   it('enforces HTTPS webhooks, blocks honeypot bots, and surfaces Speak Up transmission errors cleanly', async () => {

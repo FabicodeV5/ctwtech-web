@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, ExternalLink, Lock, Mail, Phone, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
 import { CORPORATE_CONTENT } from '../data/corporateContent';
-import { ONLINE_STORE_DISPLAY, ONLINE_STORE_URL } from '../data/promotionsAndStoreData';
+import { ONLINE_STORE_DISPLAY, buildOnlineStoreUrl } from '../data/promotionsAndStoreData';
 import { getAllSolutionsForNav, getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS, buildMailtoUrl, deliverFormPayload } from '../services/formDelivery';
@@ -163,7 +163,7 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome, onSelectPro
             <div className="lg:col-span-4">
               <BrandLogo variant="light" showTagline={true} />
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300/90">{content.footerTagline}</p>
-              <a href={ONLINE_STORE_URL} target="_blank" rel="noopener noreferrer" className="ctwt-pressable mt-6 inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/5 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:border-[#18D2D9] hover:text-[#18D2D9]">
+              <a href={buildOnlineStoreUrl('footer_brand')} target="_blank" rel="noopener noreferrer" className="ctwt-pressable mt-6 inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/5 px-4 py-2.5 font-mono text-xs font-semibold text-white hover:border-[#18D2D9] hover:text-[#18D2D9]">
                 <ShoppingBag className="h-4 w-4 text-[#18D2D9]" />
                 <span>{ONLINE_STORE_DISPLAY}</span>
                 <ExternalLink className="h-3.5 w-3.5" />

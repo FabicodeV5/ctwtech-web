@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { BRANCH_DIRECTORY } from '../data/branchDirectory';
 import { CORPORATE_CONTENT } from '../data/corporateContent';
-import { ONLINE_STORE_DISPLAY, ONLINE_STORE_URL, STORE_SHOWCASE_CONTENT } from '../data/promotionsAndStoreData';
+import { ONLINE_STORE_DISPLAY, buildOnlineStoreUrl, STORE_SHOWCASE_CONTENT } from '../data/promotionsAndStoreData';
 import { getAllSolutionsForNav, getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS, buildMailtoUrl, buildWhatsAppUrl, deliverFormPayload } from '../services/formDelivery';
@@ -568,7 +568,7 @@ export function PromotionsPage({ onSelectSolution, onNavigateHome }: PromotionsP
               <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
             </a>
             <a
-              href={ONLINE_STORE_URL}
+              href={buildOnlineStoreUrl('promotions_hero', locale)}
               target="_blank"
               rel="noopener noreferrer"
               className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/30 bg-white/5 px-6 py-3 text-sm font-medium text-white hover:border-white"
@@ -725,7 +725,7 @@ export function PromotionsPage({ onSelectSolution, onNavigateHome }: PromotionsP
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">{ui.storeBannerBody}</p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <a
-                    href={ONLINE_STORE_URL}
+                    href={buildOnlineStoreUrl('promotions_card', locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ctwt-pressable inline-flex min-h-[40px] items-center gap-2 rounded-sm bg-[#0A2B6E] px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-[#030D22]"
