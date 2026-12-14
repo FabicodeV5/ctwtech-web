@@ -50,3 +50,9 @@ Object.defineProperty(Element.prototype, 'scrollIntoView', {
   configurable: true,
   value: () => {},
 });
+
+import { afterEach as _afterEachCooldown } from 'vitest';
+import { resetFormDeliveryCooldowns } from '../services/formDelivery';
+_afterEachCooldown(() => {
+  resetFormDeliveryCooldowns();
+});

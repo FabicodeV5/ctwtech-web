@@ -414,6 +414,14 @@ interface QuoteState {
   referenceId: string | null;
 }
 
+const PROMO_COOLDOWN_NOTICE: Record<string, string> = {
+  en: 'Please wait 15 seconds before submitting another reservation.',
+  fr: 'Veuillez patienter 15 secondes avant une nouvelle réservation.',
+  es: 'Por favor espera 15 segundos antes de enviar otra reserva.',
+  pt: 'Aguarde 15 segundos antes de enviar outra reserva.',
+  zh: '请等待 15 秒后再提交新的预约。',
+};
+
 export function PromotionsPage({ onSelectSolution, onNavigateHome }: PromotionsPageProps) {
   const { locale } = useLocale();
   const ui = PROMOTIONS_UI[locale];
@@ -442,7 +450,12 @@ export function PromotionsPage({ onSelectSolution, onNavigateHome }: PromotionsP
 
   const activeBundle = bundles.find((b) => b.id === selectedBundleId) ?? bundles[0];
   const activeBundleTitle = activeBundle ? activeBundle.title : 'General Promotion Inquiry';
-  const inquirySummary = `Promotion Campaign: ${activeBundleTitle}\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nCompany: ${company || 'N/A'}\nNotes: ${notes}`;
+  const cleanName = fullName.trim();
+  const cleanEmail = email.trim();
+  const cleanPhone = phone.trim();
+  const cleanCompany = company.trim();
+  const cleanNotes = notes.trim();
+  const inquirySummary = `Promotion Campaign: ${activeBundleTitle}\nName: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nCompany: ${cleanCompany || 'N/A'}\nNotes: ${cleanNotes || 'N/A'}`;
 
   const handleSelectBundleForQuote = (bundleId: string) => {
     setSelectedBundleId(bundleId);
@@ -455,23 +468,28 @@ export function PromotionsPage({ onSelectSolution, onNavigateHome }: PromotionsP
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim()) return;
+    if (!cleanName || !cleanEmail) return;
     setSubmitting(true);
     setErrorMsg(null);
     try {
       const result = await deliverFormPayload(
         'contact',
         {
-          fullName,
-          email,
-          phone,
+          fullName: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
           solution: solutions[0]?.slug ?? ('starlink' as SolutionSlug),
-          message: `[PROMOTION: ${activeBundleTitle}]\nCompany: ${company || 'N/A'}\n${notes}`,
+          message: `[PROMOTION: ${activeBundleTitle}]\nCompany: ${cleanCompany || 'N/A'}\n${cleanNotes || 'N/A'}`,
           locale,
         },
-        { honeypot: websiteTrap }
+        { honeypot: websiteTrap, cooldownScope: 'promotions' }
       );
-      if (result.deliveredVia === 'blocked') return;
+      if (result.deliveredVia === 'blocked') {
+        if (result.blockedReason === 'cooldown') {
+          setErrorMsg(PROMO_COOLDOWN_NOTICE[locale] ?? PROMO_COOLDOWN_NOTICE.en);
+        }
+        return;
+      }
       setQuoteState({ mode: result.deliveredVia, referenceId: result.referenceId });
     } catch {
       setErrorMsg(directory.deliveryErrorLabel);

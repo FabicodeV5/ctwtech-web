@@ -13,6 +13,14 @@ interface FormDeliveryState {
 
 
 
+const COOLDOWN_NOTICE: Record<string, string> = {
+  en: 'Please wait 15 seconds before sending another request.',
+  fr: 'Veuillez patienter 15 secondes avant un nouvel envoi.',
+  es: 'Por favor espera 15 segundos antes de enviar otra solicitud.',
+  pt: 'Aguarde 15 segundos antes de enviar outra solicitação.',
+  zh: '请等待 15 秒后再提交新的请求。',
+};
+
 export function CompanyAndContact() {
   const { locale } = useLocale();
   const content = CORPORATE_CONTENT[locale];
@@ -29,20 +37,36 @@ export function CompanyAndContact() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [delivery, setDelivery] = useState<FormDeliveryState | null>(null);
 
-  const summaryBody = `Name: ${fullName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${message}`;
+  const cleanName = fullName.trim();
+  const cleanEmail = email.trim();
+  const cleanPhone = phone.trim();
+  const cleanMessage = message.trim();
+  const summaryBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${cleanMessage}`;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!fullName.trim() || !email.trim() || !message.trim()) return;
+    if (!cleanName || !cleanEmail || !cleanMessage) return;
     setSubmitting(true);
     setErrorMsg(null);
     try {
       const result = await deliverFormPayload(
         'contact',
-        { fullName, email, phone, solution: selectedSlug, message, locale },
-        { honeypot: websiteTrap }
+        {
+          fullName: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
+          solution: selectedSlug,
+          message: cleanMessage,
+          locale,
+        },
+        { honeypot: websiteTrap, cooldownScope: 'contact' }
       );
-      if (result.deliveredVia === 'blocked') return;
+      if (result.deliveredVia === 'blocked') {
+        if (result.blockedReason === 'cooldown') {
+          setErrorMsg(COOLDOWN_NOTICE[locale] ?? COOLDOWN_NOTICE.en);
+        }
+        return;
+      }
       setDelivery({ mode: result.deliveredVia, referenceId: result.referenceId });
     } catch {
       setErrorMsg(directory.deliveryErrorLabel);
