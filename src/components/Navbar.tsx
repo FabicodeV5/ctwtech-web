@@ -1,4 +1,3 @@
-import { getPromotionsRouteHref } from '../utils/promotionsRoute';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import {
@@ -6,6 +5,8 @@ import {
   type SolutionSlug,
 } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
+import { useSectionScrollSpy, type SpySectionId } from '../motion/useSectionScrollSpy';
+import { getPromotionsRouteHref } from '../utils/promotionsRoute';
 import { BrandLogo } from './BrandLogo';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SolutionGlyph } from './SolutionGlyph';
@@ -20,14 +21,22 @@ interface NavbarProps {
 
 type DivOrNull = HTMLDivElement | null;
 
-export function Navbar({ activeSolution = null,
+export function Navbar({
+  activeSolution = null,
   onNavigateHome,
-  onSelectSolution, promotionsActive = false, onSelectPromotions }: NavbarProps) {
+  onSelectSolution,
+  promotionsActive = false,
+  onSelectPromotions,
+}: NavbarProps) {
   const { locale, t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsHovered, setSolutionsHovered] = useState(false);
   const [solutionsPinned, setSolutionsPinned] = useState(false);
   const dropdownRef = useRef<DivOrNull>(null);
+
+  const isHomeOverview = activeSolution === null && !promotionsActive;
+  const activeSection = useSectionScrollSpy(isHomeOverview);
+  const isSectionActive = (id: SpySectionId) => isHomeOverview && activeSection === id;
 
   const solutionsOpen = solutionsHovered || solutionsPinned;
   const allSolutions = getAllSolutionsForNav(locale);
@@ -88,32 +97,55 @@ export function Navbar({ activeSolution = null,
     }
   };
 
-  const navLinkClass =
-    'group relative whitespace-nowrap py-1 text-[13px] font-medium tracking-[-0.01em] text-slate-600 transition-colors hover:text-[#0A2B6E]';
+  const getDesktopLinkClass = (active: boolean) =>
+    `group relative whitespace-nowrap py-1 text-[13px] tracking-[-0.01em] transition-colors ${
+      active ? 'font-semibold text-[#0A2B6E]' : 'font-medium text-slate-600 hover:text-[#0A2B6E]'
+    }`;
 
-  const activeBarClass =
-    'pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left scale-x-0 bg-[#0A2B6E] transition-transform duration-250 group-hover:scale-x-100';
+  const getActiveBarClass = (active: boolean) =>
+    `pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-[#0A2B6E] transition-transform duration-250 ${
+      active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+    }`;
+
+  const getMobileLinkClass = (active: boolean) =>
+    `text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
+      active ? 'text-[#0A2B6E]' : 'text-[#4B5563]'
+    }`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
         <a
           href="#home"
-          
           aria-label={t.brandName}
           className="shrink-0 transition-opacity hover:opacity-90"
-         aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
+          aria-current={isSectionActive('home') ? 'page' : undefined}
+          onClick={(e) => {
+            setMobileOpen(false);
+            if (activeSolution || promotionsActive) {
+              e.preventDefault();
+              onNavigateHome?.('#home');
+            }
+          }}
+        >
           <BrandLogo variant="dark" showTagline={false} />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
           <a
             href="#home"
-            
-            className={navLinkClass}
-           aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
+            className={getDesktopLinkClass(isSectionActive('home'))}
+            aria-current={isSectionActive('home') ? 'page' : undefined}
+            onClick={(e) => {
+              setMobileOpen(false);
+              if (activeSolution || promotionsActive) {
+                e.preventDefault();
+                onNavigateHome?.('#home');
+              }
+            }}
+          >
             <span>{t.nav.home}</span>
-            <span aria-hidden="true" className={activeBarClass} />
+            <span aria-hidden="true" className={getActiveBarClass(isSectionActive('home'))} />
           </a>
 
           <div
@@ -136,9 +168,7 @@ export function Navbar({ activeSolution = null,
               <ChevronDown aria-hidden="true" className={chevronClass} />
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-[#0A2B6E] transition-transform duration-250 ${
-                  activeSolution || solutionsOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}
+                className={getActiveBarClass(Boolean(activeSolution || solutionsOpen))}
               />
             </button>
 
@@ -163,7 +193,8 @@ export function Navbar({ activeSolution = null,
                               ? 'bg-[#030D22] text-white shadow-md'
                               : 'text-slate-700 hover:bg-slate-100/90 hover:text-[#0A2B6E]'
                           }`}
-                         aria-current={activeSolution === item.slug ? 'page' : undefined}>
+                          aria-current={isCurrent ? 'page' : undefined}
+                        >
                           <span className="inline-flex items-center gap-2.5">
                             <span
                               aria-hidden="true"
@@ -193,77 +224,97 @@ export function Navbar({ activeSolution = null,
           </div>
 
           <a
-            href={getPromotionsRouteHref()} aria-current={promotionsActive ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMobileOpen(false); if (onSelectPromotions) { onSelectPromotions(); } else if (onNavigateHome) { onNavigateHome('#promotions'); } }}
-            
-            className={navLinkClass}
+            href={getPromotionsRouteHref()}
+            aria-current={promotionsActive ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              if (onSelectPromotions) {
+                onSelectPromotions();
+              } else if (onNavigateHome) {
+                onNavigateHome('#promotions');
+              }
+            }}
+            className={getDesktopLinkClass(promotionsActive)}
           >
             <span>{t.nav.promotions}</span>
-            <span aria-hidden="true" className={activeBarClass} />
+            <span aria-hidden="true" className={getActiveBarClass(promotionsActive)} />
           </a>
 
           <a
             href="#catalogue"
+            aria-current={isSectionActive('catalogue') ? 'page' : undefined}
             onClick={(e) => {
               if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#catalogue');
               }
             }}
-            className={navLinkClass}
+            className={getDesktopLinkClass(isSectionActive('catalogue'))}
           >
             <span>{t.nav.catalogue}</span>
-            <span aria-hidden="true" className={activeBarClass} />
+            <span aria-hidden="true" className={getActiveBarClass(isSectionActive('catalogue'))} />
           </a>
 
           <a
             href="#company"
+            aria-current={isSectionActive('company') ? 'page' : undefined}
             onClick={(e) => {
               if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#company');
               }
             }}
-            className={navLinkClass}
+            className={getDesktopLinkClass(isSectionActive('company'))}
           >
             <span>{t.nav.company}</span>
-            <span aria-hidden="true" className={activeBarClass} />
+            <span aria-hidden="true" className={getActiveBarClass(isSectionActive('company'))} />
           </a>
 
           <a
             href="#contact"
+            aria-current={isSectionActive('contact') ? 'page' : undefined}
             onClick={(e) => {
               if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#contact');
               }
             }}
-            className={navLinkClass}
+            className={getDesktopLinkClass(isSectionActive('contact'))}
           >
             <span>{t.nav.contact}</span>
-            <span aria-hidden="true" className={activeBarClass} />
+            <span aria-hidden="true" className={getActiveBarClass(isSectionActive('contact'))} />
           </a>
 
           <a
             href="#speak-up"
+            aria-current={isSectionActive('speak-up') ? 'page' : undefined}
             onClick={(e) => {
               if ((activeSolution || promotionsActive) && onNavigateHome) {
                 e.preventDefault();
                 handleHomeLink('#speak-up');
               }
             }}
-            className="group relative whitespace-nowrap rounded-sm border border-[#0A2B6E]/20 bg-[#0A2B6E]/5 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#0A2B6E] uppercase transition-colors hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white"
+            className={`group relative whitespace-nowrap rounded-sm border px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
+              isSectionActive('speak-up')
+                ? 'border-[#0A2B6E] bg-[#030D22] text-white'
+                : 'border-[#0A2B6E]/20 bg-[#0A2B6E]/5 text-[#0A2B6E] hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white'
+            }`}
           >
             <span>{t.nav.speakUp}</span>
           </a>
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden lg:flex items-center"><LanguageSwitcher /></div>
+          <div className="hidden items-center lg:flex">
+            <LanguageSwitcher />
+          </div>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? t.nav.closeMenuLabel : t.nav.openMenuLabel}
-            aria-expanded={mobileOpen} data-mobile-menu-toggle="true"
+            aria-expanded={mobileOpen}
+            data-mobile-menu-toggle="true"
             className="ctwt-pressable inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-slate-200 text-[#030D22] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -280,9 +331,16 @@ export function Navbar({ activeSolution = null,
           <div className="flex flex-col gap-3">
             <a
               href="#home"
-              
-              className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
-             aria-current={activeSolution === null ? 'page' : undefined} onClick={(e) => { setMobileOpen(false); if (activeSolution || promotionsActive) { e.preventDefault(); onNavigateHome?.('#home'); } }}>
+              className={getMobileLinkClass(isSectionActive('home'))}
+              aria-current={isSectionActive('home') ? 'page' : undefined}
+              onClick={(e) => {
+                setMobileOpen(false);
+                if (activeSolution || promotionsActive) {
+                  e.preventDefault();
+                  onNavigateHome?.('#home');
+                }
+              }}
+            >
               {t.nav.home}
             </a>
             <div className="flex flex-col gap-1.5 border-y border-slate-100 py-2.5">
@@ -301,7 +359,8 @@ export function Navbar({ activeSolution = null,
                       }
                     }}
                     className="flex items-center gap-2 rounded-sm bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
-                   aria-current={activeSolution === item.slug ? 'page' : undefined}>
+                    aria-current={activeSolution === item.slug ? 'page' : undefined}
+                  >
                     <SolutionGlyph slug={item.slug} className="h-4 w-4 text-[#0A2B6E]" />
                     <span>{item.label}</span>
                   </a>
@@ -309,35 +368,48 @@ export function Navbar({ activeSolution = null,
               </div>
             </div>
             <a
-              href={getPromotionsRouteHref()} aria-current={promotionsActive ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setMobileOpen(false); if (onSelectPromotions) { onSelectPromotions(); } else if (onNavigateHome) { onNavigateHome('#promotions'); } }}
-              
-              className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
+              href={getPromotionsRouteHref()}
+              aria-current={promotionsActive ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileOpen(false);
+                if (onSelectPromotions) {
+                  onSelectPromotions();
+                } else if (onNavigateHome) {
+                  onNavigateHome('#promotions');
+                }
+              }}
+              className={getMobileLinkClass(promotionsActive)}
             >
               {t.nav.promotions}
             </a>
             <a
               href="#catalogue"
+              aria-current={isSectionActive('catalogue') ? 'page' : undefined}
               onClick={() => handleHomeLink('#catalogue')}
-              className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
+              className={getMobileLinkClass(isSectionActive('catalogue'))}
             >
               {t.nav.catalogue}
             </a>
             <a
               href="#company"
+              aria-current={isSectionActive('company') ? 'page' : undefined}
               onClick={() => handleHomeLink('#company')}
-              className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
+              className={getMobileLinkClass(isSectionActive('company'))}
             >
               {t.nav.company}
             </a>
             <a
               href="#contact"
+              aria-current={isSectionActive('contact') ? 'page' : undefined}
               onClick={() => handleHomeLink('#contact')}
-              className="text-xs font-semibold tracking-[0.12em] text-[#4B5563] uppercase"
+              className={getMobileLinkClass(isSectionActive('contact'))}
             >
               {t.nav.contact}
             </a>
             <a
               href="#speak-up"
+              aria-current={isSectionActive('speak-up') ? 'page' : undefined}
               onClick={() => handleHomeLink('#speak-up')}
               className="text-xs font-semibold tracking-[0.12em] text-[#0A2B6E] uppercase"
             >
