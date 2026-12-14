@@ -12,12 +12,12 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Keyless Real-St
   });
 
   it('computes accurate Web Mercator coordinates and keyless OSM / Esri Satellite tile URLs', () => {
-    const hqPx = latLngToWorldPx(6.8021, -58.1388, 15);
+    const hqPx = latLngToWorldPx(6.8012, -58.1394, 15);
     const mallPx = latLngToWorldPx(6.7600, -58.1764, 15);
     expect(hqPx.x).toBeGreaterThan(mallPx.x);
     expect(hqPx.y).toBeLessThan(mallPx.y);
 
-    const tiles = getVisibleTiles(6.8021, -58.1388, 15, 'dark', 1);
+    const tiles = getVisibleTiles(6.8012, -58.1394, 15, 'dark', 1);
     expect(tiles.length).toBe(9);
     expect(tiles[0].url).toMatch(/^https:\/\/tile\.openstreetmap\.org\/15\/\d+\/\d+\.png$/);
 
@@ -105,7 +105,7 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Keyless Real-St
 
     // Directions link switches from Mandela Ave to Amazonia Mall
     const dirLink = mapEl.querySelector<HTMLAnchorElement>('[data-coverage-directions="true"]')!;
-    expect(dirLink.href).toContain('6.8021,-58.1388');
+    expect(dirLink.href).toContain('6.8012,-58.1394');
 
     fireEvent.click(mallBtn);
     expect(mapEl.getAttribute('data-active-hub')).toBe('mall');

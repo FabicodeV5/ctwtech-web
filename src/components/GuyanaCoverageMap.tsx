@@ -20,11 +20,11 @@ interface HubLocation {
 const HUB_LOCATIONS: Record<HubKey, HubLocation> = {
   hq: {
     key: 'hq',
-    lat: 6.8021,
-    lng: -58.1388,
-    coordsLabel: '6.8021° N, 58.1388° W',
+    lat: 6.8012,
+    lng: -58.1394,
+    coordsLabel: '6.8012° N, 58.1394° W',
     mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=6.8021,-58.1388',
+      'https://www.google.com/maps/search/?api=1&query=6.8012,-58.1394',
     phone: OFFICIAL_CONTACTS.hqPhone,
     address: OFFICIAL_CONTACTS.hqAddress,
   },
