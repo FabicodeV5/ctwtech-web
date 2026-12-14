@@ -98,10 +98,8 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Keyless Real-St
     // Touch targets on switcher buttons
     const hqBtn = mapEl.querySelector<HTMLButtonElement>('[data-coverage-hub="hq"]')!;
     const mallBtn = mapEl.querySelector<HTMLButtonElement>('[data-coverage-hub="mall"]')!;
-    const bothBtn = mapEl.querySelector<HTMLButtonElement>('[data-coverage-hub="both"]')!;
     expect(hqBtn.className).toContain('min-h-[44px]');
     expect(mallBtn.className).toContain('min-h-[44px]');
-    expect(bothBtn.className).toContain('min-h-[44px]');
 
     // Directions link switches from Mandela Ave to Amazonia Mall
     const dirLink = mapEl.querySelector<HTMLAnchorElement>('[data-coverage-directions="true"]')!;
@@ -111,13 +109,9 @@ describe('Phase 7: Interactive Dual-WAN Failover SVG Simulator & Keyless Real-St
     expect(mapEl.getAttribute('data-active-hub')).toBe('mall');
     expect(dirLink.href).toContain('Amazonia+Mall');
 
-    // Overview ("Both") zooms out to level 12 showing both hubs together
-    fireEvent.click(bothBtn);
-    expect(mapEl.getAttribute('data-map-zoom')).toBe('12');
-
     // Zoom + and Satellite / Street layer buttons work cleanly
     fireEvent.click(mapEl.querySelector('[data-map-zoom-in="true"]')!);
-    expect(mapEl.getAttribute('data-map-zoom')).toBe('13');
+    expect(mapEl.getAttribute('data-map-zoom')).toBe('16');
 
     fireEvent.click(mapEl.querySelector('[data-map-theme-btn="satellite"]')!);
     expect(mapEl.getAttribute('data-map-theme')).toBe('satellite');

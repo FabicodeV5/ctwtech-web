@@ -104,7 +104,7 @@ export function Navbar({
 
   const getActiveBarClass = (active: boolean) =>
     `pointer-events-none absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-[#0A2B6E] transition-transform duration-250 ${
-      active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+      active ? 'scale-x-100 group-hover/nav:scale-x-0 group-hover:!scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-hover/nav:scale-x-0 group-hover:!scale-x-100'
     }`;
 
   const getMobileLinkClass = (active: boolean) =>
@@ -131,7 +131,7 @@ export function Navbar({
           <BrandLogo variant="dark" showTagline={false} />
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Primary" className="group/nav hidden items-center gap-6 xl:flex">
           <a
             href="#home"
             className={getDesktopLinkClass(isSectionActive('home'))}

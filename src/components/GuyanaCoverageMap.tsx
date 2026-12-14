@@ -5,8 +5,6 @@ import { OFFICIAL_CONTACTS } from '../services/formDelivery';
 import { getVisibleTiles, latLngToWorldPx, type MapTheme } from '../utils/webMercator';
 
 type HubKey = 'hq' | 'mall';
-type ViewMode = HubKey | 'both';
-
 interface HubLocation {
   key: HubKey;
   lat: number;
@@ -38,11 +36,6 @@ const HUB_LOCATIONS: Record<HubKey, HubLocation> = {
     phone: OFFICIAL_CONTACTS.mallPhone,
     address: OFFICIAL_CONTACTS.mallAddress,
   },
-};
-
-const OVERVIEW_CENTER = {
-  lat: (HUB_LOCATIONS.hq.lat + HUB_LOCATIONS.mall.lat) / 2,
-  lng: (HUB_LOCATIONS.hq.lng + HUB_LOCATIONS.mall.lng) / 2,
 };
 
 interface HubCopy {
@@ -222,7 +215,6 @@ export function GuyanaCoverageMap() {
   const copy = COVERAGE_MAP_COPY[locale] ?? COVERAGE_MAP_COPY.en;
 
   const [activeHub, setActiveHub] = useState<HubKey>('hq');
-  const [viewMode, setViewMode] = useState<ViewMode>('hq');
   const [zoom, setZoom] = useState<number>(15);
   const [theme, setTheme] = useState<MapTheme>('dark');
   const [panOffset, setPanOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -232,21 +224,12 @@ export function GuyanaCoverageMap() {
 
   const focusHub = (hub: HubKey) => {
     setActiveHub(hub);
-    setViewMode(hub);
     setZoom(15);
     setPanOffset({ x: 0, y: 0 });
   };
 
-  const focusBoth = () => {
-    setViewMode('both');
-    setZoom(12);
-    setPanOffset({ x: 0, y: 0 });
-  };
-
   const centerCoords =
-    viewMode === 'both'
-      ? OVERVIEW_CENTER
-      : { lat: HUB_LOCATIONS[viewMode].lat, lng: HUB_LOCATIONS[viewMode].lng };
+    { lat: HUB_LOCATIONS[activeHub].lat, lng: HUB_LOCATIONS[activeHub].lng };
   const centerWorldPx = latLngToWorldPx(centerCoords.lat, centerCoords.lng, zoom);
   const tiles = getVisibleTiles(centerCoords.lat, centerCoords.lng, zoom, theme, 2);
 
@@ -514,14 +497,14 @@ export function GuyanaCoverageMap() {
       </div>
 
       {/* Location Switcher Buttons (44px touch targets) */}
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-2">
         <button
           type="button"
           data-coverage-hub="hq"
-          aria-pressed={viewMode === 'hq'}
+          aria-pressed={activeHub === 'hq'}
           onClick={() => focusHub('hq')}
-          className={`ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 text-center font-mono text-[10.5px] font-semibold transition-colors ${
-            viewMode === 'hq'
+          className={`ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-3 py-2 text-center font-mono text-[11px] font-semibold transition-colors ${
+            activeHub === 'hq'
               ? 'border-[#18D2D9] bg-[#18D2D9]/15 text-[#18D2D9]'
               : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/35 hover:text-white'
           }`}
@@ -533,30 +516,16 @@ export function GuyanaCoverageMap() {
         <button
           type="button"
           data-coverage-hub="mall"
-          aria-pressed={viewMode === 'mall'}
+          aria-pressed={activeHub === 'mall'}
           onClick={() => focusHub('mall')}
-          className={`ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 text-center font-mono text-[10.5px] font-semibold transition-colors ${
-            viewMode === 'mall'
+          className={`ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-3 py-2 text-center font-mono text-[11px] font-semibold transition-colors ${
+            activeHub === 'mall'
               ? 'border-[#18D2D9] bg-[#18D2D9]/15 text-[#18D2D9]'
               : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/35 hover:text-white'
           }`}
         >
           <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{copy.hubs.mall.shortLabel}</span>
-        </button>
-
-        <button
-          type="button"
-          data-coverage-hub="both"
-          aria-pressed={viewMode === 'both'}
-          onClick={focusBoth}
-          className={`ctwt-pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 text-center font-mono text-[10.5px] font-semibold transition-colors ${
-            viewMode === 'both'
-              ? 'border-[#18D2D9] bg-[#18D2D9]/15 text-[#18D2D9]'
-              : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/35 hover:text-white'
-          }`}
-        >
-          <span className="truncate">{copy.bothLabel}</span>
         </button>
       </div>
 
