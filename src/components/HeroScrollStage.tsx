@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
+import type { SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { getHeroVideoPreload } from '../motion/mediaPreload';
 import { createDemandRafController, isReducedMotionPreferred, type DemandRafController } from '../motion/heroRafLoop';
@@ -153,6 +153,7 @@ export function HeroScrollStage({
   posterSrc = HERO_SCROLL_POSTER_SRC,
   onSelectSolution,
 }: HeroScrollStageProps) {
+  void onSelectSolution;
   const { t } = useLocale();
   const trackRef = useRef<SectionElementOrNull>(null);
   const videoRef = useRef<VideoElementOrNull>(null);
@@ -557,22 +558,8 @@ export function HeroScrollStage({
               </div>
             )}
 
-            <div className="mt-4 flex flex-col items-stretch gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
-              {activeSolution ? (
-                <a
-                  href={getSolutionRouteHref(activeSolution.key)}
-                  onClick={(e) => {
-                    if (onSelectSolution) {
-                      e.preventDefault();
-                      onSelectSolution(activeSolution.key);
-                    }
-                  }}
-                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
-                >
-                  <span>{activeSolution.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
-                </a>
-              ) : (
+            {!activeSolution && (
+              <div className="mt-4 flex flex-col items-stretch gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
                 <a
                   href="#solutions"
                   className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
@@ -580,15 +567,15 @@ export function HeroScrollStage({
                   <span>{t.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 text-[#0A2B6E]" />
                 </a>
-              )}
-              <a
-                href="#specialized-systems"
-                className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-5 py-2.5 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80 sm:px-6 sm:py-3.5"
-              >
-                <span>{t.hero.secondaryCta}</span>
-                <ArrowUpRight className="h-4 w-4 text-slate-300" />
-              </a>
-            </div>
+                <a
+                  href="#specialized-systems"
+                  className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-white/35 bg-[#030D22]/55 px-5 py-2.5 text-sm font-medium text-white hover:border-white hover:bg-[#030D22]/80 sm:px-6 sm:py-3.5"
+                >
+                  <span>{t.hero.secondaryCta}</span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-300" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
