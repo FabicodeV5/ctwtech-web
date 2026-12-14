@@ -20,6 +20,7 @@ import {
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS } from '../services/formDelivery';
 import { BrandLogo } from './BrandLogo';
+import { DualWanFailoverDiagram } from './DualWanFailoverDiagram';
 import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
@@ -497,7 +498,9 @@ export function SolutionDetailPage({
           </div>
         </div>
       </section>
-          {/* Print-only executive contact footer */}
+          {(slug === 'starlink' || slug === 'networking') && <DualWanFailoverDiagram />}
+
+      {/* Print-only executive contact footer */}
       <div
         data-solution-print-footer="true"
         className="hidden border-t border-slate-300 px-6 py-4 text-[11px] text-slate-700 print:block"

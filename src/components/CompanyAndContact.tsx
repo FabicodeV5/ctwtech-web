@@ -1,4 +1,5 @@
 import { CompanySection } from './CompanySection';
+import { GuyanaCoverageMap } from './GuyanaCoverageMap';
 import { SiteScopeBuilder } from './SiteScopeBuilder';
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
@@ -125,6 +126,8 @@ export function CompanyAndContact() {
                   </div>
                 ))}
               </div>
+
+              <GuyanaCoverageMap />
 
               <div>
                 <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
