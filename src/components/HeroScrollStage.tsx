@@ -6,7 +6,20 @@ import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes'
 import { useLocale } from '../i18n/LocaleContext';
 import { getHeroVideoPreload } from '../motion/mediaPreload';
 import { createDemandRafController, isReducedMotionPreferred, type DemandRafController } from '../motion/heroRafLoop';
-import { HERO_SCROLL_POSTER_SRC, HERO_SCROLL_VIDEO_SRC, VIDEO_STAGE_CUES, clampProgress, computeTargetVideoTime, getStageAnchorProgress, resolveHeroStage, syncVideoCurrentTime, type HeroStageKey } from '../motion/scrollVideoController';
+import {
+  HERO_SCROLL_POSTER_SRC,
+  HERO_SCROLL_VIDEO_SRC,
+  VIDEO_STAGE_CUES,
+  clampProgress,
+  computeTargetVideoTime,
+  getStageAnchorProgress,
+  resolveHeroStage,
+  syncVideoCurrentTime,
+  type HeroStageKey,
+} from '../motion/scrollVideoController';
+import spriteManifest from '../motion/heroSpriteManifest.json';
+import { withBaseUrl } from '../utils/assetUrl';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface HeroScrollStageProps {
@@ -17,32 +30,120 @@ interface HeroScrollStageProps {
 
 type SectionElementOrNull = HTMLElement | null;
 type VideoElementOrNull = HTMLVideoElement | null;
+type CanvasElementOrNull = HTMLCanvasElement | null;
 type DivElementOrNull = HTMLDivElement | null;
+type SpriteSource = ImageBitmap | HTMLImageElement;
 
-const videoBlobUrlCache = new Map<string, string>();
-const videoBlobPromiseCache = new Map<string, Promise<string>>();
+interface LastDrawState {
+  frameIndex: number;
+  sheetIdx: number;
+  width: number;
+  height: number;
+}
 
-function preloadHeroVideoToMemory(src: string): Promise<string> {
-  const cached = videoBlobUrlCache.get(src);
-  if (cached) return Promise.resolve(cached);
+const SPRITE_SHEET_URLS = Array.from({ length: spriteManifest.sheetCount }, (_, idx) =>
+  withBaseUrl(`/media/hero-frames/sheet-${String(idx).padStart(2, '0')}.${spriteManifest.ext}`)
+);
 
-  const inflight = videoBlobPromiseCache.get(src);
-  if (inflight) return inflight;
+const spriteSourceCache: (SpriteSource | null)[] = Array(spriteManifest.sheetCount).fill(null);
+const spriteElementCache: (HTMLImageElement | null)[] = Array(spriteManifest.sheetCount).fill(null);
+const spriteLoadedFlags: boolean[] = Array(spriteManifest.sheetCount).fill(false);
 
-  const promise = fetch(src)
-    .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('Video fetch failed'))))
-    .then((blob) => {
-      const objectUrl = URL.createObjectURL(blob);
-      videoBlobUrlCache.set(src, objectUrl);
-      return objectUrl;
-    })
-    .catch(() => {
-      videoBlobPromiseCache.delete(src);
-      return src;
-    });
+function shouldUseDesktopSpriteCanvas(videoSrc: string): boolean {
+  if (typeof window === 'undefined' || /jsdom/i.test(navigator.userAgent)) return false;
+  if (videoSrc !== HERO_SCROLL_VIDEO_SRC) return false;
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches) {
+    return false;
+  }
+  return spriteManifest.sheetCount > 0;
+}
 
-  videoBlobPromiseCache.set(src, promise);
-  return promise;
+function isSpriteSourceReady(source: SpriteSource | null): source is SpriteSource {
+  if (!source) return false;
+  if (typeof HTMLImageElement !== 'undefined' && source instanceof HTMLImageElement) {
+    return source.complete && source.naturalWidth > 0;
+  }
+  return source.width > 0;
+}
+
+function drawSpriteFrame(
+  canvas: HTMLCanvasElement,
+  progress: number,
+  lastDraw: LastDrawState | null
+): LastDrawState | null {
+  const { cols, rows, tileWidth, tileHeight, totalFrames } = spriteManifest;
+  const perSheet = cols * rows;
+  const clamped = clampProgress(progress);
+  const frameIndex = Math.min(totalFrames - 1, Math.max(0, Math.round(clamped * (totalFrames - 1))));
+  const idealSheetIdx = Math.floor(frameIndex / perSheet);
+  let sheetIdx = idealSheetIdx;
+  let localIdx = frameIndex % perSheet;
+
+  if (!spriteLoadedFlags[sheetIdx]) {
+    let nearest = -1;
+    let bestDist = Infinity;
+    for (let i = 0; i < spriteLoadedFlags.length; i += 1) {
+      if (spriteLoadedFlags[i] && Math.abs(i - sheetIdx) < bestDist) {
+        bestDist = Math.abs(i - sheetIdx);
+        nearest = i;
+      }
+    }
+    if (nearest === -1) return lastDraw;
+    sheetIdx = nearest;
+    localIdx = nearest < idealSheetIdx ? perSheet - 1 : 0;
+  }
+
+  const source = spriteSourceCache[sheetIdx];
+  if (!isSpriteSourceReady(source)) return lastDraw;
+
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return lastDraw;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+
+  if (
+    lastDraw &&
+    lastDraw.frameIndex === frameIndex &&
+    lastDraw.sheetIdx === sheetIdx &&
+    lastDraw.width === targetW &&
+    lastDraw.height === targetH
+  ) {
+    return lastDraw;
+  }
+
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return lastDraw;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  const col = localIdx % cols;
+  const row = Math.floor(localIdx / cols);
+  const sx = col * tileWidth;
+  const sy = row * tileHeight;
+
+  const isCover = window.innerWidth >= 1024;
+  const scale = isCover
+    ? Math.max(targetW / tileWidth, targetH / tileHeight)
+    : Math.min(targetW / tileWidth, targetH / tileHeight);
+  const dw = tileWidth * scale;
+  const dh = tileHeight * scale;
+  const dx = (targetW - dw) / 2;
+  const dy = (targetH - dh) / 2;
+
+  if (!isCover) {
+    ctx.fillStyle = '#030D22';
+    ctx.fillRect(0, 0, targetW, targetH);
+  }
+  ctx.drawImage(source, sx, sy, tileWidth, tileHeight, dx, dy, dw, dh);
+  return { frameIndex, sheetIdx, width: targetW, height: targetH };
 }
 
 export function HeroScrollStage({
@@ -53,91 +154,145 @@ export function HeroScrollStage({
   const { t } = useLocale();
   const trackRef = useRef<SectionElementOrNull>(null);
   const videoRef = useRef<VideoElementOrNull>(null);
+  const canvasRef = useRef<CanvasElementOrNull>(null);
+  const lastDrawRef = useRef<LastDrawState | null>(null);
   const progressBarRef = useRef<DivElementOrNull>(null);
   const copyWrapRef = useRef<DivElementOrNull>(null);
   const railScrollRef = useRef<DivElementOrNull>(null);
   const controllerRef = useRef<DemandRafController | null>(null);
 
   const [videoPreload] = useState<'auto' | 'metadata'>(() => getHeroVideoPreload());
-  const [resolvedVideoSrc, setResolvedVideoSrc] = useState<string | undefined>(() => {
-    const cached = videoBlobUrlCache.get(videoSrc);
-    if (cached) return cached;
-    if (
-      getHeroVideoPreload() === 'auto' &&
-      typeof window !== 'undefined' &&
-      !/jsdom/i.test(navigator.userAgent) &&
-      typeof fetch === 'function' &&
-      typeof URL.createObjectURL === 'function'
-    ) {
-      return undefined;
-    }
-    return videoSrc;
-  });
+  const [useSpriteCanvas, setUseSpriteCanvas] = useState<boolean>(() =>
+    shouldUseDesktopSpriteCanvas(videoSrc)
+  );
+  const [canvasReady, setCanvasReady] = useState<boolean>(
+    () => shouldUseDesktopSpriteCanvas(videoSrc) && spriteLoadedFlags.some(Boolean)
+  );
   const [videoReady, setVideoReady] = useState(false);
   const [activeStage, setActiveStage] = useState<HeroStageKey>('overview');
 
+  // Preload desktop 720p WebP sheets & upgrade to GPU-resident ImageBitmaps for jitter-free 24fps scrubbing
   useEffect(() => {
-    if (
-      videoPreload !== 'auto' ||
-      typeof window === 'undefined' ||
-      /jsdom/i.test(navigator.userAgent) ||
-      typeof fetch !== 'function' ||
-      typeof URL.createObjectURL !== 'function'
-    ) {
-      setResolvedVideoSrc(videoSrc);
-      return;
-    }
-
-    const cached = videoBlobUrlCache.get(videoSrc);
-    if (cached) {
-      setResolvedVideoSrc(cached);
-      return;
-    }
+    if (!useSpriteCanvas) return;
 
     let cancelled = false;
-    preloadHeroVideoToMemory(videoSrc).then((url) => {
-      if (!cancelled) setResolvedVideoSrc(url);
-    });
+    let firstSheetFailed = false;
+
+    const loadSheet = (idx: number) => {
+      if (spriteLoadedFlags[idx]) {
+        if (!cancelled) {
+          setCanvasReady(true);
+          controllerRef.current?.flush();
+        }
+        return;
+      }
+
+      let img = spriteElementCache[idx];
+      if (!img) {
+        img = new Image();
+        img.decoding = 'async';
+        img.src = SPRITE_SHEET_URLS[idx];
+        spriteElementCache[idx] = img;
+      }
+
+      const handleLoad = () => {
+        if (!img) return;
+        spriteSourceCache[idx] = img;
+        spriteLoadedFlags[idx] = true;
+        if (!cancelled) {
+          setCanvasReady(true);
+          controllerRef.current?.flush();
+        }
+        if (typeof createImageBitmap === 'function') {
+          createImageBitmap(img)
+            .then((bitmap) => {
+              spriteSourceCache[idx] = bitmap;
+            })
+            .catch(() => {
+              // Keep HTMLImageElement fallback
+            });
+        }
+      };
+
+      const handleError = () => {
+        if (idx === 0 && !firstSheetFailed && !cancelled) {
+          firstSheetFailed = true;
+          setUseSpriteCanvas(false);
+        }
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        handleLoad();
+      } else {
+        img.addEventListener('load', handleLoad, { once: true });
+        img.addEventListener('error', handleError, { once: true });
+      }
+    };
+
+    loadSheet(0);
+    for (let i = 1; i < SPRITE_SHEET_URLS.length; i += 1) {
+      loadSheet(i);
+    }
+
+    const onResize = () => {
+      lastDrawRef.current = null;
+      controllerRef.current?.flush();
+    };
+    window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       cancelled = true;
+      window.removeEventListener('resize', onResize);
     };
-  }, [videoSrc, videoPreload]);
+  }, [useSpriteCanvas]);
 
   useEffect(() => {
+    if (useSpriteCanvas) return;
     const video = videoRef.current;
     if (!video) return;
     video.pause();
-    if (videoReady) {
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+      controllerRef.current?.flush();
+    } else if (videoReady) {
       controllerRef.current?.flush();
     }
-  }, [videoReady]);
+  }, [videoReady, useSpriteCanvas]);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    lastDrawRef.current = null;
 
     const controller = createDemandRafController({
-      smoothSpeed: 7.5,
+      smoothSpeed: useSpriteCanvas ? 9.2 : 8.5,
       onFrame: (smoothed) => {
-        const video = videoRef.current;
         let effectiveProgress = smoothed;
-        let videoPending = false;
+        let pending = false;
 
-        if (video && video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
-          if (video.seeking) {
-            const currentRatio = clampProgress(video.currentTime / Math.max(0.05, video.duration - 0.03));
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
-            }
-            const nextStage = resolveHeroStage(currentRatio);
-            setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
-            return true;
+        if (useSpriteCanvas) {
+          const canvas = canvasRef.current;
+          if (canvas) {
+            lastDrawRef.current = drawSpriteFrame(canvas, smoothed, lastDrawRef.current);
           }
-          const syncedTime = syncVideoCurrentTime(video, smoothed);
-          const targetTime = computeTargetVideoTime(smoothed, video.duration);
-          videoPending = Math.abs(syncedTime - targetTime) > 0.02;
-          effectiveProgress = clampProgress(syncedTime / Math.max(0.05, video.duration - 0.03));
+        } else {
+          const video = videoRef.current;
+          if (video && video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0) {
+            if (video.seeking) {
+              const currentRatio = clampProgress(video.currentTime / Math.max(0.05, video.duration - 0.1));
+              if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleX(${currentRatio.toFixed(4)})`;
+              }
+              const nextStage = resolveHeroStage(currentRatio);
+              setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+              return true;
+            }
+            const safeProgress = Math.min(smoothed, 0.99);
+            const syncedTime = syncVideoCurrentTime(video, safeProgress);
+            const targetTime = computeTargetVideoTime(safeProgress, video.duration);
+            pending = Math.abs(syncedTime - targetTime) > 0.02;
+            effectiveProgress = clampProgress(syncedTime / Math.max(0.05, video.duration - 0.03));
+          }
         }
 
         if (progressBarRef.current) {
@@ -146,7 +301,7 @@ export function HeroScrollStage({
 
         const nextStage = resolveHeroStage(effectiveProgress);
         setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
-        return videoPending;
+        return pending;
       },
     });
 
@@ -171,7 +326,7 @@ export function HeroScrollStage({
       controllerRef.current = null;
       trigger.kill();
     };
-  }, []);
+  }, [useSpriteCanvas]);
 
   useEffect(() => {
     const el = copyWrapRef.current;
@@ -217,10 +372,11 @@ export function HeroScrollStage({
 
   const headlineText = activeSolution ? activeSolution.title : t.hero.headline;
   const subheadlineText = activeSolution ? activeSolution.summary : t.hero.subheadline;
+  const mediaReady = useSpriteCanvas ? canvasReady : videoReady;
 
   const videoClass = videoReady
-    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-700 transform-gpu lg:object-cover'
-    : 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-700 lg:object-cover';
+    ? 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-500 transform-gpu lg:object-cover'
+    : 'pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500 lg:object-cover';
 
   return (
     <section
@@ -240,34 +396,49 @@ export function HeroScrollStage({
             className="pointer-events-none absolute inset-0 h-full w-full object-contain lg:object-cover"
           />
 
-          <video
-            ref={videoRef}
-            src={resolvedVideoSrc}
-            poster={posterSrc}
-            muted
-            playsInline
-            preload={videoPreload}
-            aria-label={t.hero.videoAriaLabel}
-            onLoadedMetadata={(e) => {
-              e.currentTarget.pause();
-              setVideoReady(true);
-              controllerRef.current?.flush();
-            }}
-            onLoadedData={(e) => {
-              e.currentTarget.pause();
-              setVideoReady(true);
-              controllerRef.current?.flush();
-            }}
-            onSeeked={() => {
-              controllerRef.current?.flush();
-            }}
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoReady(false)}
-            data-video-ready={videoReady ? 'true' : 'false'}
-            className={videoClass}
-          />
+          {useSpriteCanvas ? (
+            <canvas
+              ref={canvasRef}
+              role="img"
+              aria-label={t.hero.videoAriaLabel}
+              data-hero-sprite-canvas="true"
+              data-video-ready={canvasReady ? 'true' : 'false'}
+              className={
+                canvasReady
+                  ? 'pointer-events-none absolute inset-0 h-full w-full opacity-100 transition-opacity duration-300 transform-gpu'
+                  : 'pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300'
+              }
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={posterSrc}
+              muted
+              playsInline
+              preload={videoPreload}
+              aria-label={t.hero.videoAriaLabel}
+              onLoadedMetadata={(e) => {
+                e.currentTarget.pause();
+                setVideoReady(true);
+                controllerRef.current?.flush();
+              }}
+              onLoadedData={(e) => {
+                e.currentTarget.pause();
+                setVideoReady(true);
+                controllerRef.current?.flush();
+              }}
+              onSeeked={() => {
+                controllerRef.current?.flush();
+              }}
+              onCanPlay={() => setVideoReady(true)}
+              onError={() => setVideoReady(false)}
+              data-video-ready={videoReady ? 'true' : 'false'}
+              className={videoClass}
+            />
+          )}
 
-          {!videoReady && (
+          {!mediaReady && (
             <div
               aria-hidden="true"
               data-hero-video-skeleton="true"
@@ -277,25 +448,25 @@ export function HeroScrollStage({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-r lg:from-[#030D22]/90 lg:via-[#030D22]/45 lg:to-[#030D22]/10"
+            className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:bg-gradient-to-r lg:from-[#030D22]/70 lg:via-[#030D22]/18 lg:to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden lg:block lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-36 lg:bg-gradient-to-t lg:from-[#030D22]/85 lg:to-transparent"
+            className="pointer-events-none hidden lg:block lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-24 lg:bg-gradient-to-t lg:from-[#030D22]/60 lg:to-transparent"
           />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-3 sm:px-6 sm:py-5 lg:h-full lg:px-8 lg:pb-16">
           <div ref={copyWrapRef} className="max-w-xl will-change-transform">
-            <h1 className="font-display text-2xl leading-[1.12] font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[3.5rem] lg:leading-[1.06]">
+            <h1 className="font-display text-2xl leading-[1.12] font-bold tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(3,13,34,0.45)] sm:text-4xl lg:text-[3.5rem] lg:leading-[1.06]">
               {headlineText}
             </h1>
-            <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-slate-200 sm:mt-4 sm:text-base lg:mt-5 lg:text-lg">
+            <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-slate-100 drop-shadow-[0_1px_6px_rgba(3,13,34,0.5)] sm:mt-4 sm:text-base lg:mt-5 lg:text-lg">
               {subheadlineText}
             </p>
 
             {activeSolution && (
-              <div className="mt-3.5 flex flex-wrap items-center gap-y-1.5 border-l-2 border-[#18D2D9] pl-3 font-mono text-[11px] text-slate-200 sm:mt-5 sm:pl-4 sm:text-xs">
+              <div className="mt-3.5 flex flex-wrap items-center gap-y-1.5 border-l-2 border-[#18D2D9] pl-3 font-mono text-[11px] text-slate-100 sm:mt-5 sm:pl-4 sm:text-xs">
                 {activeSolution.specs.map((spec, idx) => (
                   <span
                     key={spec}
