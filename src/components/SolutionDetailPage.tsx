@@ -20,7 +20,9 @@ import {
 import { useLocale } from '../i18n/LocaleContext';
 import { OFFICIAL_CONTACTS } from '../services/formDelivery';
 import { BrandLogo } from './BrandLogo';
+import { CctvSizingCalculator } from './CctvSizingCalculator';
 import { DualWanFailoverDiagram } from './DualWanFailoverDiagram';
+import { WirelessCoverageCalculator } from './WirelessCoverageCalculator';
 import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
@@ -503,6 +505,8 @@ export function SolutionDetailPage({
         </div>
       </section>
           {(slug === 'starlink' || slug === 'networking') && <DualWanFailoverDiagram />}
+          {slug === 'cctv' && <CctvSizingCalculator />}
+          {(slug === 'wifi' || slug === 'radio') && <WirelessCoverageCalculator mode={slug} />}
 
       {/* Print-only executive contact footer */}
       <div
