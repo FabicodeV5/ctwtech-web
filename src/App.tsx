@@ -9,6 +9,7 @@ import {
 import { applyPageSeoMetadata } from './utils/seoMetadata';
 import type { Locale } from './i18n/translations';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
+import { FrameGuard } from './components/FrameGuard';
 import { Navbar } from './components/Navbar';
 import { HeroScrollStage } from './components/HeroScrollStage';
 import { SolutionsShowcase } from './components/SolutionsShowcase';
@@ -141,6 +142,7 @@ export function App() {
   };
 
   return (
+    <FrameGuard>
     <LocaleProvider>
       <div className="relative min-h-screen bg-white text-[#0F172A]">
         <SkipToContentLink />
@@ -178,6 +180,7 @@ export function App() {
         />
       </div>
     </LocaleProvider>
+    </FrameGuard>
   );
 }
 

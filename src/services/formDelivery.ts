@@ -11,6 +11,9 @@ export const OFFICIAL_CONTACTS = {
 } as const;
 
 export const FORM_COOLDOWN_MS = 15_000;
+export const MAX_FIELD_LENGTH = 240;
+export const MAX_MESSAGE_LENGTH = 2000;
+export const MAX_URL_MESSAGE_LENGTH = 1200;
 
 export type DeliveryMode = 'webhook' | 'manual' | 'blocked';
 export type BlockedReason = 'honeypot' | 'empty' | 'cooldown';
@@ -31,18 +34,67 @@ export interface DeliveryOptions {
 }
 
 const METADATA_KEYS = new Set(['locale', 'solution', 'category', 'channel', 'subject']);
+const LONG_TEXT_KEYS = new Set(['message', 'details', 'brief']);
+const COOLDOWN_STORAGE_PREFIX = 'ctwt_form_cd_';
 const lastDeliveryTimestamps = new Map<string, number>();
+
+// Strips ASCII control chars (preserving \n and \t) and Unicode BiDi spoofing overrides/isolates
+const UNSAFE_CHARS_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+export function sanitizeTextValue(raw: string, maxLength = MAX_FIELD_LENGTH): string {
+  return raw.replace(UNSAFE_CHARS_RE, '').trim().slice(0, maxLength);
+}
+
+function readPersistedCooldown(scope: string): number | undefined {
+  try {
+    if (typeof window === 'undefined' || !window.sessionStorage) return undefined;
+    const raw = window.sessionStorage.getItem(`${COOLDOWN_STORAGE_PREFIX}${scope}`);
+    if (!raw) return undefined;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function writePersistedCooldown(scope: string, timestamp: number): void {
+  try {
+    if (typeof window === 'undefined' || !window.sessionStorage) return;
+    window.sessionStorage.setItem(`${COOLDOWN_STORAGE_PREFIX}${scope}`, String(timestamp));
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+}
+
+export function clearInMemoryCooldownsOnly(): void {
+  lastDeliveryTimestamps.clear();
+}
 
 export function resetFormDeliveryCooldowns(): void {
   lastDeliveryTimestamps.clear();
+  try {
+    if (typeof window === 'undefined' || !window.sessionStorage) return;
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const key = window.sessionStorage.key(i);
+      if (key && key.startsWith(COOLDOWN_STORAGE_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      window.sessionStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export function getRemainingCooldownMs(scope = 'contact', cooldownMs = FORM_COOLDOWN_MS): number {
   if (cooldownMs <= 0) return 0;
-  const last = lastDeliveryTimestamps.get(scope);
+  const last = lastDeliveryTimestamps.get(scope) ?? readPersistedCooldown(scope);
   if (last === undefined) return 0;
   const elapsed = Date.now() - last;
-  return elapsed >= cooldownMs ? 0 : cooldownMs - elapsed;
+  return elapsed >= cooldownMs ? 0 : Math.max(0, cooldownMs - elapsed);
 }
 
 export function sanitizeFormPayload(
@@ -50,7 +102,12 @@ export function sanitizeFormPayload(
 ): Record<string, string | boolean> {
   const sanitized: Record<string, string | boolean> = {};
   for (const [key, value] of Object.entries(payload)) {
-    sanitized[key] = typeof value === 'string' ? value.trim() : value;
+    if (typeof value === 'string') {
+      const limit = LONG_TEXT_KEYS.has(key) ? MAX_MESSAGE_LENGTH : MAX_FIELD_LENGTH;
+      sanitized[key] = sanitizeTextValue(value, limit);
+    } else {
+      sanitized[key] = value;
+    }
   }
   return sanitized;
 }
@@ -89,6 +146,21 @@ function generateReferenceId(): string {
   return `CTWT-${String(Date.now()).slice(-6)}`;
 }
 
+function isDisallowedWebhookHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host === 'localhost' ||
+    host === '0.0.0.0' ||
+    host === '[::1]' ||
+    host === '::1' ||
+    host.endsWith('.local') ||
+    /^127\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host)
+  );
+}
+
 function assertHttpsEndpoint(rawUrl: string): string {
   let parsed: URL;
   try {
@@ -99,15 +171,31 @@ function assertHttpsEndpoint(rawUrl: string): string {
   if (parsed.protocol !== 'https:') {
     throw new Error('Webhook endpoint must use HTTPS');
   }
+  if (parsed.username || parsed.password) {
+    throw new Error('Webhook endpoint must not contain embedded credentials');
+  }
+  if (isDisallowedWebhookHost(parsed.hostname)) {
+    throw new Error('Webhook endpoint cannot target local or private hosts');
+  }
   return parsed.toString();
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${OFFICIAL_CONTACTS.whatsappDigits}?text=${encodeURIComponent(message.trim())}`;
+  const safeMessage = sanitizeTextValue(message, MAX_URL_MESSAGE_LENGTH);
+  return `https://wa.me/${OFFICIAL_CONTACTS.whatsappDigits}?text=${encodeURIComponent(safeMessage)}`;
 }
 
 export function buildMailtoUrl(subject: string, body: string): string {
-  return `mailto:${OFFICIAL_CONTACTS.email}?subject=${encodeURIComponent(subject.trim())}&body=${encodeURIComponent(body.trim())}`;
+  const safeSubject = sanitizeTextValue(subject, MAX_FIELD_LENGTH);
+  const safeBody = sanitizeTextValue(body, MAX_URL_MESSAGE_LENGTH);
+  return `mailto:${OFFICIAL_CONTACTS.email}?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(safeBody)}`;
+}
+
+function recordCooldown(scope: string, cooldownMs: number): void {
+  if (cooldownMs <= 0) return;
+  const now = Date.now();
+  lastDeliveryTimestamps.set(scope, now);
+  writePersistedCooldown(scope, now);
 }
 
 export async function deliverFormPayload(
@@ -143,9 +231,7 @@ export async function deliverFormPayload(
 
   const rawEndpoint = (options.overrideEndpoint ?? envEndpoint ?? '').trim();
   if (!rawEndpoint) {
-    if (cooldownMs > 0) {
-      lastDeliveryTimestamps.set(scope, Date.now());
-    }
+    recordCooldown(scope, cooldownMs);
     return { deliveredVia: 'manual', referenceId: null };
   }
 
@@ -171,9 +257,7 @@ export async function deliverFormPayload(
       throw new Error(`Form delivery failed with status ${response.status}`);
     }
 
-    if (cooldownMs > 0) {
-      lastDeliveryTimestamps.set(scope, Date.now());
-    }
+    recordCooldown(scope, cooldownMs);
     return { deliveredVia: 'webhook', referenceId };
   } finally {
     clearTimeout(timeout);
