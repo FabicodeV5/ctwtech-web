@@ -20,19 +20,19 @@ interface HubLocation {
 const HUB_LOCATIONS: Record<HubKey, HubLocation> = {
   hq: {
     key: 'hq',
-    lat: 6.7985,
-    lng: -58.148,
-    coordsLabel: '6.7985° N, 58.1480° W',
+    lat: 6.8021,
+    lng: -58.1388,
+    coordsLabel: '6.8021° N, 58.1388° W',
     mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Lot+4+Mandela+Avenue+Georgetown+Guyana',
+      'https://www.google.com/maps/search/?api=1&query=6.8021,-58.1388',
     phone: OFFICIAL_CONTACTS.hqPhone,
     address: OFFICIAL_CONTACTS.hqAddress,
   },
   mall: {
     key: 'mall',
-    lat: 6.7585,
-    lng: -58.1755,
-    coordsLabel: '6.7585° N, 58.1755° W',
+    lat: 6.7600,
+    lng: -58.1764,
+    coordsLabel: '6.7600° N, 58.1764° W',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Amazonia+Mall+Providence+East+Bank+Demerara+Guyana',
     phone: OFFICIAL_CONTACTS.mallPhone,
@@ -430,20 +430,18 @@ export function GuyanaCoverageMap() {
                   top: `${pos.y}px`,
                   transform: 'translate(-50%, -50%)',
                 }}
-                className="pointer-events-auto group flex cursor-pointer items-center gap-1.5"
+                className="pointer-events-auto group relative flex h-5 w-5 cursor-pointer items-center justify-center"
               >
-                <span className="relative flex h-5 w-5 items-center justify-center">
-                  {isSelected && (
-                    <span className="absolute inline-flex h-8 w-8 rounded-full bg-[#18D2D9]/30 ring-1 ring-[#18D2D9]/70" />
-                  )}
-                  <span
-                    className={`relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-[#030D22] shadow-md transition-transform group-hover:scale-110 ${
-                      isSelected ? 'bg-[#18D2D9]' : 'bg-white'
-                    }`}
-                  />
-                </span>
+                {isSelected && (
+                  <span className="pointer-events-none absolute inline-flex h-8 w-8 rounded-full bg-[#18D2D9]/30 ring-1 ring-[#18D2D9]/70" />
+                )}
                 <span
-                  className={`whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold shadow-md transition-colors ${
+                  className={`relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-[#030D22] shadow-md transition-transform group-hover:scale-110 ${
+                    isSelected ? 'bg-[#18D2D9]' : 'bg-white'
+                  }`}
+                />
+                <span
+                  className={`pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold shadow-md transition-colors ${
                     isSelected
                       ? 'border-[#18D2D9] bg-[#030D22]/95 text-[#18D2D9]'
                       : 'border-white/25 bg-[#030D22]/90 text-white group-hover:border-[#18D2D9]/60'
