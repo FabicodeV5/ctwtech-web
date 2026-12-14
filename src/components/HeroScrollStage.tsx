@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import type { SolutionSlug } from '../data/solutionRoutes';
+import { getSolutionRouteHref, type SolutionSlug } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import { getHeroVideoPreload } from '../motion/mediaPreload';
 import { createDemandRafController, isReducedMotionPreferred, type DemandRafController } from '../motion/heroRafLoop';
@@ -118,7 +118,6 @@ export function HeroScrollStage({
   posterSrc = HERO_SCROLL_POSTER_SRC,
   onSelectSolution,
 }: HeroScrollStageProps) {
-  void onSelectSolution;
   const { t } = useLocale();
   const trackRef = useRef<SectionElementOrNull>(null);
   const videoRef = useRef<VideoElementOrNull>(null);
@@ -402,6 +401,11 @@ export function HeroScrollStage({
     const scrollableDistance = Math.max(1, track.offsetHeight - window.innerHeight);
     const ratio = getStageAnchorProgress(targetStage);
 
+    if (track.offsetHeight <= window.innerHeight) {
+      controllerRef.current?.setTarget(ratio);
+      setActiveStage(targetStage);
+    }
+
     window.scrollTo({
       top: trackTop + scrollableDistance * ratio,
       behavior: isReducedMotionPreferred() ? 'auto' : 'smooth',
@@ -519,8 +523,30 @@ export function HeroScrollStage({
               </div>
             )}
 
-            {!activeSolution && (
-              <div className="mt-4 flex flex-col items-stretch gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8">
+            {activeSolution ? (
+              <div className="mt-3.5 sm:mt-4">
+                <a
+                  href={getSolutionRouteHref(activeSolution.key)}
+                  data-hero-stage-link={activeSolution.key}
+                  onClick={(e) => {
+                    if (onSelectSolution) {
+                      e.preventDefault();
+                      onSelectSolution(activeSolution.key);
+                    }
+                  }}
+                  className="group inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-[#18D2D9] drop-shadow-[0_1px_6px_rgba(3,13,34,0.65)] transition-colors hover:text-white sm:text-sm"
+                >
+                  <span className="underline decoration-[#18D2D9]/45 underline-offset-4 transition-colors group-hover:decoration-white">
+                    {activeSolution.ctaLabel}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+            ) : (
+              <div
+                data-hero-overview-ctas="true"
+                className="mt-4 flex flex-col items-stretch gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:mt-8"
+              >
                 <a
                   href="#solutions"
                   className="ctwt-pressable inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm bg-white px-5 py-2.5 text-sm font-semibold text-[#030D22] hover:bg-slate-100 sm:px-6 sm:py-3.5"
@@ -542,7 +568,7 @@ export function HeroScrollStage({
 
         <div className="relative z-10 shrink-0 border-t border-white/15 bg-[#030D22]/90 backdrop-blur-xs lg:absolute lg:inset-x-0 lg:bottom-0">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-2 sm:px-5 lg:px-8">
-            <div ref={railScrollRef} className="ctwt-no-scrollbar flex w-full flex-nowrap items-center overflow-x-auto lg:w-auto lg:flex-wrap lg:overflow-visible">
+            <div ref={railScrollRef} className="ctwt-no-scrollbar ctwt-rail-fade-mobile flex w-full flex-nowrap items-center overflow-x-auto pr-4 lg:w-auto lg:flex-wrap lg:overflow-visible lg:pr-0">
               {t.nav.solutionItems.map((item) => {
                 const isCurrent = activeStage === item.key;
                 const tabClass = isCurrent
