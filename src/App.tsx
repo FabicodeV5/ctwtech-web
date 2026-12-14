@@ -3,6 +3,7 @@ import { getPromotionsRouteHref, isPromotionsRouteActive } from './utils/promoti
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   getSolutionRouteHref,
+  isSolutionSlug,
   parseSolutionSlugFromLocation,
   type SolutionSlug,
 } from './data/solutionRoutes';
@@ -18,7 +19,7 @@ import { CompanyAndContact, type ContactPrefillPayload } from './components/Comp
 import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { SolutionDetailSkeleton } from './components/Skeleton';
-import { scrollToSectionByHash, scrollToTop } from './utils/navigation';
+import { normalizeHomeSectionHash, scrollToSectionByHash, scrollToTop } from './utils/navigation';
 
 const SolutionDetailPage = lazy(() =>
   import('./components/SolutionDetailPage').then((module) => ({
@@ -89,6 +90,7 @@ export function App() {
   };
 
   const navigateToSolution = (slug: SolutionSlug) => {
+    if (!isSolutionSlug(slug)) return;
     const targetHash = getSolutionRouteHref(slug);
     if (window.location.hash !== targetHash) {
       window.history.pushState({ solution: slug }, '', targetHash);
@@ -128,14 +130,15 @@ export function App() {
     if (window.location.search) {
       window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '#home'));
     }
-    if (window.location.hash !== sectionHash) {
-      window.history.pushState({ section: sectionHash }, '', sectionHash);
+    const safeHash = normalizeHomeSectionHash(sectionHash);
+    if (window.location.hash !== safeHash) {
+      window.history.pushState({ section: safeHash }, '', safeHash);
     }
     setPromotionsActive(false);
     setActiveSolution(null);
     requestAnimationFrame(() => {
-      scrollToSectionByHash(sectionHash);
-      if (sectionHash === '#home') {
+      scrollToSectionByHash(safeHash);
+      if (safeHash === '#home') {
         mainRef.current?.focus({ preventScroll: true });
       }
     });

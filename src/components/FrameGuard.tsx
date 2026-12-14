@@ -13,6 +13,21 @@ export function isEmbeddedInFrame(
   }
 }
 
+export function buildSafeTopUrl(
+  loc: Pick<Location, 'protocol' | 'origin' | 'pathname'> | undefined = typeof window !== 'undefined'
+    ? window.location
+    : undefined
+): string {
+  if (!loc || (loc.protocol !== 'https:' && loc.protocol !== 'http:')) {
+    return 'https://www.ctwtech.com/';
+  }
+  if (!loc.origin || loc.origin === 'null') {
+    return 'https://www.ctwtech.com/';
+  }
+  const cleanPath = loc.pathname.startsWith('/') ? loc.pathname : '/';
+  return `${loc.origin}${cleanPath}`;
+}
+
 interface FrameGuardProps {
   children: ReactNode;
   isFramedOverride?: boolean;
@@ -25,10 +40,7 @@ export function FrameGuard({ children, isFramedOverride }: FrameGuardProps) {
     return <>{children}</>;
   }
 
-  const safeTopUrl =
-    typeof window !== 'undefined' && /^https?:/i.test(window.location.href)
-      ? window.location.href
-      : 'https://www.ctwtech.com/';
+  const safeTopUrl = buildSafeTopUrl();
 
   return (
     <div

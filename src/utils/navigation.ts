@@ -1,5 +1,17 @@
 import { isReducedMotionPreferred } from '../motion/heroRafLoop';
 
+export const ALLOWED_SECTION_IDS = new Set<string>([
+  'solutions',
+  'specialized-systems',
+  'catalogue',
+  'company',
+  'contact',
+  'speak-up',
+  'promotion-quote',
+  'comparison-matrix',
+  'main-content',
+]);
+
 export function resolveSectionIdFromHash(hash: string): string | null {
   const trimmed = hash.trim();
   if (!trimmed.startsWith('#') || trimmed.startsWith('#/')) {
@@ -9,11 +21,18 @@ export function resolveSectionIdFromHash(hash: string): string | null {
   if (!rawId || rawId === 'home') {
     return null;
   }
+  let decoded: string;
   try {
-    return decodeURIComponent(rawId);
+    decoded = decodeURIComponent(rawId);
   } catch {
-    return rawId;
+    return null;
   }
+  return ALLOWED_SECTION_IDS.has(decoded) ? decoded : null;
+}
+
+export function normalizeHomeSectionHash(hash: string): string {
+  const validId = resolveSectionIdFromHash(hash);
+  return validId ? `#${validId}` : '#home';
 }
 
 export function getScrollBehavior(): ScrollBehavior {

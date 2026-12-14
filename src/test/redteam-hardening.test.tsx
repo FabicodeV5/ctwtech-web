@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { FrameGuard, isEmbeddedInFrame } from '../components/FrameGuard';
+import { FrameGuard, buildSafeTopUrl, isEmbeddedInFrame } from '../components/FrameGuard';
+import { normalizeHomeSectionHash, resolveSectionIdFromHash } from '../utils/navigation';
+import { isPromotionsRouteActive } from '../utils/promotionsRoute';
 import {
   MAX_FIELD_LENGTH,
   MAX_MESSAGE_LENGTH,
@@ -109,5 +111,45 @@ describe('Blue Team Hardening: Anti-Clickjacking FrameGuard, Zero-Script Profile
     });
     expect(afterReload.deliveredVia).toBe('blocked');
     expect(afterReload.blockedReason).toBe('cooldown');
+  });
+
+  it('enforces strict allowlists for section hashes, promotions query param, and clean FrameGuard top URLs', () => {
+    expect(resolveSectionIdFromHash('#contact')).toBe('contact');
+    expect(resolveSectionIdFromHash('#speak-up')).toBe('speak-up');
+    expect(resolveSectionIdFromHash('#home')).toBeNull();
+    expect(resolveSectionIdFromHash('#unknown-section')).toBeNull();
+    expect(resolveSectionIdFromHash('#/solutions/starlink')).toBeNull();
+    expect(resolveSectionIdFromHash('#%E0%A4%A')).toBeNull();
+    expect(normalizeHomeSectionHash('#unknown-section')).toBe('#home');
+    expect(normalizeHomeSectionHash('#company')).toBe('#company');
+
+    expect(isPromotionsRouteActive('?promotions=1')).toBe(true);
+    expect(isPromotionsRouteActive('?promotions=true')).toBe(true);
+    expect(isPromotionsRouteActive('?promotions=0')).toBe(false);
+    expect(isPromotionsRouteActive('?promotions=false')).toBe(false);
+    expect(isPromotionsRouteActive('?promotions=')).toBe(false);
+    expect(isPromotionsRouteActive('?promotions=other')).toBe(false);
+
+    expect(
+      buildSafeTopUrl({
+        protocol: 'https:',
+        origin: 'https://fabicodev5.github.io',
+        pathname: '/ctwtech-web/',
+      })
+    ).toBe('https://fabicodev5.github.io/ctwtech-web/');
+    expect(
+      buildSafeTopUrl({
+        protocol: 'https:',
+        origin: 'null',
+        pathname: '/ctwtech-web/',
+      })
+    ).toBe('https://www.ctwtech.com/');
+    expect(
+      buildSafeTopUrl({
+        protocol: 'about:',
+        origin: 'null',
+        pathname: 'blank',
+      })
+    ).toBe('https://www.ctwtech.com/');
   });
 });
