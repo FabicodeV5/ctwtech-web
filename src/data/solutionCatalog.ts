@@ -83,7 +83,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Starlink Standard Kit (Gen 3)',
         tagline: 'Fixed residential, executive office & branch WAN failover',
         idealFor: 'Homes, corporate branches & retail backup links',
-        imageSrc: withBaseUrl('/media/starlink/standard-gen3.jpg'),
+        imageSrc: withBaseUrl('/media/starlink/standard-gen3.webp'),
         visualCode: 'STD-GEN3',
         highlights: ['Tri-Band Wi-Fi 6 Router', 'Dual Latching Gigabit LAN', 'IP67 Type 4 Weatherproof'],
         specs: [
@@ -102,7 +102,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Starlink Mini Kit',
         tagline: 'Ultra-portable DC-powered field & emergency rapid-response kit',
         idealFor: 'Field engineers, interior expeditions & emergency go-bags',
-        imageSrc: withBaseUrl('/media/starlink/mini.jpg'),
+        imageSrc: withBaseUrl('/media/starlink/mini.webp'),
         visualCode: 'MINI-DC',
         highlights: ['1.1 kg Backpack Form Factor', '25–40 W Direct DC Input', 'Integrated Wi-Fi Router'],
         specs: [
@@ -121,7 +121,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Starlink Performance Kit (Gen 3)',
         tagline: 'Industrial gigabit-ready terminal with AC/DC rack power supply',
         idealFor: 'Mining operations, oil & gas camps, telco towers & heavy enterprise',
-        imageSrc: withBaseUrl('/media/starlink/performance-gen3.jpg'),
+        imageSrc: withBaseUrl('/media/starlink/performance-gen3.webp'),
         visualCode: 'PERF-GEN3',
         highlights: ['400–475 Mbps Gigabit-Ready', 'IP69K Pressure-Washable', 'AC + 12–56V DC Battery Backup'],
         specs: [
@@ -140,7 +140,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Starlink Flat High Performance In-Motion',
         tagline: 'Permanent wedge-mounted maritime, offshore & commercial fleet array',
         idealFor: 'Offshore supply vessels, river barges, mobile command trucks & aviation ground fleets',
-        imageSrc: withBaseUrl('/media/starlink/flat-maritime.jpg'),
+        imageSrc: withBaseUrl('/media/starlink/flat-maritime.webp'),
         visualCode: 'MAR-FLEET',
         highlights: ['140° Pitch/Roll Lock', 'Multi-Constellation GNSS', 'Corrosion-Resistant Wedge Mount'],
         specs: [
@@ -736,7 +736,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Executive Color-Touch IP Desk Console',
         tagline: 'Flagship HD touch-display VoIP telephone with BLF speed-dial keys',
         idealFor: 'C-suite executives, receptionists & legal/financial desks',
-        imageSrc: withBaseUrl('/media/solutions/pbx.jpg'),
+        imageSrc: withBaseUrl('/media/solutions/pbx.webp'),
         visualCode: 'VOIP-EXEC',
         highlights: ['7" Color Touch Display', 'Dual Gigabit PoE Pass-Through', 'Built-in Wi-Fi & Bluetooth'],
         specs: [
@@ -827,7 +827,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Tri-Band Wi-Fi 6 / Wi-Fi 7 Ceiling Access Point',
         tagline: 'Low-profile corporate ceiling array with 2.5G PoE+ uplink',
         idealFor: 'Offices, hotels, conference centers, schools & clinics',
-        imageSrc: withBaseUrl('/media/solutions/wifi.jpg'),
+        imageSrc: withBaseUrl('/media/solutions/wifi.webp'),
         visualCode: 'AP-WIFI7',
         highlights: ['2.4 / 5 / 6 GHz Tri-Band', '2.5 GbE PoE+ Uplink', '8× Multiple VLAN SSIDs'],
         specs: [
@@ -918,7 +918,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Touchless AI Facial & Fingerprint Clock-In Terminal',
         tagline: 'Walk-by dual-camera liveness attendance display for lobbies & offices',
         idealFor: 'Corporate lobbies, clinics, supermarkets, banks & ministries',
-        imageSrc: withBaseUrl('/media/solutions/time-attendance.jpg'),
+        imageSrc: withBaseUrl('/media/solutions/time-attendance.webp'),
         visualCode: 'TA-FACE-PRO',
         highlights: ['Walk-By 0.2s Face Clock-In', 'Optical/Capacitive Fingerprint', '4-Hour Internal UPS Battery'],
         specs: [
@@ -1009,7 +1009,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Rugged Digital DMR VHF / UHF Portable Handset',
         tagline: 'IP68 waterproof push-to-talk handheld with AI noise suppression',
         idealFor: 'Security guards, warehouse crews, hotel ops & field technicians',
-        imageSrc: withBaseUrl('/media/solutions/radio.jpg'),
+        imageSrc: withBaseUrl('/media/solutions/radio.webp'),
         visualCode: 'PTT-DMR68',
         highlights: ['IP68 Waterproof & MIL-STD-810H', '22+ Hour Li-Ion Shift Battery', 'Digital + Analog Dual Mode'],
         specs: [

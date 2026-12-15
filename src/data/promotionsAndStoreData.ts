@@ -9,7 +9,8 @@ export type StoreUtmCampaign =
   | 'home_catalogue_qr'
   | 'promotions_hero'
   | 'promotions_card'
-  | 'footer_brand';
+  | 'footer_brand'
+  | 'company_profile_doc';
 
 export function buildOnlineStoreUrl(campaign: StoreUtmCampaign, content?: string): string {
   const url = new URL(ONLINE_STORE_URL);
