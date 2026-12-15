@@ -446,14 +446,26 @@ export function resolvePromotionBundleVisual(bundleId: string): PromotionBundleV
       return {
         slug: 'starlink',
         visualCode: 'STD-GEN3',
-        imageSrc: withBaseUrl('/media/starlink/standard-gen3.webp'),
+        imageSrc: withBaseUrl('/media/heroes/starlink.webp'),
       };
     case 'promo-cctv':
-      return { slug: 'cctv', visualCode: 'IPC-4K-AI' };
+      return {
+        slug: 'cctv',
+        visualCode: 'IPC-4K-AI',
+        imageSrc: withBaseUrl('/media/heroes/cctv.webp'),
+      };
     case 'promo-climate':
-      return { slug: 'air-conditioning', visualCode: 'INV-SPLIT' };
+      return {
+        slug: 'air-conditioning',
+        visualCode: 'INV-SPLIT',
+        imageSrc: withBaseUrl('/media/heroes/air-conditioning.webp'),
+      };
     default:
-      return { slug: 'networking', visualCode: 'SDWAN-NGFW' };
+      return {
+        slug: 'networking',
+        visualCode: 'SDWAN-NGFW',
+        imageSrc: withBaseUrl('/media/heroes/networking.webp'),
+      };
   }
 }
 

@@ -99,7 +99,9 @@ describe('Ticket T3: 36 Bespoke EngineeringBlueprints & Deep promotionsPageCopy 
     const cctvCodes = Array.from(
       cctvContainer.querySelectorAll('svg[data-engineering-blueprint]')
     ).map((el) => el.getAttribute('data-engineering-blueprint'));
-    expect(cctvCodes).toEqual(['IPC-4K-AI', 'PTZ-32X-IR', 'ANPR-GATE', 'NVR-RAID64']);
+    const heroImg = cctvContainer.querySelector<HTMLImageElement>('[data-solution-hero-media="cctv"] img');
+    expect(heroImg?.getAttribute('src')).toContain('/media/heroes/cctv.webp');
+    expect(cctvCodes).toEqual(['PTZ-32X-IR', 'ANPR-GATE', 'NVR-RAID64']);
     unmountCctv();
 
     const { container: promoContainer } = render(

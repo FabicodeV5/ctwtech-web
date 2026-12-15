@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import type { SolutionSlug } from '../data/solutionRoutes';
+import { withBaseUrl } from '../utils/assetUrl';
 
 const DEFAULT_CODE_BY_SLUG: Record<SolutionSlug, string> = {
   starlink: 'STD-GEN3',
@@ -18,6 +19,10 @@ const DEFAULT_CODE_BY_SLUG: Record<SolutionSlug, string> = {
 
 export function getDefaultVisualCodeForSlug(slug: SolutionSlug): string {
   return DEFAULT_CODE_BY_SLUG[slug];
+}
+
+export function getSolutionHeroImageSrc(slug: SolutionSlug): string {
+  return withBaseUrl(`/media/heroes/${slug}.webp`);
 }
 
 function renderMotif(code: string): ReactNode {

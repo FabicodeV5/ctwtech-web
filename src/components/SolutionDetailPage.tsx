@@ -24,7 +24,7 @@ import { CctvSizingCalculator } from './CctvSizingCalculator';
 import { DualWanFailoverDiagram } from './DualWanFailoverDiagram';
 import { WirelessCoverageCalculator } from './WirelessCoverageCalculator';
 import { SkeletonImage } from './Skeleton';
-import { EngineeringBlueprint } from './EngineeringBlueprint';
+import { EngineeringBlueprint, getSolutionHeroImageSrc } from './EngineeringBlueprint';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -175,7 +175,22 @@ export function SolutionDetailPage({
       <section className="ctwt-hero-backdrop relative overflow-hidden py-16 text-white lg:py-24">
         <div
           aria-hidden="true"
-          className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-25"
+          data-solution-hero-media={slug}
+          className="pointer-events-none absolute inset-0 print:hidden"
+        >
+          <img
+            src={getSolutionHeroImageSrc(slug)}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="h-full w-full object-cover object-center opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22] via-[#030D22]/85 to-[#030D22]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22] via-transparent to-[#030D22]/55" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-20"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 lg:px-8">

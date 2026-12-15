@@ -21,8 +21,13 @@ const PRIMARY_KEYS: SolutionStageKey[] = [
   'access-control',
 ];
 
-const PRIMARY_PHOTO_BY_KEY: Partial<Record<SolutionStageKey, string>> = {
-  starlink: withBaseUrl('/media/starlink/standard-gen3.webp'),
+const PRIMARY_PHOTO_BY_KEY: Record<SolutionStageKey, string> = {
+  starlink: withBaseUrl('/media/heroes/starlink.webp'),
+  cctv: withBaseUrl('/media/heroes/cctv.webp'),
+  networking: withBaseUrl('/media/heroes/networking.webp'),
+  'air-conditioning': withBaseUrl('/media/heroes/air-conditioning.webp'),
+  'automatic-doors': withBaseUrl('/media/heroes/automatic-doors.webp'),
+  'access-control': withBaseUrl('/media/heroes/access-control.webp'),
 };
 
 interface SolutionsShowcaseProps {

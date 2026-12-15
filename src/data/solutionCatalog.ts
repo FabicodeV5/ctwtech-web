@@ -208,6 +208,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: '4K AI Color-Night Dome & Bullet Series',
         tagline: 'Perimeter & indoor fixed ultra-high-definition smart optics',
         idealFor: 'Storefronts, office perimeters, warehouses & residential compounds',
+        imageSrc: withBaseUrl('/media/heroes/cctv.webp'),
         visualCode: 'IPC-4K-AI',
         highlights: ['8MP 1/1.8" CMOS Sensor', 'F1.0 Aperture Color Night', 'IP67 + IK10 Vandal Housing'],
         specs: [
@@ -362,6 +363,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Server Room Rack & Smart UPS Conditioning',
         tagline: '42U/22U thermal cabinets with pure-sinewave online power backup',
         idealFor: 'Data closets, telecom rooms & branch MDF/IDF enclosures',
+        imageSrc: withBaseUrl('/media/heroes/networking.webp'),
         visualCode: 'RACK-UPS',
         highlights: ['19" Perforated Security Racks', 'Online Double-Conversion UPS', ' neat Vertical Cable Managers'],
         specs: [
@@ -452,6 +454,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Commercial VRF / VRV Multi-Zone Central Plant',
         tagline: 'Modular multi-story climate control with individual zone metering',
         idealFor: 'Hotels, corporate towers, hospitals & multi-tenant complexes',
+        imageSrc: withBaseUrl('/media/heroes/air-conditioning.webp'),
         visualCode: 'VRF-PRO',
         highlights: ['Up to 64 Indoor Units per System', 'Long Piping Runs (150m+)', 'Centralized BMS Touch Panel'],
         specs: [
@@ -528,6 +531,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Heavy-Duty Bi-Parting Sliding Glass Operator',
         tagline: 'Flagship touchless commercial storefront & lobby entrance',
         idealFor: 'Supermarkets, banks, hotels, clinics & corporate headquarters',
+        imageSrc: withBaseUrl('/media/heroes/automatic-doors.webp'),
         visualCode: 'SLIDE-HD2',
         highlights: ['2× 150 kg Leaf Capacity', 'Brushless 24V DC Motor', '5-Mode Digital Selector'],
         specs: [
@@ -674,6 +678,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Flap Barrier & Full-Height Optical Turnstiles',
         tagline: 'High-throughput lobby & industrial plant pedestrian lane control',
         idealFor: 'Corporate towers, ports, factories & government ministries',
+        imageSrc: withBaseUrl('/media/heroes/access-control.webp'),
         visualCode: 'GATE-TURN',
         highlights: ['35–45 Passages / Minute', 'SUS304 Brushed Stainless', 'Anti-Tailgating IR Matrix'],
         specs: [

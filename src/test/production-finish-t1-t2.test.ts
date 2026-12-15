@@ -55,11 +55,15 @@ describe('Tickets T1 & T2: Render A+ Blueprint, WebP Media Optimization, Canonic
   it('T2: serves optimized <350KB WebP images across catalog and translations with zero raw .jpg or public/media/README.md', () => {
     expect(existsSync(resolve(root, 'public/media/README.md'))).toBe(false);
 
-    for (const dir of ['public/media/solutions', 'public/media/starlink']) {
+    for (const [dir, expectedCount] of [
+      ['public/media/solutions', 4],
+      ['public/media/starlink', 4],
+      ['public/media/heroes', 10],
+    ] as const) {
       const files = readdirSync(resolve(root, dir));
       expect(files.some((f) => f.endsWith('.jpg'))).toBe(false);
       const webps = files.filter((f) => f.endsWith('.webp'));
-      expect(webps.length).toBe(4);
+      expect(webps.length).toBe(expectedCount);
       for (const file of webps) {
         const sizeKb = statSync(resolve(root, dir, file)).size / 1024;
         expect(sizeKb).toBeGreaterThan(5);
