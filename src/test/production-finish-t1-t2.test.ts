@@ -59,7 +59,7 @@ describe('Tickets T1 & T2: Render A+ Blueprint, WebP Media Optimization, Canonic
       ['public/media/solutions', 4],
       ['public/media/starlink', 4],
       ['public/media/heroes', 10],
-      ['public/media/tiers', 20],
+      ['public/media/tiers', 23],
     ] as const) {
       const files = readdirSync(resolve(root, dir));
       expect(files.some((f) => f.endsWith('.jpg'))).toBe(false);
@@ -75,9 +75,8 @@ describe('Tickets T1 & T2: Render A+ Blueprint, WebP Media Optimization, Canonic
     for (const slug of ALL_SOLUTION_SLUGS) {
       const detail = getSolutionDetail('en', slug);
       for (const tier of detail.tiers) {
-        if (tier.imageSrc) {
-          expect(tier.imageSrc.endsWith('.webp')).toBe(true);
-        }
+        expect(tier.imageSrc, `Missing imageSrc on ${slug}/${tier.visualCode}`).toBeTruthy();
+        expect(tier.imageSrc!.endsWith('.webp')).toBe(true);
       }
     }
 

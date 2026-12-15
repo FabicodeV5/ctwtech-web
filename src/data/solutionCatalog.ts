@@ -972,6 +972,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Centralized Workforce & Payroll Rules Platform',
         tagline: 'Browser-based multi-branch roster, leave, overtime & payroll engine',
         idealFor: 'HR & Finance teams managing 15 to 5,000+ employees across locations',
+        imageSrc: withBaseUrl('/media/tiers/ta-suite.webp'),
         visualCode: 'TA-SUITE',
         highlights: ['Night & Split-Shift Logic', 'Employee Self-Service Portal', 'Excel / CSV / Payroll API'],
         specs: [
@@ -1049,6 +1050,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'High-Power 45W / 50W Vehicle & Base Transceiver',
         tagline: 'Dash-mounted fleet & control-room radio with GPS telemetry',
         idealFor: 'Mining trucks, security patrol vehicles, ambulances & marine vessels',
+        imageSrc: withBaseUrl('/media/tiers/mob-50w.webp'),
         visualCode: 'MOB-50W',
         highlights: ['50 W VHF / 45 W UHF Output', 'Integrated GPS Fleet Tracking', 'Heavy-Duty Palm Microphone'],
         specs: [
@@ -1063,6 +1065,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: '100% Duty-Cycle Base Repeater & IP Multi-Site Link',
         tagline: 'Doubles channel capacity and bridges Georgetown HQ to interior camps over Starlink/IP',
         idealFor: 'Wide-area security companies, mines, ports & multi-site enterprises',
+        imageSrc: withBaseUrl('/media/tiers/rpt-ip100.webp'),
         visualCode: 'RPT-IP100',
         highlights: ['50 W 100% Continuous Duty', 'IP Site-Connect Over Starlink', '2 Simultaneous Voice Channels'],
         specs: [
