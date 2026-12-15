@@ -16,6 +16,14 @@ interface FormDeliveryState {
 
 
 
+const CONFIDENTIAL_OPTION_LABEL: Record<string, string> = {
+  en: 'Confidential Report / Speak Up',
+  fr: 'Signalement Confidentiel / Speak Up',
+  es: 'Reporte Confidencial / Speak Up',
+  pt: 'Relato Confidencial / Speak Up',
+  zh: '保密反馈 / 合规举报',
+};
+
 const COOLDOWN_NOTICE: Record<string, string> = {
   en: 'Please wait 15 seconds before sending another request.',
   fr: 'Veuillez patienter 15 secondes avant un nouvel envoi.',
@@ -42,7 +50,7 @@ export function CompanyAndContact({ contactPrefill = null }: CompanyAndContactPr
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedSlug, setSelectedSlug] = useState<SolutionSlug>('starlink');
+  const [selectedSlug, setSelectedSlug] = useState<SolutionSlug | 'confidential'>('starlink');
   const [message, setMessage] = useState('');
   const [websiteTrap, setWebsiteTrap] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -53,7 +61,7 @@ export function CompanyAndContact({ contactPrefill = null }: CompanyAndContactPr
   const cleanEmail = email.trim();
   const cleanPhone = phone.trim();
   const cleanMessage = message.trim();
-  const summaryBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSolution: ${SOLUTION_NAV_LABELS[locale][selectedSlug]}\nDetails: ${cleanMessage}`;
+  const summaryBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${cleanPhone || 'N/A'}\nSolution: ${(selectedSlug === 'confidential' ? CONFIDENTIAL_OPTION_LABEL[locale] : SOLUTION_NAV_LABELS[locale][selectedSlug])}\nDetails: ${cleanMessage}`;
 
   useEffect(() => {
     if (!contactPrefill?.solution || !contactPrefill.nonce) return;
@@ -246,8 +254,9 @@ export function CompanyAndContact({ contactPrefill = null }: CompanyAndContactPr
                     </div>
                     <div>
                       <label htmlFor="ctwt-contact-solution" className="block text-xs font-semibold text-slate-700">{content.solutionSelectLabel}</label>
-                      <select id="ctwt-contact-solution" value={selectedSlug} onChange={(e) => setSelectedSlug(e.target.value as SolutionSlug)} className="mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-[#030D22] outline-none focus:border-[#0A2B6E]">
+                      <select id="ctwt-contact-solution" value={selectedSlug} onChange={(e) => setSelectedSlug(e.target.value as SolutionSlug | 'confidential')} className="mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-[#030D22] outline-none focus:border-[#0A2B6E]">
                         {solutions.map((sol) => (<option key={sol.slug} value={sol.slug}>{sol.label}</option>))}
+                  <option value="confidential">{CONFIDENTIAL_OPTION_LABEL[locale]}</option>
                       </select>
                     </div>
                   </div>

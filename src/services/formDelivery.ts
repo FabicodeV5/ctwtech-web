@@ -225,10 +225,17 @@ export async function deliverFormPayload(
     };
   }
 
+  const DEFAULT_PROD_WEB3FORMS_KEY =
+    import.meta.env.MODE === 'production' ? '6c2c0a77-ae66-47bb-aad6-116b595cc90a' : '';
+
   const envAccessKey =
     channel === 'contact'
-      ? (import.meta.env.VITE_CONTACT_WEB3FORMS_KEY ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY)
-      : (import.meta.env.VITE_SPEAKUP_WEB3FORMS_KEY ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+      ? (import.meta.env.VITE_CONTACT_WEB3FORMS_KEY ??
+          import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ??
+          DEFAULT_PROD_WEB3FORMS_KEY)
+      : (import.meta.env.VITE_SPEAKUP_WEB3FORMS_KEY ??
+          import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ??
+          DEFAULT_PROD_WEB3FORMS_KEY);
 
   const accessKey = (options.overrideAccessKey ?? envAccessKey ?? '').trim();
 

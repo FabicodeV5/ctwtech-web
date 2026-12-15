@@ -46,7 +46,7 @@ describe('Navbar IntersectionObserver Scroll-Spy and decoupled CompanySection', 
     expect(companySection?.textContent).toContain('Sistemas Críticos Diseñados para Operar sin Interrupciones');
   });
 
-  it('updates aria-current="page" across Home, Catalogue, Company, Contact, and Speak Up via IntersectionObserver', () => {
+  it('updates aria-current="page" across Home, Catalogue, Company, Contact via IntersectionObserver', () => {
     const { container, rerender } = render(
       <LocaleProvider>
         <div>
@@ -55,7 +55,6 @@ describe('Navbar IntersectionObserver Scroll-Spy and decoupled CompanySection', 
           <section id="catalogue" />
           <section id="company" />
           <section id="contact" />
-          <section id="speak-up" />
         </div>
       </LocaleProvider>
     );
@@ -99,7 +98,6 @@ describe('Navbar IntersectionObserver Scroll-Spy and decoupled CompanySection', 
           <section id="catalogue" />
           <section id="company" />
           <section id="contact" />
-          <section id="speak-up" />
         </div>
       </LocaleProvider>
     );

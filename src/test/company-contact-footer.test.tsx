@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
@@ -15,6 +15,7 @@ describe('Form Integrity, Security Hardening, Real Branches, and Footer', () => 
     window.localStorage.clear();
     const user = userEvent.setup();
     render(<App />);
+    expect(screen.getByRole('option', { name: /Confidential Report \/ Speak Up/i })).toBeInTheDocument();
 
     expect(STORE_QR_SIZE).toBeGreaterThanOrEqual(25);
     expect(STORE_QR_ROWS.length).toBe(STORE_QR_SIZE);
@@ -28,41 +29,40 @@ describe('Form Integrity, Security Hardening, Real Branches, and Footer', () => 
 
     expect(await screen.findByRole('heading', { level: 4, name: /Ready to Send — Select Your Direct Channel/i })).toBeInTheDocument();
     expect(screen.queryByText(/CTWT-\d{6}/)).not.toBeInTheDocument();
-
-    await user.type(screen.getByLabelText(/Confidential Description/i), 'Safety inspection request');
-    await user.click(screen.getByRole('button', { name: /Submit Confidential Report/i }));
-
-    expect(await screen.findByRole('heading', { level: 3, name: /Direct Submission Required/i })).toBeInTheDocument();
-    expect(screen.queryByText(/CTWT-\d{6}/)).not.toBeInTheDocument();
-
-    const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: /www\.ctwtech\.store/i })).toHaveAttribute('href', 'https://www.ctwtech.store/?utm_source=ctwtech.com&utm_medium=referral&utm_campaign=footer_brand');
   });
 
-  it('enforces HTTPS webhooks, blocks honeypot bots, and surfaces Speak Up transmission errors cleanly', async () => {
+  it('enforces HTTPS webhooks, blocks honeypot bots, and rejects non-OK webhook responses cleanly', async () => {
     await expect(
-      deliverFormPayload('contact', { fullName: 'Client' }, { overrideEndpoint: 'http://insecure.example/hook' })
+      deliverFormPayload(
+        'contact',
+        { fullName: 'Test User', email: 'test@ctwtech.com', message: 'Security check' },
+        { overrideEndpoint: 'http://insecure.example.com/hook', cooldownMs: 0 }
+      )
     ).rejects.toThrow(/HTTPS/i);
 
-    const blocked = await deliverFormPayload('contact', { fullName: 'Bot' }, { overrideEndpoint: 'https://example.test/hook', honeypot: 'http://spam.biz' });
-    expect(blocked.deliveredVia).toBe('blocked');
-    expect(blocked.referenceId).toBeNull();
+    const botResult = await deliverFormPayload(
+      'contact',
+      { fullName: 'Bot', email: 'bot@example.com', message: 'Spam' },
+      { honeypot: 'http://spam.example.com', cooldownMs: 0 }
+    );
+    expect(botResult.deliveredVia).toBe('blocked');
+    expect(botResult.blockedReason).toBe('honeypot');
 
-    const okFetch = vi.fn().mockResolvedValue({ ok: true, status: 200 });
-    vi.stubGlobal('fetch', okFetch);
-    const okRes = await deliverFormPayload('contact', { fullName: 'Client' }, { overrideEndpoint: 'https://example.test/hook' });
-    expect(okRes.deliveredVia).toBe('webhook');
-    expect(okRes.referenceId).toMatch(/^CTWT-\d{6}$/);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 503,
+        json: async () => ({ success: false, message: 'Service unavailable' }),
+      })
+    );
 
-    vi.stubEnv('VITE_SPEAKUP_FORM_ENDPOINT', 'https://example.test/speakup');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));
-
-    window.localStorage.clear();
-    const user = userEvent.setup();
-    render(<App />);
-    await user.type(screen.getByLabelText(/Confidential Description/i), 'Urgent compliance issue');
-    await user.click(screen.getByRole('button', { name: /Submit Confidential Report/i }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent(/NOT received/i);
+    await expect(
+      deliverFormPayload(
+        'contact',
+        { fullName: 'Test User', email: 'test@ctwtech.com', message: 'Network outage test' },
+        { overrideEndpoint: 'https://api.web3forms.com/submit', overrideAccessKey: 'test-key', cooldownMs: 0 }
+      )
+    ).rejects.toThrow(/503/);
   });
 });

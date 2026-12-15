@@ -65,7 +65,7 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
       })
     ).toBeInTheDocument();
     expect(screen.getAllByText('天线类型').length).toBeGreaterThan(0);
-    expect(within(primaryNav).getByRole('link', { name: '监督' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: '联系我们' })).toBeInTheDocument();
 
     // Switch to Spanish while on #/solutions/starlink
     await user.click(screen.getByRole('button', { name: 'ES' }));
@@ -83,7 +83,7 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
       })
     ).toBeInTheDocument();
     expect(screen.getAllByText('Tipo de Antena').length).toBeGreaterThan(0);
-    expect(within(primaryNav).getByRole('link', { name: 'Ética' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: 'Contacto' })).toBeInTheDocument();
   });
 
   it('navigates between dedicated solution detail pages and returns to the Home overview', async () => {

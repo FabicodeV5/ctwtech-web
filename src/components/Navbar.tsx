@@ -285,24 +285,6 @@ export function Navbar({
             <span>{t.nav.contact}</span>
             <span aria-hidden="true" className={getActiveBarClass(isSectionActive('contact'))} />
           </a>
-
-          <a
-            href="#speak-up"
-            aria-current={isSectionActive('speak-up') ? 'page' : undefined}
-            onClick={(e) => {
-              if ((activeSolution || promotionsActive) && onNavigateHome) {
-                e.preventDefault();
-                handleHomeLink('#speak-up');
-              }
-            }}
-            className={`group relative whitespace-nowrap rounded-sm border px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
-              isSectionActive('speak-up')
-                ? 'border-[#0A2B6E] bg-[#030D22] text-white'
-                : 'border-[#0A2B6E]/20 bg-[#0A2B6E]/5 text-[#0A2B6E] hover:border-[#0A2B6E] hover:bg-[#030D22] hover:text-white'
-            }`}
-          >
-            <span>{t.nav.speakUp}</span>
-          </a>
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
@@ -406,14 +388,6 @@ export function Navbar({
               className={getMobileLinkClass(isSectionActive('contact'))}
             >
               {t.nav.contact}
-            </a>
-            <a
-              href="#speak-up"
-              aria-current={isSectionActive('speak-up') ? 'page' : undefined}
-              onClick={() => handleHomeLink('#speak-up')}
-              className="text-xs font-semibold tracking-[0.12em] text-[#0A2B6E] uppercase"
-            >
-              {t.nav.speakUp}
             </a>
           </div>
         </div>
