@@ -66,8 +66,8 @@ describe('Production Security Headers, SEO Metadata, and Updated Company Profile
     expect(profile).toContain('+592 227-4247');
     expect(profile).toContain('+592 227-4111');
     expect(profile).toContain('+592 223-9666');
-    expect(profile).toContain('+592 622-1061');
-    expect(profile).toContain('+1 718-924-2247');
+    expect(profile).toContain('+592 674-0099');
+    expect(profile).not.toContain('+1 718-924-2247');
     expect(profile).not.toMatch(/\sonclick=/i);
   });
 });

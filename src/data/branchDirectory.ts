@@ -47,8 +47,8 @@ export const BRANCH_DIRECTORY: Record<Locale, BranchDirectoryLocale> = {
     manualDispatchTitle: 'Ready to Send — Select Your Direct Channel',
     manualDispatchBody: 'Automated web dispatch is not enabled on this environment. Choose WhatsApp or Email below to send your prepared inquiry directly to our Georgetown team.',
     speakUpManualTitle: 'Direct Submission Required',
-    speakUpManualBody: 'Online portal dispatch is not currently connected to a server, so nothing was transmitted automatically. Please call the confidential hotline (+592 622-1061) or send via Email below.',
-    speakUpErrorLabel: 'Transmission failed — your report was NOT received. Please retry or call +592 622-1061 directly.',
+    speakUpManualBody: 'Online portal dispatch is not currently connected to a server, so nothing was transmitted automatically. Please call the confidential hotline (+592 674-0099) or send via Email below.',
+    speakUpErrorLabel: 'Transmission failed — your report was NOT received. Please retry or call +592 674-0099 directly.',
   },
   es: {
     branchesTitle: 'Sede Central Georgetown y Sucursal en Mall',
@@ -68,8 +68,8 @@ export const BRANCH_DIRECTORY: Record<Locale, BranchDirectoryLocale> = {
     manualDispatchTitle: 'Listo para Enviar — Elija su Canal Directo',
     manualDispatchBody: 'El envío automático web no está habilitado en este entorno. Use WhatsApp o Correo abajo para enviar su consulta preparada directamente a nuestro equipo en Georgetown.',
     speakUpManualTitle: 'Se Requiere Envío Directo',
-    speakUpManualBody: 'El portal web aún no está conectado a un servidor, por lo que su reporte no fue enviado automáticamente. Llame a la línea confidencial (+592 622-1061) o envíelo por Correo abajo.',
-    speakUpErrorLabel: 'Error de transmisión — su reporte NO fue recibido. Intente de nuevo o llame al +592 622-1061.',
+    speakUpManualBody: 'El portal web aún no está conectado a un servidor, por lo que su reporte no fue enviado automáticamente. Llame a la línea confidencial (+592 674-0099) o envíelo por Correo abajo.',
+    speakUpErrorLabel: 'Error de transmisión — su reporte NO fue recibido. Intente de nuevo o llame al +592 674-0099.',
   },
   fr: {
     branchesTitle: 'Siège de Georgetown & Boutique Amazonia Mall',
@@ -89,8 +89,8 @@ export const BRANCH_DIRECTORY: Record<Locale, BranchDirectoryLocale> = {
     manualDispatchTitle: 'Prêt à Envoyer — Choisissez un Canal Direct',
     manualDispatchBody: 'L’envoi automatique n’est pas activé ici. Cliquez sur WhatsApp ou Email ci-dessous pour transmettre votre demande directement à Georgetown.',
     speakUpManualTitle: 'Transmission Directe Requise',
-    speakUpManualBody: 'Le portail en ligne n’est pas connecté à un serveur ; rien n’a été transmis automatiquement. Appelez la ligne confidentielle (+592 622-1061) ou utilisez l’Email ci-dessous.',
-    speakUpErrorLabel: 'Échec de transmission — votre signalement n’a PAS été reçu. Réessayez ou appelez le +592 622-1061.',
+    speakUpManualBody: 'Le portail en ligne n’est pas connecté à un serveur ; rien n’a été transmis automatiquement. Appelez la ligne confidentielle (+592 674-0099) ou utilisez l’Email ci-dessous.',
+    speakUpErrorLabel: 'Échec de transmission — votre signalement n’a PAS été reçu. Réessayez ou appelez le +592 674-0099.',
   },
   pt: {
     branchesTitle: 'Matriz Georgetown e Unidade Amazonia Mall',
@@ -110,8 +110,8 @@ export const BRANCH_DIRECTORY: Record<Locale, BranchDirectoryLocale> = {
     manualDispatchTitle: 'Pronto para Enviar — Escolha seu Canal Direto',
     manualDispatchBody: 'O envio automático pela web não está ativado neste ambiente. Clique em WhatsApp ou E-mail abaixo para enviar sua solicitação diretamente à equipe de Georgetown.',
     speakUpManualTitle: 'Envio Direto Necessário',
-    speakUpManualBody: 'O portal online não está conectado a um servidor; nada foi enviado automaticamente. Ligue para a linha confidencial (+592 622-1061) ou envie por E-mail abaixo.',
-    speakUpErrorLabel: 'Falha no envio — seu relato NÃO foi recebido. Tente novamente ou ligue para +592 622-1061.',
+    speakUpManualBody: 'O portal online não está conectado a um servidor; nada foi enviado automaticamente. Ligue para a linha confidencial (+592 674-0099) ou envie por E-mail abaixo.',
+    speakUpErrorLabel: 'Falha no envio — seu relato NÃO foi recebido. Tente novamente ou ligue para +592 674-0099.',
   },
   zh: {
     branchesTitle: '乔治敦总部与 Amazonia Mall 门店',
@@ -131,7 +131,7 @@ export const BRANCH_DIRECTORY: Record<Locale, BranchDirectoryLocale> = {
     manualDispatchTitle: '内容已就绪 — 请选择直连渠道发送',
     manualDispatchBody: '当前环境未启用自动服务器投递，内容尚未自动发出。请点击下方 WhatsApp 或邮件按钮直接发送至乔治敦团队。',
     speakUpManualTitle: '请通过直连渠道提交报告',
-    speakUpManualBody: '当前在线通道未连接后台服务器，报告尚未自动上传。为避免遗漏，请直接致电保密热线（+592 622-1061）或点击下方邮件发送。',
-    speakUpErrorLabel: '提交失败 — 您的报告未被接收。请重试或直接致电 +592 622-1061。',
+    speakUpManualBody: '当前在线通道未连接后台服务器，报告尚未自动上传。为避免遗漏，请直接致电保密热线（+592 674-0099）或点击下方邮件发送。',
+    speakUpErrorLabel: '提交失败 — 您的报告未被接收。请重试或直接致电 +592 674-0099。',
   },
 };

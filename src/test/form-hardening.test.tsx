@@ -140,7 +140,7 @@ describe('Form hardening: immutable trim sanitization, empty-payload guard, and 
     fireEvent.submit(form);
 
     await waitFor(() => {
-      const waLink = contactSection.querySelector<HTMLAnchorElement>('a[href*="wa.me/5926221061"][href*="Ana%20Persaud"]');
+      const waLink = contactSection.querySelector<HTMLAnchorElement>('a[href*="wa.me/5926740099"][href*="Ana%20Persaud"]');
       expect(waLink).not.toBeNull();
       const href = decodeURIComponent(waLink!.href);
       expect(href).toContain('Name: Ana Persaud\n');

@@ -183,12 +183,6 @@ export function CompanyAndContact({ contactPrefill = null }: CompanyAndContactPr
                     </a>
                   </li>
                   <li className="flex items-center justify-between gap-2 py-2.5">
-                    <span className="text-slate-600">{directory.usLineLabel}</span>
-                    <a href="tel:+17189242247" className="ctwt-selectable font-mono font-semibold text-[#030D22] hover:text-[#0A2B6E]">
-                      {OFFICIAL_CONTACTS.usPhone}
-                    </a>
-                  </li>
-                  <li className="flex items-center justify-between gap-2 py-2.5">
                     <span className="inline-flex items-center gap-1.5 text-slate-600">
                       <Mail className="h-3.5 w-3.5 text-slate-400" />
                       {content.emailLabel}

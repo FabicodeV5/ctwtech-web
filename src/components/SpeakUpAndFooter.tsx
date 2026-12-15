@@ -67,7 +67,7 @@ export function SpeakUpAndFooter({ onSelectSolution, onNavigateHome, onSelectPro
                 ))}
                 <div className="border-t border-white/10 pt-2.5 font-mono text-[11px] text-slate-300">
                   <p className="ctwt-selectable">Text: {OFFICIAL_CONTACTS.storeTextPhone} · WA: {OFFICIAL_CONTACTS.whatsappDisplay}</p>
-                  <p className="ctwt-selectable">US: {OFFICIAL_CONTACTS.usPhone} · {OFFICIAL_CONTACTS.email}</p>
+                  <p className="ctwt-selectable">{OFFICIAL_CONTACTS.email}</p>
                 </div>
               </div>
             </div>

@@ -1,11 +1,10 @@
 export const OFFICIAL_CONTACTS = {
   email: 'info@ctwtech.com',
-  whatsappDigits: '5926221061',
-  whatsappDisplay: '+592 622-1061',
+  whatsappDigits: '5926740099',
+  whatsappDisplay: '+592 674-0099',
   hqPhone: '+592 227-4247',
   mallPhone: '+592 227-4111',
   storeTextPhone: '+592 223-9666',
-  usPhone: '+1 718-924-2247',
   hqAddress: 'Lot 4 Mandela Avenue, Georgetown, Guyana',
   mallAddress: 'Amazonia Mall, Block M Providence, East Bank Demerara, Georgetown, Guyana',
 } as const;
