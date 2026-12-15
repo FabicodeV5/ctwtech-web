@@ -19,10 +19,18 @@ import { CompanyAndContact, type ContactPrefillPayload } from './components/Comp
 import { SpeakUpAndFooter } from './components/SpeakUpAndFooter';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { SolutionDetailSkeleton } from './components/Skeleton';
+import {
+  PageTransitionStage,
+  RouteProgressBar,
+  SolutionMotionBoundary,
+} from './components/PageTransitionStage';
 import { normalizeHomeSectionHash, scrollToSectionByHash, scrollToTop } from './utils/navigation';
+import { runViewTransition } from './utils/viewTransition';
+
+const loadSolutionDetailPage = () => import('./components/SolutionDetailPage');
 
 const SolutionDetailPage = lazy(() =>
-  import('./components/SolutionDetailPage').then((module) => ({
+  loadSolutionDetailPage().then((module) => ({
     default: module.SolutionDetailPage,
   }))
 );
@@ -69,10 +77,28 @@ export function App() {
   const [promotionsActive, setPromotionsActive] = useState<boolean>(() => isPromotionsRouteActive());
   const [contactPrefill, setContactPrefill] = useState<ContactPrefillPayload | null>(null);
 
+  const routeKey = activeSolution
+    ? `solution:${activeSolution}`
+    : promotionsActive
+      ? 'promotions'
+      : 'home';
+
+  useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
+    const timer = window.setTimeout(() => {
+      void loadSolutionDetailPage();
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     const syncFromHash = () => {
-      setActiveSolution(parseSolutionSlugFromLocation(window.location));
-      setPromotionsActive(isPromotionsRouteActive());
+      const nextSolution = parseSolutionSlugFromLocation(window.location);
+      const nextPromotions = isPromotionsRouteActive();
+      runViewTransition(() => {
+        setActiveSolution(nextSolution);
+        setPromotionsActive(nextPromotions);
+      });
     };
 
     window.addEventListener('hashchange', syncFromHash);
@@ -91,25 +117,48 @@ export function App() {
 
   const navigateToSolution = (slug: SolutionSlug) => {
     if (!isSolutionSlug(slug)) return;
+    if (activeSolution === slug && !promotionsActive) {
+      scrollToTop();
+      return;
+    }
+
     const targetHash = getSolutionRouteHref(slug);
     if (window.location.hash !== targetHash) {
       window.history.pushState({ solution: slug }, '', targetHash);
     }
-    setPromotionsActive(false);
     if (window.location.search) {
       window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '#home'));
     }
-    setActiveSolution(slug);
-    scrollToTop();
-    focusMain();
+
+    runViewTransition(
+      () => {
+        setPromotionsActive(false);
+        setActiveSolution(slug);
+      },
+      () => {
+        scrollToTop();
+        focusMain();
+      }
+    );
   };
 
   const handleSelectPromotions = () => {
-    setActiveSolution(null);
-    setPromotionsActive(true);
+    if (promotionsActive && !activeSolution) {
+      scrollToTop();
+      return;
+    }
+
     window.history.pushState({ promotions: true }, '', getPromotionsRouteHref());
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+    runViewTransition(
+      () => {
+        setActiveSolution(null);
+        setPromotionsActive(true);
+      },
+      () => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+      }
+    );
   };
 
   const handleRequestSolutionQuote = (slug: SolutionSlug) => {
@@ -119,14 +168,10 @@ export function App() {
 
   const navigateToHome = (sectionHash = '#home') => {
     if (sectionHash === '#promotions') {
-      setActiveSolution(null);
-      setPromotionsActive(true);
-      window.history.pushState({ promotions: true }, '', getPromotionsRouteHref());
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+      handleSelectPromotions();
       return;
     }
-    setPromotionsActive(false);
+
     if (window.location.search) {
       window.history.replaceState(null, '', window.location.pathname + (window.location.hash || '#home'));
     }
@@ -134,55 +179,76 @@ export function App() {
     if (window.location.hash !== safeHash) {
       window.history.pushState({ section: safeHash }, '', safeHash);
     }
-    setPromotionsActive(false);
-    setActiveSolution(null);
-    requestAnimationFrame(() => {
-      scrollToSectionByHash(safeHash);
-      if (safeHash === '#home') {
-        mainRef.current?.focus({ preventScroll: true });
-      }
-    });
+
+    const isLeavingAnotherPage = activeSolution !== null || promotionsActive;
+    const applyHomeState = () => {
+      setPromotionsActive(false);
+      setActiveSolution(null);
+    };
+    const afterHomeScroll = () => {
+      requestAnimationFrame(() => {
+        scrollToSectionByHash(safeHash);
+        if (safeHash === '#home') {
+          mainRef.current?.focus({ preventScroll: true });
+        }
+      });
+    };
+
+    if (isLeavingAnotherPage) {
+      runViewTransition(applyHomeState, afterHomeScroll);
+    } else {
+      applyHomeState();
+      afterHomeScroll();
+    }
   };
 
   return (
     <FrameGuard>
-    <LocaleProvider>
-      <div className="relative min-h-screen bg-white text-[#0F172A]">
-        <SkipToContentLink />
-        <SeoMetadataSync activeSolution={activeSolution} promotionsActive={promotionsActive} />
-        <Navbar promotionsActive={promotionsActive} onSelectPromotions={handleSelectPromotions}
-          activeSolution={activeSolution}
-          onNavigateHome={navigateToHome}
-          onSelectSolution={navigateToSolution}
-        />
-        <main id="main-content" ref={mainRef} tabIndex={-1} className="outline-none">
-          {activeSolution ? (
-            <Suspense fallback={<SolutionDetailSkeleton />}>
-              <SolutionDetailPage
-                slug={activeSolution}
-                onBackHome={navigateToHome}
-                onSelectSolution={navigateToSolution}
-                onRequestQuote={handleRequestSolutionQuote}
-              />
-            </Suspense>
-          ) : promotionsActive ? (
-          <PromotionsPage onSelectSolution={navigateToSolution} onNavigateHome={navigateToHome} />
-        ) : (
-            <>
-              <HeroScrollStage onSelectSolution={navigateToSolution} />
-              <SolutionsShowcase onSelectSolution={navigateToSolution} />
-              <PromotionsAndCatalogue />
-              <CompanyAndContact contactPrefill={contactPrefill} />
-            </>
-          )}
-        </main>
-        <WhatsAppWidget activeSolution={activeSolution} promotionsActive={promotionsActive} />
-        <SpeakUpAndFooter onSelectPromotions={handleSelectPromotions}
-          onSelectSolution={navigateToSolution}
-          onNavigateHome={navigateToHome}
-        />
-      </div>
-    </LocaleProvider>
+      <LocaleProvider>
+        <div className="relative min-h-screen bg-white text-[#0F172A]">
+          <RouteProgressBar routeKey={routeKey} />
+          <SkipToContentLink />
+          <SeoMetadataSync activeSolution={activeSolution} promotionsActive={promotionsActive} />
+          <Navbar
+            promotionsActive={promotionsActive}
+            onSelectPromotions={handleSelectPromotions}
+            activeSolution={activeSolution}
+            onNavigateHome={navigateToHome}
+            onSelectSolution={navigateToSolution}
+          />
+          <main id="main-content" ref={mainRef} tabIndex={-1} className="outline-none">
+            <PageTransitionStage routeKey={routeKey}>
+              {activeSolution ? (
+                <Suspense fallback={<SolutionDetailSkeleton />}>
+                  <SolutionMotionBoundary key={activeSolution} solutionKey={activeSolution}>
+                    <SolutionDetailPage
+                      slug={activeSolution}
+                      onBackHome={navigateToHome}
+                      onSelectSolution={navigateToSolution}
+                      onRequestQuote={handleRequestSolutionQuote}
+                    />
+                  </SolutionMotionBoundary>
+                </Suspense>
+              ) : promotionsActive ? (
+                <PromotionsPage onSelectSolution={navigateToSolution} onNavigateHome={navigateToHome} />
+              ) : (
+                <>
+                  <HeroScrollStage onSelectSolution={navigateToSolution} />
+                  <SolutionsShowcase onSelectSolution={navigateToSolution} />
+                  <PromotionsAndCatalogue />
+                  <CompanyAndContact contactPrefill={contactPrefill} />
+                </>
+              )}
+            </PageTransitionStage>
+          </main>
+          <WhatsAppWidget activeSolution={activeSolution} promotionsActive={promotionsActive} />
+          <SpeakUpAndFooter
+            onSelectPromotions={handleSelectPromotions}
+            onSelectSolution={navigateToSolution}
+            onNavigateHome={navigateToHome}
+          />
+        </div>
+      </LocaleProvider>
     </FrameGuard>
   );
 }
