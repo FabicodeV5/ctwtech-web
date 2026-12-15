@@ -570,6 +570,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Touchless Low-Energy Swing Door Actuator',
         tagline: 'Retrofits existing hinged doors into ADA-compliant touchless access',
         idealFor: 'Executive offices, cleanrooms, accessibility restrooms & clinics',
+        imageSrc: withBaseUrl('/media/tiers/swing-pro.webp'),
         visualCode: 'SWING-PRO',
         highlights: ['Push- & Pull-Arm Configs', 'Touchless Wave Plate', 'Access-Control Maglock Sync'],
         specs: [
@@ -584,6 +585,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Automated Perimeter Sliding Gate & Boom Barrier',
         tagline: 'Industrial vehicular entrance automation synchronized with RFID & ANPR',
         idealFor: 'Corporate compounds, warehouses, residential estates & parking facilities',
+        imageSrc: withBaseUrl('/media/tiers/gate-auto.webp'),
         visualCode: 'GATE-AUTO',
         highlights: ['Up to 2,000 kg Gate Drive', '3-Second Fast Boom Barrier', 'Photocell & Loop Safety'],
         specs: [
@@ -646,6 +648,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'AI Facial, Fingerprint & Mifare DESFire Terminal',
         tagline: 'Touchless dual-lens anti-spoofing door reader',
         idealFor: 'Main lobbies, server rooms, executive floors & R&D labs',
+        imageSrc: withBaseUrl('/media/tiers/bio-face-x.webp'),
         visualCode: 'BIO-FACE-X',
         highlights: ['Dual-IR Live Face Detection', 'Encrypted DESFire EV3 RFID', 'IP65 Outdoor Mullion Option'],
         specs: [
@@ -660,6 +663,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: '4-Door / 8-Door PoE Network Access Controller',
         tagline: 'Secure closet-mounted brain with battery backup & fire-alarm drop',
         idealFor: 'Multi-door office buildings, banks & industrial facilities',
+        imageSrc: withBaseUrl('/media/tiers/ctrl-4dr.webp'),
         visualCode: 'CTRL-4DR',
         highlights: ['Offline Decision Caching', 'Dedicated Fire-Alarm Input', 'Anti-Passback & Interlock'],
         specs: [
@@ -674,6 +678,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Monitored 600–1200 lb Maglocks & Electric Strikes',
         tagline: 'Architectural locking hardware for glass, wood, aluminum & fire doors',
         idealFor: 'Frameless glass doors, steel security doors & emergency exits',
+        imageSrc: withBaseUrl('/media/tiers/lock-1200.webp'),
         visualCode: 'LOCK-1200',
         highlights: ['600 lb / 1200 lb Holding Force', 'LED Bond-Sensor Status', 'No-Touch IR Exit Buttons'],
         specs: [
@@ -766,6 +771,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Hybrid On-Premise / Cloud IP-PBX Server',
         tagline: 'Zero per-seat license appliance with FXO/FXS PSTN survival ports',
         idealFor: '20 to 500+ user companies requiring local trunk survivability',
+        imageSrc: withBaseUrl('/media/tiers/pbx-core.webp'),
         visualCode: 'PBX-CORE',
         highlights: ['SIP Trunks + Analog FXO', 'Multi-Level IVR & Call Queues', 'Built-in Call Recording'],
         specs: [
@@ -780,6 +786,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'DECT Multi-Cell Cordless & Boardroom Conferencing',
         tagline: 'Warehouse-wide cordless mobility & 360° boardroom microphone arrays',
         idealFor: 'Boardrooms, warehouses, hotels & retail floors',
+        imageSrc: withBaseUrl('/media/tiers/dect-conf.webp'),
         visualCode: 'DECT-CONF',
         highlights: ['360° Beamforming Array', 'Seamless DECT Roaming', 'Teams / Zoom / SIP Bridge'],
         specs: [
@@ -857,6 +864,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'IP67 Outdoor Omni & Sector Yard Access Point',
         tagline: 'Long-range weatherproof wireless for yards, marinas & mining camps',
         idealFor: 'Container yards, resort grounds, laydown areas & camp compounds',
+        imageSrc: withBaseUrl('/media/tiers/ap-out-67.webp'),
         visualCode: 'AP-OUT-67',
         highlights: ['IP67 Weather & UV Shield', 'Up to 250 m Open Coverage', 'Surge-Protected PoE'],
         specs: [
@@ -871,6 +879,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: '60 GHz / 5 GHz Building-to-Building Wireless Fiber Bridge',
         tagline: 'Multi-gigabit line-of-sight link across streets, rivers & compounds',
         idealFor: 'Linking remote warehouses, gatehouses & Starlink masts up to 10+ km',
+        imageSrc: withBaseUrl('/media/tiers/ptp-60g.webp'),
         visualCode: 'PTP-60G',
         highlights: ['Up to 2+ Gbps Full-Duplex', '5 GHz Rain-Fade Backup Radio', 'Precision Alignment Mount'],
         specs: [
@@ -948,6 +957,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Rugged Industrial & Mobile Field Attendance Unit',
         tagline: 'IP65 dust/water-resistant terminal with 4G/Starlink sync for construction & mining',
         idealFor: 'Construction sites, workshops, factories & remote camps',
+        imageSrc: withBaseUrl('/media/tiers/ta-rugged.webp'),
         visualCode: 'TA-RUGGED',
         highlights: ['IP65 Dust & Splash Proof', 'Palm-Vein + Face Recognition', 'Works with Wet/Dirty Hands'],
         specs: [
