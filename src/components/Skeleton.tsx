@@ -23,6 +23,7 @@ export function SkeletonBlock({
 interface SkeletonImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   wrapperClassName?: string;
   skeletonVariant?: 'light' | 'dark';
+  transparentSurface?: boolean;
   onImageError?: () => void;
 }
 
@@ -34,6 +35,7 @@ export function SkeletonImage({
   className = '',
   wrapperClassName = '',
   skeletonVariant = 'dark',
+  transparentSurface = false,
   onLoad,
   onError,
   onImageError,
@@ -79,8 +81,11 @@ export function SkeletonImage({
 
   const toneClass =
     skeletonVariant === 'dark' ? 'ctwt-skeleton-dark' : 'ctwt-skeleton-light';
-  const surfaceClass =
-    skeletonVariant === 'dark' ? 'bg-[#071429]' : 'bg-slate-100';
+  const surfaceClass = transparentSurface
+    ? 'bg-transparent'
+    : skeletonVariant === 'dark'
+      ? 'bg-[#071429]'
+      : 'bg-slate-100';
 
   return (
     <div

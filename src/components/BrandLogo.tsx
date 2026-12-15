@@ -1,4 +1,5 @@
 import { useLocale } from '../i18n/LocaleContext';
+import { SkeletonImage } from './Skeleton';
 
 interface BrandLogoProps {
   variant?: 'dark' | 'light';
@@ -12,58 +13,38 @@ export function BrandLogo({
   className = '',
 }: BrandLogoProps) {
   const { t } = useLocale();
-  const primaryColor = variant === 'dark' ? '#030D22' : '#FFFFFF';
-  const secondaryColor = variant === 'dark' ? '#0A2B6E' : '#18D2D9';
-  const taglineColor = variant === 'dark' ? '#4B5563' : '#CBD5E1';
-  const wingPrimary = variant === 'dark' ? '#0A2B6E' : '#FFFFFF';
-  const bodyAccent = variant === 'dark' ? '#030D22' : '#18D2D9';
-  const eyeFill = variant === 'dark' ? '#FFFFFF' : '#030D22';
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const logoSrc = `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}media/ctw-logo-original.webp`;
 
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <svg
-        viewBox="0 0 56 48"
-        fill="none"
-        aria-hidden="true"
-        className="h-10 w-11 shrink-0"
+    <div className={`inline-flex flex-col items-start select-none ${className}`}>
+      <div
+        className={
+          variant === 'light'
+            ? 'inline-flex items-center rounded-sm bg-white px-3 py-1.5 shadow-2xs'
+            : 'inline-flex items-center'
+        }
       >
-        <path
-          d="M3 16.5L13.5 14.4C16.8 13.7 20.2 15.2 22 18.1L29.2 30.2L37.8 46.2C32.9 40.9 27.4 34.7 22.8 28.8C19 23.9 16.3 19.7 13.2 17.6L3 16.5Z"
-          fill={bodyAccent}
+        <SkeletonImage
+          src={logoSrc}
+          alt="C T Williams Technologies Inc."
+          loading="eager"
+          decoding="async"
+          skeletonVariant={variant === 'dark' ? 'light' : 'dark'}
+          transparentSurface={true}
+          wrapperClassName="h-10 w-[86px] sm:h-11 sm:w-[95px] shrink-0"
+          className="h-full w-full object-contain object-left"
         />
-        <path
-          d="M23 17.6C28.3 10.4 36.8 6.4 47.4 6.8C40.5 10.6 35.4 15.3 31.8 20.8C37.3 16 43.6 13.7 51 14.1C43.7 17.7 38 22.1 33.6 27.1C38.3 24 43.5 22.5 49 23C42.1 26.3 36.3 30.2 31.1 34.8L23 17.6Z"
-          fill={wingPrimary}
-        />
-        <path
-          d="M31.8 20.8C37.3 16 43.6 13.7 51 14.1C45.2 17 40.5 20.4 36.8 24.3L31.8 20.8Z"
-          fill="#18D2D9"
-        />
-        <circle cx="15.4" cy="16.5" r="1.35" fill={eyeFill} />
-      </svg>
-
-      <div className="flex flex-col leading-none">
-        <span
-          style={{ color: primaryColor }}
-          className="font-display text-[15px] font-extrabold tracking-[0.04em] uppercase sm:text-base"
-        >
-          CT WILLIAMS
-        </span>
-        <span
-          style={{ color: secondaryColor }}
-          className="font-display mt-0.5 text-[10px] font-bold tracking-[0.16em] uppercase"
-        >
-          TECHNOLOGIES Inc.
-        </span>
-        {showTagline && (
-          <span
-            style={{ color: taglineColor }}
-            className="mt-0.5 hidden text-[9.5px] font-medium italic sm:inline"
-          >
-            &ldquo;{t.brandMotto}&rdquo;
-          </span>
-        )}
       </div>
+      {showTagline && (
+        <span
+          className={`mt-1.5 hidden text-[10px] font-medium italic sm:inline ${
+            variant === 'light' ? 'text-slate-300' : 'text-[#4B5563]'
+          }`}
+        >
+          &ldquo;{t.brandMotto}&rdquo;
+        </span>
+      )}
     </div>
   );
 }

@@ -19,8 +19,9 @@ describe('Navbar, BrandLogo, and Calibrated Smooth Scroll Hero public seams', ()
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: /C T Williams Technologies Inc\./i })).toBeInTheDocument();
-    expect(within(header).getByText('CT WILLIAMS')).toBeInTheDocument();
-    expect(within(header).getByText('TECHNOLOGIES Inc.')).toBeInTheDocument();
+    const logoImg = within(header).getByAltText('C T Williams Technologies Inc.');
+    expect(logoImg).toBeInTheDocument();
+    expect(logoImg).toHaveAttribute('src', expect.stringContaining('ctw-logo-original.webp'));
 
     const heading = screen.getByRole('heading', {
       level: 1,

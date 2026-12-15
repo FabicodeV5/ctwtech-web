@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Building2,
   ExternalLink,
   FileText,
   ShoppingBag,
@@ -13,7 +12,6 @@ import {
 } from '../data/promotionsAndStoreData';
 import { STORE_QR_ROWS, STORE_QR_SIZE } from '../data/storeQrMatrix';
 import { useLocale } from '../i18n/LocaleContext';
-import { SpotlightCard } from './SpotlightCard';
 
 function StoreQrGraphic({ ariaLabel }: { ariaLabel: string }) {
   const pad = 2;
@@ -111,32 +109,6 @@ export function PromotionsAndCatalogue() {
                 </a>
               </div>
             </div>
-          </div>
-
-          <div className="mt-24">
-            <div className="max-w-3xl">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[#030D22] sm:text-3xl">
-                {content.partnersHeading}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                {content.partnersSubheading}
-              </p>
-            </div>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {content.partners.map((brand) => (
-                <SpotlightCard
-                  key={brand}
-                  enableTilt={false}
-                  className="flex items-center justify-center gap-2.5 rounded-md border border-slate-200/90 bg-slate-50/70 px-5 py-6 text-center shadow-2xs"
-                >
-                  <Building2 className="relative z-10 h-4 w-4 shrink-0 text-[#0A2B6E]" />
-                  <span className="font-display relative z-10 text-sm font-bold tracking-tight text-[#030D22]">
-                    {brand}
-                  </span>
-                </SpotlightCard>
-              ))}
-            </div>
-            <p className="mt-4 text-xs text-slate-500">{content.trademarkNote}</p>
           </div>
         </div>
       </section>
