@@ -9,7 +9,6 @@ import type { SolutionStageKey } from '../motion/scrollVideoController';
 import { withBaseUrl } from '../utils/assetUrl';
 import { EngineeringVisualBanner, getDefaultVisualCodeForSlug } from './EngineeringBlueprint';
 import { SkeletonImage } from './Skeleton';
-import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
 const PRIMARY_KEYS: SolutionStageKey[] = [
@@ -165,13 +164,6 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                       wrapperClassName="h-full w-full"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/20 to-transparent"
-                    />
-                    <div className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#18D2D9]/40 bg-[#030D22]/80 text-[#18D2D9] backdrop-blur-xs">
-                      <SolutionGlyph slug={sec.key} className="h-5 w-5" />
-                    </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">

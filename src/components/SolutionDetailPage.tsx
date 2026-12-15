@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
-  Cpu,
   Layers,
   PhoneCall,
   Printer,
@@ -86,7 +85,7 @@ function HardwareVisualBanner({
 
   if (tier.imageSrc && !imgFailed) {
     return (
-      <div data-no-cursor-aura="true" className="relative aspect-video w-full overflow-hidden bg-[#030D22]">
+      <div data-no-cursor-aura="true" className="relative aspect-video w-full overflow-hidden bg-slate-950">
         <SkeletonImage
           src={tier.imageSrc}
           alt={tier.name}
@@ -95,14 +94,6 @@ function HardwareVisualBanner({
           onImageError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/15 to-transparent"
-        />
-        <div className="absolute bottom-3.5 left-4 inline-flex items-center gap-2 rounded-sm border border-[#18D2D9]/45 bg-[#030D22]/80 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#18D2D9] backdrop-blur-xs">
-          <Cpu className="h-3.5 w-3.5" />
-          <span>{tier.visualCode}</span>
-        </div>
       </div>
     );
   }
@@ -184,8 +175,8 @@ export function SolutionDetailPage({
             decoding="async"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22]/85 via-[#030D22]/45 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22]/75 via-transparent to-[#030D22]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22]/55 via-[#030D22]/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22]/40 via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 lg:px-8">

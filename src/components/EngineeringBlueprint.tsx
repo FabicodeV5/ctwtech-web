@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { SkeletonImage } from './Skeleton';
-import { SolutionGlyph } from './SolutionGlyph';
 import type { SolutionSlug } from '../data/solutionRoutes';
 import { withBaseUrl } from '../utils/assetUrl';
 
@@ -527,7 +526,6 @@ export function EngineeringVisualBanner({
   visualCode,
   imageSrc,
   imageAlt,
-  topLeftBadge,
   dataPrimaryCardVisual,
   dataPromoVisual,
   borderClassName = 'border-b border-slate-200',
@@ -541,54 +539,25 @@ export function EngineeringVisualBanner({
       data-primary-card-visual={dataPrimaryCardVisual}
       data-promo-visual={dataPromoVisual}
       data-no-cursor-aura="true"
-      className={`ctwt-hero-backdrop relative aspect-video w-full overflow-hidden bg-[#030D22] ${borderClassName}`}
+      className={`relative aspect-video w-full overflow-hidden bg-slate-950 ${borderClassName}`}
     >
       {showPhoto ? (
-        <>
-          <SkeletonImage
-            src={imageSrc!}
-            alt={imageAlt}
-            loading="lazy"
-            skeletonVariant="dark"
-            wrapperClassName="h-full w-full"
-            onImageError={() => setImgFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030D22] via-[#030D22]/25 to-transparent"
-          />
-        </>
+        <SkeletonImage
+          src={imageSrc!}
+          alt={imageAlt}
+          loading="lazy"
+          skeletonVariant="dark"
+          wrapperClassName="h-full w-full"
+          onImageError={() => setImgFailed(true)}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
       ) : (
-        <>
-          <div
-            aria-hidden="true"
-            className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-30"
-          />
-          <EngineeringBlueprint
-            slug={slug}
-            visualCode={resolvedCode}
-            className="pointer-events-none absolute inset-0 h-full w-full opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
-        </>
+        <EngineeringBlueprint
+          slug={slug}
+          visualCode={resolvedCode}
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
       )}
-
-      <div className="absolute top-3.5 right-4 left-4 flex items-center justify-between gap-2">
-        {topLeftBadge ? (
-          <span className="rounded-sm border border-white/20 bg-[#030D22]/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-xs">
-            {topLeftBadge}
-          </span>
-        ) : (
-          <span />
-        )}
-        <span className="rounded-sm border border-[#18D2D9]/40 bg-[#030D22]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#18D2D9] backdrop-blur-xs">
-          {resolvedCode}
-        </span>
-      </div>
-
-      <div className="absolute bottom-3.5 left-4 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#18D2D9]/40 bg-[#030D22]/85 text-[#18D2D9] backdrop-blur-xs">
-        <SolutionGlyph slug={slug} className="h-4 w-4" />
-      </div>
     </div>
   );
 }
