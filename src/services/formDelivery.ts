@@ -27,6 +27,7 @@ export interface DeliveryResult {
 
 export interface DeliveryOptions {
   overrideEndpoint?: string;
+  overrideAccessKey?: string;
   honeypot?: string;
   timeoutMs?: number;
   cooldownMs?: number;
@@ -224,37 +225,78 @@ export async function deliverFormPayload(
     };
   }
 
+  const envAccessKey =
+    channel === 'contact'
+      ? (import.meta.env.VITE_CONTACT_WEB3FORMS_KEY ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY)
+      : (import.meta.env.VITE_SPEAKUP_WEB3FORMS_KEY ?? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+
+  const accessKey = (options.overrideAccessKey ?? envAccessKey ?? '').trim();
+
   const envEndpoint =
     channel === 'contact'
       ? import.meta.env.VITE_CONTACT_FORM_ENDPOINT
       : import.meta.env.VITE_SPEAKUP_FORM_ENDPOINT;
 
-  const rawEndpoint = (options.overrideEndpoint ?? envEndpoint ?? '').trim();
+  const rawEndpoint = (
+    options.overrideEndpoint ??
+    envEndpoint ??
+    (accessKey ? 'https://api.web3forms.com/submit' : '')
+  ).trim();
+
   if (!rawEndpoint) {
     recordCooldown(scope, cooldownMs);
     return { deliveredVia: 'manual', referenceId: null };
   }
 
   const endpoint = assertHttpsEndpoint(rawEndpoint);
+  const isWeb3Forms = endpoint.startsWith('https://api.web3forms.com/');
   const referenceId = generateReferenceId();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? 10000);
+
+  const bodyPayload: Record<string, string | boolean> = {
+    ...sanitized,
+    channel,
+    referenceId,
+    submittedAt: new Date().toISOString(),
+  };
+
+  if (isWeb3Forms) {
+    if (accessKey) {
+      bodyPayload.access_key = accessKey;
+    }
+    bodyPayload.from_name = 'C T Williams Technologies Website';
+    if (!bodyPayload.subject) {
+      bodyPayload.subject =
+        channel === 'speakup'
+          ? `[CTWT ${referenceId}] Confidential Speak Up Report`
+          : `[CTWT ${referenceId}] New Website Inquiry`;
+    }
+    if (typeof sanitized.fullName === 'string' && sanitized.fullName && !bodyPayload.name) {
+      bodyPayload.name = sanitized.fullName;
+    }
+  }
 
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        ...sanitized,
-        channel,
-        referenceId,
-        submittedAt: new Date().toISOString(),
-      }),
+      body: JSON.stringify(bodyPayload),
     });
 
     if (!response.ok) {
       throw new Error(`Form delivery failed with status ${response.status}`);
+    }
+
+    if (isWeb3Forms && typeof response.json === 'function') {
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+      if (data && data.success === false) {
+        throw new Error(data.message || 'Web3Forms rejected the submission');
+      }
     }
 
     recordCooldown(scope, cooldownMs);
