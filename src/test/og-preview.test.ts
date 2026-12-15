@@ -14,11 +14,11 @@ describe('WhatsApp & LinkedIn Open Graph Link Preview', () => {
     expect(sizeKb).toBeLessThan(300);
 
     const html = readFileSync(resolve(root, 'index.html'), 'utf-8');
-    expect(html).toContain('property="og:image" content="https://www.ctwtech.com/og-preview.jpg"');
+    expect(html).toContain('property="og:image" content="https://ctwtech-web.onrender.com/og-preview.jpg"');
     expect(html).toContain('property="og:image:type" content="image/jpeg"');
     expect(html).toContain('property="og:image:width" content="1200"');
     expect(html).toContain('property="og:image:height" content="630"');
     expect(html).toContain('name="twitter:card" content="summary_large_image"');
-    expect(html).toContain('name="twitter:image" content="https://www.ctwtech.com/og-preview.jpg"');
+    expect(html).toContain('name="twitter:image" content="https://ctwtech-web.onrender.com/og-preview.jpg"');
   });
 });
