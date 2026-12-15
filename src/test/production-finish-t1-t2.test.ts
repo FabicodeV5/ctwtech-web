@@ -59,6 +59,7 @@ describe('Tickets T1 & T2: Render A+ Blueprint, WebP Media Optimization, Canonic
       ['public/media/solutions', 4],
       ['public/media/starlink', 4],
       ['public/media/heroes', 10],
+      ['public/media/tiers', 10],
     ] as const) {
       const files = readdirSync(resolve(root, dir));
       expect(files.some((f) => f.endsWith('.jpg'))).toBe(false);

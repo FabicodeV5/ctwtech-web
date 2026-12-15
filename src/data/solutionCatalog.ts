@@ -225,6 +225,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: '32× Optical Zoom Auto-Tracking PTZ',
         tagline: 'Long-range motorized pan-tilt-zoom perimeter guardian',
         idealFor: 'Ports, industrial yards, parking lots & mining perimeters',
+        imageSrc: withBaseUrl('/media/tiers/ptz-32x-ir.webp'),
         visualCode: 'PTZ-32X-IR',
         highlights: ['32× Optical + 16× Digital Zoom', '200 m Laser/IR Night Reach', 'AI Autonomous Target Lock'],
         specs: [
@@ -241,6 +242,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'ANPR License Plate & Gate Entry Camera',
         tagline: 'Dedicated shutter-tuned vehicle capture & barrier trigger',
         idealFor: 'Gated communities, weighbridges, logistics depots & corporate parking',
+        imageSrc: withBaseUrl('/media/tiers/anpr-gate.webp'),
         visualCode: 'ANPR-GATE',
         highlights: ['Embedded Plate OCR', 'Direct Barrier Relay Output', 'Anti-Headlight Bloom WDR'],
         specs: [
@@ -257,6 +259,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Enterprise RAID NVR & VMS Command Core',
         tagline: 'High-throughput multi-bay recording server & centralized viewing',
         idealFor: '32 to 128-channel multi-branch command centers',
+        imageSrc: withBaseUrl('/media/tiers/nvr-raid64.webp'),
         visualCode: 'NVR-RAID64',
         highlights: ['Up to 64/128 IP Channels', 'Hot-Swap RAID 5/6 Array', 'Encrypted Mobile & Desktop VMS'],
         specs: [
@@ -321,6 +324,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Multi-WAN SD-WAN Security Gateway',
         tagline: 'Next-gen firewall, ISP load-balancer & encrypted VPN hub',
         idealFor: 'Headquarters, multi-branch enterprises & Starlink+Fiber dual-WAN sites',
+        imageSrc: withBaseUrl('/media/tiers/sdwan-ngfw.webp'),
         visualCode: 'SDWAN-NGFW',
         highlights: ['Dual/Triple ISP Failover', '10G SFP+ WAN/LAN', 'IPS & WireGuard/IPsec VPN'],
         specs: [
@@ -335,6 +339,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Managed Layer-3 PoE++ Core & Access Switches',
         tagline: 'Non-blocking power and 10G fiber uplinks for cameras, APs & phones',
         idealFor: 'Corporate floors, hotels, hospitals & industrial campuses',
+        imageSrc: withBaseUrl('/media/tiers/sw-l3-poe.webp'),
         visualCode: 'SW-L3-POE',
         highlights: ['24 / 48 Gigabit & 2.5G Ports', 'Up to 720 W PoE++ Budget', '4× 10G SFP+ Fiber Uplinks'],
         specs: [
@@ -349,6 +354,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Certified Cat6A & Optical Fiber Plant',
         tagline: 'Fluke-verified copper drops and fusion-spliced indoor/outdoor fiber',
         idealFor: 'New office builds, multi-building links & warehouse backbones',
+        imageSrc: withBaseUrl('/media/tiers/fib-cat6a.webp'),
         visualCode: 'FIB-CAT6A',
         highlights: ['10GBASE-T Shielded Cat6A', 'OS2 / OM4 Fusion Splicing', 'Labeled Patch Panels'],
         specs: [
@@ -426,6 +432,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'High-SEER Inverter Wall Split Series',
         tagline: 'Whisper-quiet residential & executive office smart cooling',
         idealFor: 'Homes, executive suites, clinics & retail boutiques',
+        imageSrc: withBaseUrl('/media/tiers/inv-split.webp'),
         visualCode: 'INV-SPLIT',
         highlights: ['9,000 – 36,000 BTU Capacities', 'Anti-Corrosive Golden Fin', 'Wi-Fi Smart Thermostat'],
         specs: [
@@ -440,6 +447,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Light Commercial 4-Way Cassette & Floor-Ceiling',
         tagline: '360° uniform airflow for open-plan offices, showrooms & restaurants',
         idealFor: 'Banks, conference halls, supermarkets & showrooms',
+        imageSrc: withBaseUrl('/media/tiers/com-360.webp'),
         visualCode: 'COM-360',
         highlights: ['24,000 – 60,000 BTU/h', 'Built-In Condensate Lift Pump', '360° Draft-Free Louvers'],
         specs: [
@@ -469,6 +477,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Server Room & Telecom Redundant Cooling',
         tagline: 'Continuous 365-day sensible cooling with auto lead/lag failover',
         idealFor: 'Data closets, MDF rooms, UPS battery rooms & telecom shelters',
+        imageSrc: withBaseUrl('/media/tiers/crac-247.webp'),
         visualCode: 'CRAC-247',
         highlights: ['Auto-Restart After Power Loss', 'N+1 Dual-Unit Rotation', 'Low-Ambient & High-Heat Rated'],
         specs: [
@@ -546,6 +555,7 @@ const EN_CATALOG: Record<SolutionSlug, SolutionDetailEntry> = {
         name: 'Telescopic & Space-Maximizing Sliding System',
         tagline: 'Maximum clear walk-through width inside narrow architectural corridors',
         idealFor: 'Compact storefronts, hospital wings & executive reception halls',
+        imageSrc: withBaseUrl('/media/tiers/tele-4l.webp'),
         visualCode: 'TELE-4L',
         highlights: ['4-Leaf Synchronized Drive', 'Up to 65% Clear Opening', 'Acoustic Damped Track'],
         specs: [

@@ -101,7 +101,11 @@ describe('Ticket T3: 36 Bespoke EngineeringBlueprints & Deep promotionsPageCopy 
     ).map((el) => el.getAttribute('data-engineering-blueprint'));
     const heroImg = cctvContainer.querySelector<HTMLImageElement>('[data-solution-hero-media="cctv"] img');
     expect(heroImg?.getAttribute('src')).toContain('/media/heroes/cctv.webp');
-    expect(cctvCodes).toEqual(['PTZ-32X-IR', 'ANPR-GATE', 'NVR-RAID64']);
+    expect(cctvCodes).toEqual([]);
+    const tierImgs = Array.from(cctvContainer.querySelectorAll('img'))
+      .map((img) => img.getAttribute('src') ?? '')
+      .filter((src) => src.includes('/media/tiers/') || src.includes('/media/heroes/cctv.webp'));
+    expect(tierImgs.length).toBeGreaterThanOrEqual(4);
     unmountCctv();
 
     const { container: promoContainer } = render(
