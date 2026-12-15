@@ -24,6 +24,7 @@ import { CctvSizingCalculator } from './CctvSizingCalculator';
 import { DualWanFailoverDiagram } from './DualWanFailoverDiagram';
 import { WirelessCoverageCalculator } from './WirelessCoverageCalculator';
 import { SkeletonImage } from './Skeleton';
+import { EngineeringBlueprint } from './EngineeringBlueprint';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -113,17 +114,11 @@ function HardwareVisualBanner({
         aria-hidden="true"
         className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-35"
       />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 600 320"
-        fill="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-      >
-        <circle cx="460" cy="140" r="110" stroke="#18D2D9" strokeOpacity="0.28" strokeWidth="1.2" />
-        <circle cx="460" cy="140" r="70" stroke="#FFFFFF" strokeOpacity="0.2" strokeDasharray="4 6" />
-        <path d="M40 260 C 190 180, 330 130, 560 140" stroke="#18D2D9" strokeOpacity="0.5" strokeWidth="1.5" />
-        <circle cx="460" cy="140" r="5" fill="#18D2D9" />
-      </svg>
+      <EngineeringBlueprint
+        slug={slug}
+        visualCode={tier.visualCode}
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-85"
+      />
 
       <div className="relative z-10 flex items-center justify-between">
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#18D2D9]/40 bg-[#030D22]/75 text-[#18D2D9] shadow-none backdrop-blur-xs">

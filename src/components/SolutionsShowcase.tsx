@@ -6,6 +6,8 @@ import {
 } from '../data/solutionRoutes';
 import { useLocale } from '../i18n/LocaleContext';
 import type { SolutionStageKey } from '../motion/scrollVideoController';
+import { withBaseUrl } from '../utils/assetUrl';
+import { EngineeringVisualBanner, getDefaultVisualCodeForSlug } from './EngineeringBlueprint';
 import { SkeletonImage } from './Skeleton';
 import { SolutionGlyph } from './SolutionGlyph';
 import { SpotlightCard } from './SpotlightCard';
@@ -18,6 +20,10 @@ const PRIMARY_KEYS: SolutionStageKey[] = [
   'automatic-doors',
   'access-control',
 ];
+
+const PRIMARY_PHOTO_BY_KEY: Partial<Record<SolutionStageKey, string>> = {
+  starlink: withBaseUrl('/media/starlink/standard-gen3.webp'),
+};
 
 interface SolutionsShowcaseProps {
   onSelectSolution: (slug: SolutionSlug) => void;
@@ -42,6 +48,8 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PRIMARY_KEYS.map((key) => {
             const item = t.hero.solutions[key];
+            const photoSrc = PRIMARY_PHOTO_BY_KEY[key];
+            const visualCode = getDefaultVisualCodeForSlug(item.key);
             return (
               <SpotlightCard
                 key={item.key}
@@ -55,35 +63,42 @@ export function SolutionsShowcase({ onSelectSolution }: SolutionsShowcaseProps) 
                     onSelectSolution(item.key);
                   }
                 }}
-                className="group cursor-pointer scroll-mt-24 rounded-md border border-slate-200/90 bg-slate-50/70 p-7 shadow-none hover:border-[#18D2D9]/60 hover:bg-white hover:shadow-none hover:shadow-[#0A2B6E]/8"
+                className="group cursor-pointer scroll-mt-24 overflow-hidden rounded-md border border-slate-200/90 bg-slate-50/70 shadow-none hover:border-[#18D2D9]/60 hover:bg-white"
               >
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div>
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0A2B6E] shadow-none transition-colors duration-300 group-hover:border-[#0A2B6E] group-hover:bg-[#030D22] group-hover:text-[#18D2D9]">
-                      <SolutionGlyph slug={item.key} className="h-6 w-6" />
+                    <EngineeringVisualBanner
+                      slug={item.key}
+                      visualCode={visualCode}
+                      imageSrc={photoSrc}
+                      imageAlt={item.title}
+                      dataPrimaryCardVisual={item.key}
+                      borderClassName="border-b border-slate-200/80"
+                    />
+
+                    <div className="p-7 pb-0">
+                      <h3 className="font-display text-xl font-bold text-[#030D22]">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {item.summary}
+                      </p>
+
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {item.specs.map((spec) => (
+                          <li
+                            key={spec}
+                            className="rounded-sm border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700"
+                          >
+                            {spec}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <h3 className="font-display mt-6 text-xl font-bold text-[#030D22]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                      {item.summary}
-                    </p>
-
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                      {item.specs.map((spec) => (
-                        <li
-                          key={spec}
-                          className="rounded-sm border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700"
-                        >
-                          {spec}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <div className="mt-8 border-t border-slate-200/70 pt-4">
+                  <div className="mx-7 mt-8 mb-7 border-t border-slate-200/70 pt-4">
                     <a
                       href={getSolutionRouteHref(item.key)}
                       onClick={(e) => {
