@@ -41,7 +41,7 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
     expect(container.querySelector('[data-cursor-aura]')).toBeNull();
   });
 
-  it('translates the entire Starlink detail page (kits, spec labels, metrics, architecture summary, and navbar) into Chinese and Spanish', async () => {
+  it('translates the entire Starlink detail page (kits, spec labels, architecture summary, and navbar) into Chinese and Spanish', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -65,7 +65,6 @@ describe('All 10 Solutions Mega-Menu, Full Multi-Locale Detail Pages, and Photo 
       })
     ).toBeInTheDocument();
     expect(screen.getAllByText('天线类型').length).toBeGreaterThan(0);
-    expect(screen.getByText('峰值下行带宽')).toBeInTheDocument();
     expect(within(primaryNav).getByRole('link', { name: '监督' })).toBeInTheDocument();
 
     // Switch to Spanish while on #/solutions/starlink

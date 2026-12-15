@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Cpu,
@@ -172,7 +171,7 @@ export function SolutionDetailPage({
         </div>
       </div>
       {/* Deep Navy Architectural Hero — Zero eyebrows, zero numbered headings */}
-      <section className="ctwt-hero-backdrop relative overflow-hidden py-16 text-white lg:py-24">
+      <section className="relative flex min-h-[460px] flex-col justify-between overflow-hidden bg-[#030D22] py-10 text-white lg:min-h-[540px] lg:py-14">
         <div
           aria-hidden="true"
           data-solution-hero-media={slug}
@@ -183,17 +182,13 @@ export function SolutionDetailPage({
             alt=""
             loading="eager"
             decoding="async"
-            className="h-full w-full object-cover object-center opacity-45"
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22] via-[#030D22]/85 to-[#030D22]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22] via-transparent to-[#030D22]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22]/85 via-[#030D22]/45 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22]/75 via-transparent to-[#030D22]/35" />
         </div>
-        <div
-          aria-hidden="true"
-          className="ctwt-dotted-grid pointer-events-none absolute inset-0 opacity-20"
-        />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 lg:px-8">
           <div
             data-print-hide="true"
             className="flex flex-wrap items-center justify-between gap-3 print:hidden"
@@ -218,59 +213,17 @@ export function SolutionDetailPage({
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <div className="inline-flex h-14 w-14 items-center justify-center rounded-md border border-[#18D2D9]/45 bg-[#030D22]/70 text-[#18D2D9] shadow-none shadow-[#18D2D9]/15">
-                <SolutionGlyph slug={slug} className="h-7 w-7" />
-              </div>
-
-              <h1 className="font-display mt-6 text-4xl leading-[1.08] font-bold text-white sm:text-5xl lg:text-6xl">
+          <div className="mt-16 max-w-2xl pb-4 lg:mt-24">
+            <div className="drop-shadow-[0_2px_12px_rgba(3,13,34,0.65)]">
+              <h1 className="font-display mt-0 text-4xl leading-[1.08] font-bold text-white sm:text-5xl lg:text-6xl">
                 {detail.title}
               </h1>
-
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-100 sm:text-lg">
                 {detail.lead}
               </p>
-
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300/85">
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-200/90">
                 {detail.architectureSummary}
               </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  data-solution-quote-cta="true"
-                  onClick={() => (onRequestQuote ? onRequestQuote(slug) : onBackHome('#contact'))}
-                  className="ctwt-pressable inline-flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#18D2D9] px-6 py-3.5 text-sm font-semibold text-[#030D22] shadow-none shadow-[#18D2D9]/25 hover:bg-[#22e2e9]"
-                >
-                  <span>{ui.requestDeployment}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-
-                <a
-                  href="#comparison-matrix"
-                  className="ctwt-pressable inline-flex items-center gap-2 rounded-sm border border-white/25 bg-[#030D22]/45 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-xs hover:border-[#18D2D9]/70"
-                >
-                  <span>{ui.compareSpecsAnchor}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#18D2D9]" />
-                </a>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-4">
-              {detail.keyMetrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-md border border-white/15 bg-[#030D22]/60 p-4 backdrop-blur-xs"
-                >
-                  <div className="font-display text-xl font-bold text-[#18D2D9] sm:text-2xl">
-                    {metric.value}
-                  </div>
-                  <div className="mt-1 text-xs leading-snug text-slate-300">
-                    {metric.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
