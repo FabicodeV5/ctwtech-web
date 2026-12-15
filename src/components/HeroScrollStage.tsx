@@ -1,3 +1,4 @@
+import { SkeletonImage } from './Skeleton';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -433,12 +434,14 @@ export function HeroScrollStage({
     >
       <div className="ctwt-hero-backdrop sticky top-16 flex h-[calc(100vh-4rem)] h-[calc(100svh-4rem)] w-full flex-col justify-between overflow-hidden lg:block">
         <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#030D22] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full">
-          <img
+          <SkeletonImage
             src={posterSrc}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
-            className="pointer-events-none absolute inset-0 h-full w-full object-contain lg:object-cover"
+            skeletonVariant="dark"
+            wrapperClassName="pointer-events-none absolute inset-0 h-full w-full"
+            className="h-full w-full object-contain lg:object-cover"
           />
 
           {useFrameCanvas ? (

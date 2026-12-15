@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
+import { useCallback, useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface SkeletonBlockProps {
@@ -41,32 +41,62 @@ export function SkeletonImage({
 }: SkeletonImageProps) {
   const { t } = useLocale();
   const imgRef = useRef<ImgOrNull>(null);
-  const [loaded, setLoaded] = useState(false);
+  const decodeSeqRef = useRef(0);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  const revealWhenDecoded = useCallback(
+    (targetSrc: string | undefined, img: HTMLImageElement | null) => {
+      if (!targetSrc) return;
+      const seq = ++decodeSeqRef.current;
+      const markReady = () => {
+        if (decodeSeqRef.current === seq) {
+          setLoadedSrc(targetSrc);
+        }
+      };
+
+      if (img && typeof img.decode === 'function') {
+        img.decode().then(markReady, markReady);
+      } else {
+        markReady();
+      }
+    },
+    []
+  );
 
   useEffect(() => {
-    setLoaded(false);
+    decodeSeqRef.current += 1;
     const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
+    if (src && img && img.complete && img.naturalWidth > 0) {
+      revealWhenDecoded(src, img);
     }
-  }, [src]);
+  }, [src, revealWhenDecoded]);
+
+  const loaded = Boolean(src) && loadedSrc === src;
+  const failed = Boolean(src) && failedSrc === src;
+  const showSkeleton = !loaded && !failed;
+  const isDecorative = rest['aria-hidden'] === true || rest['aria-hidden'] === 'true';
 
   const toneClass =
     skeletonVariant === 'dark' ? 'ctwt-skeleton-dark' : 'ctwt-skeleton-light';
+  const surfaceClass =
+    skeletonVariant === 'dark' ? 'bg-[#071429]' : 'bg-slate-100';
 
   return (
     <div
       data-no-cursor-aura="true"
-      className={`relative overflow-hidden ${wrapperClassName}`}
+      data-image-loaded={loaded ? 'true' : 'false'}
+      className={`relative overflow-hidden ${surfaceClass} ${wrapperClassName}`}
     >
-      {!loaded && (
+      {showSkeleton && (
         <div
-          role="status"
-          aria-label={t.loadingStatus}
+          role={isDecorative ? undefined : 'status'}
+          aria-hidden={isDecorative ? 'true' : undefined}
+          aria-label={isDecorative ? undefined : t.loadingStatus}
           data-image-skeleton="true"
           className={`${toneClass} pointer-events-none absolute inset-0 z-10`}
         >
-          <span className="sr-only">{t.loadingStatus}</span>
+          {!isDecorative && <span className="sr-only">{t.loadingStatus}</span>}
         </div>
       )}
 
@@ -75,15 +105,15 @@ export function SkeletonImage({
         src={src}
         alt={alt}
         onLoad={(e) => {
-          setLoaded(true);
+          revealWhenDecoded(src, e.currentTarget);
           onLoad?.(e);
         }}
         onError={(e) => {
-          setLoaded(true);
+          if (src) setFailedSrc(src);
           onError?.(e);
           onImageError?.();
         }}
-        className={`${className} transition-opacity duration-500 ${
+        className={`${className} transition-[opacity,transform] duration-500 ${
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
         {...rest}

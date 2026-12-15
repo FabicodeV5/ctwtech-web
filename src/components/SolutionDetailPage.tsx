@@ -168,15 +168,19 @@ export function SolutionDetailPage({
           data-solution-hero-media={slug}
           className="pointer-events-none absolute inset-0 print:hidden"
         >
-          <img
+          <SkeletonImage
+            key={slug}
             src={getSolutionHeroImageSrc(slug)}
             alt=""
+            aria-hidden="true"
             loading="eager"
             decoding="async"
+            skeletonVariant="dark"
+            wrapperClassName="h-full w-full"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030D22]/55 via-[#030D22]/15 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030D22]/40 via-transparent to-transparent" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#030D22]/55 via-[#030D22]/15 to-transparent" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#030D22]/40 via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 lg:px-8">
